@@ -55,6 +55,7 @@ from simple_vm_client.ttypes import (
 )
 from simple_vm_client.util.logger import setup_custom_logger
 from simple_vm_client.util.state_enums import VmStates, VmTaskStates
+from simple_vm_client.openstack_connector.s3_auth import S3AuthCredentials
 
 logger = setup_custom_logger(__name__)
 
@@ -1566,6 +1567,45 @@ class OpenStackConnector:
         )
         return text
 
+    def create_s3_auth_credentials(self, credentials: dict[str,str]):
+        s3_auth_credentials = S3AuthCredentials()
+        s3_auth_credentials.__dict__.update(credentials)
+        return s3_auth_credentials
+
+    def create_s3_mount_script(self, s3_bucket: str, s3_mount_path: str, s3_auth_credentials: S3AuthCredentials):
+        logger.debug(
+            "Creating s3 mount script",
+            extra={
+                "type": s3_auth_credentials.type,
+                "s3_bucket": s3_bucket,
+                "mount_path": s3_mount_path,
+                "storage_url": s3_auth_credentials.storage_url,
+            },
+        )
+        if not s3_auth_credentials.auth_token:
+            logger.debug("No authentication token provided, returning empty script")
+            return ""
+        
+        if not s3_bucket or s3_bucket == "" or not s3_mount_path or not s3_auth_credentials.storage_url:
+            logger.debug("Bucket name, mount path or storage url is not provided, returning empty script")
+            return ""
+
+        file_dir: str = os.path.dirname(os.path.abspath(__file__))
+        s3_mount_script: str = os.path.join(file_dir, "scripts/bash/mount_s3_bucket.sh")
+        
+        with open(s3_mount_script, "r") as file:
+            text = file.read()
+            text = text.replace("TYPE", s3_auth_credentials.type)
+            text = text.replace("BUCKET_NAME", s3_bucket)
+            text = text.replace("FILE_PATH", s3_mount_path)
+            text = text.replace("STORAGE_URL", s3_auth_credentials.storage_url)
+            text = text.replace("AUTH_TOKEN", s3_auth_credentials.auth_token)
+            text = encodeutils.safe_encode(text.encode("utf-8"))
+        logger.debug(
+            "S3 mount script created successfully"
+        )
+        return text
+
     def create_or_get_default_ssh_security_group(self):
         logger.debug(
             "Checking for default SimpleVM SSH Security Group",
@@ -2505,6 +2545,9 @@ class OpenStackConnector:
         additional_user_keys: list[str],
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        s3_auth_credentials: Union[S3AuthCredentials, None] = None,
+        s3_bucket: str = None,
+        s3_mount_path: str = "./s3_files",
         additional_script: str = "",
     ) -> str:
         logger.debug(
@@ -2515,6 +2558,7 @@ class OpenStackConnector:
                 "has_owner_keys": len(additional_owner_keys or []) > 0,
                 "has_user_keys": len(additional_user_keys or []) > 0,
                 "has_metadata_token": metadata_token is not None,
+                "has_s3_auth_credentials": s3_auth_credentials is not None and s3_bucket is not None,
             },
         )
         unlock_ubuntu_user_script = "#!/bin/bash\npasswd -u ubuntu\n"
@@ -2555,6 +2599,16 @@ class OpenStackConnector:
                 + save_metadata_token_script
             )
 
+        if s3_bucket and s3_auth_credentials:
+            s3_mount_script = self.create_s3_mount_script(
+                s3_bucket=s3_bucket, s3_mount_path=s3_mount_path, s3_auth_credentials=s3_auth_credentials
+            )
+            init_script = (
+                init_script
+                + encodeutils.safe_encode("\n".encode("utf-8"))
+                + s3_mount_script
+            )
+
         if additional_script:
             init_script = (
                 init_script
@@ -2591,6 +2645,9 @@ class OpenStackConnector:
         slurm_version: str = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        s3_auth_credentials: Union[S3AuthCredentials, None] = None,
+        s3_bucket: str = None,
+        s3_mount_path: str = "./s3_files",
         additional_script: str = "",
     ) -> str:
         logger.info(
@@ -2645,6 +2702,9 @@ class OpenStackConnector:
                 additional_user_keys=additional_user_keys,
                 metadata_token=metadata_token,
                 metadata_endpoint=metadata_endpoint,
+                s3_auth_credentials=s3_auth_credentials,
+                s3_bucket=s3_bucket,
+                s3_mount_path=s3_mount_path,
                 additional_script=additional_script,
             )
             logger.info(
@@ -2773,6 +2833,9 @@ class OpenStackConnector:
         additional_security_group_ids=None,  # type: ignore
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        s3_auth_credentials: Union[S3AuthCredentials, None] = None,
+        s3_bucket: str = None,
+        s3_mount_path: str = "./s3_files",
         additional_script: str = "",
     ) -> tuple[str, str]:
         logger.info(
@@ -2818,6 +2881,9 @@ class OpenStackConnector:
                 additional_user_keys=additional_user_keys,
                 metadata_token=metadata_token,
                 metadata_endpoint=metadata_endpoint,
+                s3_auth_credentials=s3_auth_credentials,
+                s3_bucket=s3_bucket,
+                s3_mount_path=s3_mount_path,
                 additional_script=additional_script,
             )
             server = self.openstack_connection.create_server(
