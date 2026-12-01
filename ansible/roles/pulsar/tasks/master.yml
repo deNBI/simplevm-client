@@ -144,6 +144,18 @@
       {{ 'not checked (mq)' if pulsar_connection == 'mq'
          else 'relay check not implemented in the cluster role yet' }}
 
+# The BYOC summary reports the workers' CPU/RAM (max_accepted_*). The playbook
+# runs with gather_facts: false, so reach each worker over the control
+# connection and gather just those two facts. Best-effort: if a worker is
+# unreachable the error is ignored and the template falls back to its defaults
+# (1 core / 2048 MB) for that host.
+- name: Best-effort gather of worker facts for the BYOC summary
+  ansible.builtin.setup:
+    filter: ansible_processor_vcpus, ansible_memtotal_mb
+  delegate_to: "{{ item }}"
+  loop: "{{ groups['workers'] | default([]) }}"
+  ignore_errors: true
+
 - name: Write the connection summary for the Galaxy BYOC form
   ansible.builtin.template:
     src: templates/byoc-connection.yml.j2
