@@ -115,18 +115,20 @@
     - apt-daily-upgrade.timer
   when: ansible_os_family == 'Debian'
 
+# The included role's own defaults (pulsar_systemd: false,
+# pulsar_systemd_runner: paste, pulsar_optional_dependencies: []) would win
+# over this role's defaults for its tasks. include_role has no `vars` option,
+# so set the wrapper values as facts first: host facts outrank role defaults.
+- name: Set wrapper vars for the included Pulsar endpoint role
+  ansible.builtin.set_fact:
+    pulsar_systemd: true
+    pulsar_systemd_runner: "{{ pulsar_systemd_runner }}"
+    pulsar_systemd_environment: "{{ pulsar_systemd_environment }}"
+    pulsar_optional_dependencies: "{{ pulsar_optional_dependencies }}"
+
 - name: Install and configure the Pulsar endpoint
   ansible.builtin.include_role:
     name: galaxyproject.pulsar
-    # The included role's own defaults (pulsar_systemd: false,
-    # pulsar_systemd_runner: paste, pulsar_optional_dependencies: []) take
-    # precedence over this role's defaults for its tasks. Pass the wrapper
-    # values explicitly so they win; task vars outrank role defaults.
-    vars:
-      pulsar_systemd: true
-      pulsar_systemd_runner: "{{ pulsar_systemd_runner }}"
-      pulsar_systemd_environment: "{{ pulsar_systemd_environment }}"
-      pulsar_optional_dependencies: "{{ pulsar_optional_dependencies }}"
 
 # Apply the Pulsar service restart (notified by galaxyproject.pulsar) before we
 # write the connection summary. The handler lives in handlers/main.yml.
