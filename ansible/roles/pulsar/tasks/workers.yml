@@ -5,15 +5,19 @@
 # BiBiGrid's NFS, so no new mount is set up. We only install the job software:
 # the Galaxy CVMFS repositories (reference data, containers) and Apptainer.
 
+# The included role's own defaults (cvmfs_role: "", galaxy_cvmfs_repos_enabled:
+# false) would win over this role's defaults for its tasks. include_role has no
+# `vars` option, so set the wrapper values as facts first: host facts outrank
+# role defaults.
+- name: Set wrapper vars for the included CVMFS role
+  ansible.builtin.set_fact:
+    cvmfs_role: "{{ cvmfs_role }}"
+    galaxy_cvmfs_repos_enabled: "{{ galaxy_cvmfs_repos_enabled }}"
+  when: pulsar_cvmfs | bool
+
 - name: Mount the Galaxy CVMFS repositories
   ansible.builtin.include_role:
     name: galaxyproject.cvmfs
-    # The included role's own defaults (cvmfs_role: "", galaxy_cvmfs_repos_enabled:
-    # false) take precedence over this role's defaults for its tasks. Pass the
-    # wrapper values explicitly so they win.
-    vars:
-      cvmfs_role: "{{ cvmfs_role }}"
-      galaxy_cvmfs_repos_enabled: "{{ galaxy_cvmfs_repos_enabled }}"
   when: pulsar_cvmfs | bool
 
 - name: Install Apptainer
