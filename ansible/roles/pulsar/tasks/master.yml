@@ -48,10 +48,50 @@
     - "{{ pulsar_dependencies_dir }}"
 
 # ---- Pulsar endpoint -------------------------------------------------------
+# On running BiBiGrid masters unattended-upgrades can hold the dpkg frontend
+# lock, making any apt call fail; a stuck instance can hold it forever. So the
+# services are stopped first and re-enabled after the apt work is done. fuser
+# checks actual lock *holders*, not the lock file, which exists whenever dpkg
+# is idle.
+- name: Stop unattended-upgrades services
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: stopped
+  loop:
+    - unattended-upgrades
+    - apt-daily
+    - apt-daily.timer
+    - apt-daily-upgrade
+    - apt-daily-upgrade.timer
+  when: ansible_os_family == 'Debian'
+
+- name: Wait for the dpkg frontend lock to be released
+  ansible.builtin.shell: while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 1; done
+  changed_when: false
+  timeout: "{{ pulsar_dpkg_lock_timeout }}"
+  when: ansible_os_family == 'Debian'
+
 - name: Install build dependencies for Pulsar
   ansible.builtin.package:
     name: "{{ pulsar_build_packages[ansible_os_family] }}"
     state: present
+
+- name: Install the SLURM DRMAA PPA key
+  ansible.builtin.shell: |
+    set -euo pipefail
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' EXIT
+    curl -sSf --retry 3 \
+      "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x{{ pulsar_slurm_drmaa_key_id }}" \
+      | gpg --batch --yes --dearmor -o "$tmp"
+    # make sure we got the expected key, not an HTML error page or another key
+    gpg --batch --show-keys --with-colons "$tmp" \
+      | grep -qi "^fpr:.*:{{ pulsar_slurm_drmaa_key_id }}:"
+    install -m 0644 -o root -g root "$tmp" /etc/apt/trusted.gpg.d/galaxy-slurm-drmaa.gpg
+  args:
+    executable: /bin/bash
+    creates: /etc/apt/trusted.gpg.d/galaxy-slurm-drmaa.gpg
+  when: pulsar_scheduler == 'slurm'
 
 - name: Add the package source for the SLURM DRMAA library
   ansible.builtin.include_role:
@@ -64,9 +104,29 @@
     state: present
   when: pulsar_scheduler == 'slurm'
 
+- name: Re-enable unattended-upgrades services
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - unattended-upgrades
+    - apt-daily.timer
+    - apt-daily-upgrade.timer
+  when: ansible_os_family == 'Debian'
+
 - name: Install and configure the Pulsar endpoint
   ansible.builtin.include_role:
     name: galaxyproject.pulsar
+    # The included role's own defaults (pulsar_systemd: false,
+    # pulsar_systemd_runner: paste, pulsar_optional_dependencies: []) take
+    # precedence over this role's defaults for its tasks. Pass the wrapper
+    # values explicitly so they win; task vars outrank role defaults.
+    vars:
+      pulsar_systemd: true
+      pulsar_systemd_runner: "{{ pulsar_systemd_runner }}"
+      pulsar_systemd_environment: "{{ pulsar_systemd_environment }}"
+      pulsar_optional_dependencies: "{{ pulsar_optional_dependencies }}"
 
 # Apply the Pulsar service restart (notified by galaxyproject.pulsar) before we
 # write the connection summary. The handler lives in handlers/main.yml.
