@@ -9,3 +9,8 @@
   ansible.builtin.systemd:
     name: "{{ pulsar_systemd_service_name }}.service"
     state: restarted
+  # Testing phase: a failing Pulsar service must not fail the whole cluster
+  # create (BiBiGrid tears the cluster down on any playbook failure). Ignore
+  # the error so the BYOC files are still written and the workers play still
+  # runs; the service can then be debugged on the live master.
+  ignore_errors: true
