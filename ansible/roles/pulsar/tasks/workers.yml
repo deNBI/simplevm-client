@@ -5,14 +5,30 @@
 # BiBiGrid's NFS, so no new mount is set up. We only install the job software:
 # the Galaxy CVMFS repositories (reference data, containers) and Apptainer.
 
+# The playbook runs with gather_facts: false, so ansible_distribution_release
+# is not populated. galaxyproject.cvmfs needs it (it builds its APT repo line
+# as "<cvmfs_apt_distribution | default(ansible_distribution_release)>-prod")
+# and its distribution assert fails on Ubuntu 24.04 otherwise. Gather the real
+# release per worker (best-effort) so the correct suite (noble/jammy/...) is
+# used regardless of the worker's actual Ubuntu version.
+- name: Gather the distribution release for the CVMFS apt repo
+  ansible.builtin.setup:
+    filter: ansible_distribution_release
+  delegate_to: "{{ item }}"
+  loop: "{{ groups['workers'] | default([]) }}"
+  ignore_errors: true
+  when: pulsar_cvmfs | bool
+
 # The included role's own defaults (cvmfs_role: "", galaxy_cvmfs_repos_enabled:
 # false) would win over this role's defaults for its tasks. include_role has no
 # `vars` option, so set the wrapper values as facts first: host facts outrank
-# role defaults.
+# role defaults. cvmfs_apt_distribution is set to the gathered release so the
+# role's distribution assert passes and the APT repo points at the right suite.
 - name: Set wrapper vars for the included CVMFS role
   ansible.builtin.set_fact:
     cvmfs_role: "{{ cvmfs_role }}"
     galaxy_cvmfs_repos_enabled: "{{ galaxy_cvmfs_repos_enabled }}"
+    cvmfs_apt_distribution: "{{ ansible_distribution_release }}"
   when: pulsar_cvmfs | bool
 
 - name: Mount the Galaxy CVMFS repositories
