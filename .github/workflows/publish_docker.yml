@@ -28,12 +28,12 @@ on:
 # those (which keeps the strict behavior).
 jobs:
   publish:
-    uses: denbi/portal-github-actions/.github/workflows/publish-branch-image.yml@main
+    uses: denbi/portal-github-actions/.github/workflows/publish-branch-image.yml@c2ef513fe071215f735524210227995c59e31293 # main
     with:
       image_name: oci.bi.denbi.de/simplevm/simplevm-client
       dockerfile: Dockerfile
       runs_on: '["ubuntu-latest"]'
-      fail_on_findings: ${{ inputs.fail_on_findings || true }}
+      fail_on_findings: ${{ github.event_name != 'workflow_dispatch' || inputs.fail_on_findings }}
     secrets:
       OCI_USERNAME: ${{ secrets.OCI_USERNAME }}
       OCI_TOKEN: ${{ secrets.OCI_TOKEN }}

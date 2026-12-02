@@ -2,8 +2,8 @@ ignore:
   # CVE-2025-60876 affects BusyBox wget URL handling.
   # The Node application does not use BusyBox wget with untrusted URLs.
   # Revisit when Alpine publishes a patched BusyBox package.
-  - vulnerability: CVE-2026-119170 	
-  
+  - vulnerability: CVE-2026-119170
+
   - vulnerability: CVE-2025-60876
     package:
       name: busybox
@@ -18,3 +18,98 @@ ignore:
     package:
       name: ssl_client
       type: apk
+
+  # CVE-2026-124249 http.cookiejar applies expired Set-Cookie before policy validation.
+  # The application does not use http.cookiejar.
+  - vulnerability: CVE-2026-124249
+    package:
+      name: python
+      type: binary
+  # CVE-2026-115559 imaplib STARTTLS serves pre-handshake buffered bytes.
+  # The application does not use imaplib.
+  - vulnerability: CVE-2026-115559
+    package:
+      name: python
+      type: binary
+  # CVE-2026-19552 (Negligible), no usage of the affected code path.
+  - vulnerability: CVE-2026-19552
+    package:
+      name: python
+      type: binary
+  # CVE-2026-107784 tarfile extraction filters accept drive-relative paths.
+  # Windows-only: requires drive-letter paths (e.g. "C:foo"); image is Alpine Linux.
+  - vulnerability: CVE-2026-107784
+    package:
+      name: python
+      type: binary
+  # SQLite is only wired in via the Python stdlib sqlite3 module.
+  # The application never imports sqlite3 (Postgres-backed via thrift); no untrusted
+  # archive is ever fed to the SQLite parser. Patch ships in a newer Alpine point release.
+  # Tier 3 - risk accepted, ref guidelines/security/accepted-risks.md.
+  # Next review date: 2027-02-02
+  - vulnerability: CVE-2026-119586
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119379
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119374
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119373
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119591
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119375
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119376
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119378
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119371
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119372
+    package:
+      name: sqlite-libs
+      type: apk
+  - vulnerability: CVE-2026-119377
+    package:
+      name: sqlite-libs
+      type: apk
+  # Tier 4 - not reachable from an untrusted context; affected code paths unused.
+  # ref guidelines/security/accepted-risks.md. Next review date: 2027-02-02
+  - vulnerability: CVE-2025-15367
+    package:
+      name: python
+      type: binary
+  - vulnerability: CVE-2026-116566
+    package:
+      name: python
+      type: binary
+  - vulnerability: CVE-2026-16052
+    package:
+      name: python
+      type: binary
+  - vulnerability: CVE-2026-103995
+    package:
+      name: python
+      type: binary
+  - vulnerability: CVE-2026-115791
+    package:
+      name: python
+      type: binary
