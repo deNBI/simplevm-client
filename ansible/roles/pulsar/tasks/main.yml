@@ -25,6 +25,12 @@
   args:
     executable: /bin/bash
   become: true
+  # The venv (/opt/bibigrid-venv) and the playbook roles_path exist only on the
+  # master: BiBiGrid runs the playbook from the master in both phases (the
+  # container SSH phase and the master's Slurm auto-configure), so roles are
+  # resolved from the master's roles_galaxy. Workers are only task targets and
+  # have no venv, so installing there would fail (rc 127) and is pointless.
+  when: "'master' in group_names"
 
 # ---- Pulsar host (the BiBiGrid master) -------------------------------------
 - name: Configure the Pulsar endpoint on the master
