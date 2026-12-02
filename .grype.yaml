@@ -2,8 +2,8 @@ ignore:
   # CVE-2025-60876 affects BusyBox wget URL handling.
   # The Node application does not use BusyBox wget with untrusted URLs.
   # Revisit when Alpine publishes a patched BusyBox package.
-  - vulnerability: CVE-2026-119170 	
-  
+  - vulnerability: CVE-2026-119170
+
   - vulnerability: CVE-2025-60876
     package:
       name: busybox
@@ -18,3 +18,81 @@ ignore:
     package:
       name: ssl_client
       type: apk
+
+  # CVE-2026-124709 unbounded memory retention in QUIC server for rejected streams.
+  # The application does not run a QUIC server.
+  - vulnerability: CVE-2026-124709
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-124709
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-107494 unbounded QUIC RETIRE_CONNECTION_ID frame queue (DoS).
+  # The application does not run a QUIC server.
+  - vulnerability: CVE-2026-107494
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-107494
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-121482 quadratic CRL distribution point processing.
+  # CRL checking is not enabled by this application.
+  - vulnerability: CVE-2026-121482
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-121482
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-84786 NULL dereference in non-SMTP DANE clients.
+  # The application does not use DANE.
+  - vulnerability: CVE-2026-84786
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-84786
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-95690 excessive memory allocation in DTLS handshake reassembly.
+  # The application does not use DTLS.
+  - vulnerability: CVE-2026-95690
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-95690
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-35190 out-of-bounds read in TLS 1.3 key-share with Suite B flag.
+  # The Suite B certificate flag is not set.
+  - vulnerability: CVE-2026-35190
+    package:
+      name: libcrypto3
+      type: apk
+  - vulnerability: CVE-2026-35190
+    package:
+      name: libssl3
+      type: apk
+  # CVE-2026-124249 http.cookiejar applies expired Set-Cookie before policy validation.
+  # The application does not use http.cookiejar.
+  - vulnerability: CVE-2026-124249
+    package:
+      name: python
+      type: binary
+  # CVE-2026-115559 imaplib STARTTLS serves pre-handshake buffered bytes.
+  # The application does not use imaplib.
+  - vulnerability: CVE-2026-115559
+    package:
+      name: python
+      type: binary
+  # CVE-2026-19552 (Negligible), no usage of the affected code path.
+  - vulnerability: CVE-2026-19552
+    package:
+      name: python
+      type: binary
