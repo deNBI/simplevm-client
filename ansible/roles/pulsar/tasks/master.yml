@@ -2,11 +2,12 @@
 # Pulsar host = the BiBiGrid master.
 #
 # Reuses what BiBiGrid already set up on the master:
-#   * a working Slurm controller (we only add the slurm-drmaa library)
+#   * a working Slurm controller (we use its native CLI via Pulsar's queued_cli
+#     manager; no DRMAA library is installed)
 #   * the /vol/spool NFS share (exported here, mounted on the workers)
 #   * the existing cluster user (ubuntu)
 #
-# Only the Pulsar-specific work is done here: build deps + DRMAA, the
+# Only the Pulsar-specific work is done here: build deps, the
 # galaxyproject.pulsar endpoint service, the staging/deps dirs on /vol/spool,
 # and the byoc-connection.yml summary.
 
@@ -75,34 +76,6 @@
   ansible.builtin.package:
     name: "{{ pulsar_build_packages[ansible_os_family] }}"
     state: present
-
-- name: Install the SLURM DRMAA PPA key
-  ansible.builtin.shell: |
-    set -euo pipefail
-    tmp=$(mktemp)
-    trap 'rm -f "$tmp"' EXIT
-    curl -sSf --retry 3 \
-      "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x{{ pulsar_slurm_drmaa_key_id }}" \
-      | gpg --batch --yes --dearmor -o "$tmp"
-    # make sure we got the expected key, not an HTML error page or another key
-    gpg --batch --show-keys --with-colons "$tmp" \
-      | grep -qi "^fpr:.*:{{ pulsar_slurm_drmaa_key_id }}:"
-    install -m 0644 -o root -g root "$tmp" /etc/apt/trusted.gpg.d/galaxy-slurm-drmaa.gpg
-  args:
-    executable: /bin/bash
-    creates: /etc/apt/trusted.gpg.d/galaxy-slurm-drmaa.gpg
-  when: pulsar_scheduler == 'slurm'
-
-- name: Add the package source for the SLURM DRMAA library
-  ansible.builtin.include_role:
-    name: galaxyproject.repos
-  when: pulsar_scheduler == 'slurm'
-
-- name: Install the SLURM DRMAA library
-  ansible.builtin.package:
-    name: "{{ pulsar_slurm_drmaa_package[ansible_os_family] }}"
-    state: present
-  when: pulsar_scheduler == 'slurm'
 
 - name: Re-enable unattended-upgrades services
   ansible.builtin.service:
