@@ -127,7 +127,28 @@
     filter: ansible_processor_vcpus, ansible_memtotal_mb
   delegate_to: "{{ item }}"
   loop: "{{ groups['workers'] | default([]) }}"
+  loop_control:
+    label: "{{ item }}"
+  register: _worker_facts
   ignore_errors: true
+
+# setup + delegate_to gathers the facts ON the worker but does not reliably put
+# them into hostvars[worker] (they land in the running host's facts or are
+# dropped), so the template must read an explicit per-worker map built here from
+# the registered result. Mixed-size workers are handled: the template takes the
+# max over the captured per-worker values.
+- name: Build per-worker fact map for the BYOC summary
+  ansible.builtin.set_fact:
+    _pulsar_worker_facts: >-
+      {{ (_pulsar_worker_facts | default({})) | combine({
+           item.item: {
+             'vcpus':  (item.ansible_facts.ansible_processor_vcpus | default(1)),
+             'mem_mb': (item.ansible_facts.ansible_memtotal_mb     | default(2048))
+           } }) }}
+  loop: "{{ _worker_facts.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  when: item.ansible_facts is defined
 
 - name: Write the connection summary for the Galaxy BYOC form
   ansible.builtin.template:
