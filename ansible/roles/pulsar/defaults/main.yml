@@ -25,8 +25,12 @@ pulsar_connection: mq
 # Pulsar's staging/dependency dirs live there, so no second NFS export is set
 # up and no separate NFS ports need to be opened.
 pulsar_shared_dir: /vol/spool
-pulsar_staging_dir: "{{ pulsar_shared_dir }}/staging"
-pulsar_dependencies_dir: "{{ pulsar_shared_dir }}/deps"
+# All Pulsar data (staging, dependencies, persistence) lives under a single
+# directory on the shared volume, so it is visible from every worker. Changing
+# this one path in the future moves all three together.
+pulsar_shared_subdir: "{{ pulsar_shared_dir }}/pulsar"
+pulsar_staging_dir: "{{ pulsar_shared_subdir }}/staging"
+pulsar_dependencies_dir: "{{ pulsar_shared_subdir }}/deps"
 
 # Reuse the existing cluster user (BiBiGrid uses 'ubuntu'). No dedicated
 # pulsar user is created, so job output files end up owned by the cluster
@@ -41,7 +45,7 @@ pulsar_server_dir: /opt/pulsar
 pulsar_venv_dir: "{{ pulsar_server_dir }}/venv"
 pulsar_virtualenv_command: /usr/bin/python3 -m venv
 pulsar_config_dir: "{{ pulsar_server_dir }}/config"
-pulsar_persistence_dir: "{{ pulsar_server_dir }}/files/persisted_data"
+pulsar_persistence_dir: "{{ pulsar_shared_subdir }}/persisted_data"
 
 pulsar_systemd: true
 # Service name for our Restart Pulsar handler (handlers/main.yml). Mirrors

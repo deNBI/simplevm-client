@@ -18,6 +18,10 @@ max_accepted_cores: {{ ((_pulsar_worker_facts | default({})).values() | map(attr
 max_accepted_mem: {{ (((_pulsar_worker_facts | default({})).values() | map(attribute='mem_mb') | list) | default([2048]) | max) * 0.9 / 1024 | int }}
 min_accepted_gpus: {{ pulsar_min_gpus }}
 max_accepted_gpus: {{ pulsar_max_gpus }}
+# The Pulsar data directory on the shared (NFS) volume. Shown to the user;
+# not a Galaxy form field. All Pulsar job data (staging, deps, persistence)
+# lives here, so it is visible from every worker.
+shared_directory: {{ pulsar_shared_subdir }}
 
 # Not a form field
 pulsar_connected: {{ pulsar_connected_state }}

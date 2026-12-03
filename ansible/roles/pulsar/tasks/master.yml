@@ -29,24 +29,39 @@
     value: "1"
     sysctl_file: /etc/sysctl.d/90-pulsar-byoc.conf
 
-# ---- Staging/dependency dirs on the shared /vol/spool ----------------------
-# These live on BiBiGrid's existing NFS share, so the workers see the same
-# directories. Owned by the existing cluster user (no dedicated pulsar user).
-- name: Ensure the shared directory exists
-  ansible.builtin.file:
+# ---- Pulsar data dirs on the shared /vol/spool ----------------------------
+# Pulsar's staging, dependency and persistence dirs all live under a single
+# directory on BiBiGrid's existing NFS share, so every worker sees the same
+# paths. They are owned by the existing cluster user (no dedicated pulsar
+# user). We require the shared volume to already be present; we do NOT create
+# it ourselves (a bare directory would silently hide a missing NFS mount).
+- name: Check that the shared volume is present
+  ansible.builtin.stat:
     path: "{{ pulsar_shared_dir }}"
-    state: directory
-    mode: "0755"
+  register: _pulsar_shared_dir
 
-- name: Create the Pulsar staging and dependency directories
+- name: Fail if the shared volume is not a directory
+  ansible.builtin.assert:
+    that:
+      - _pulsar_shared_dir.stat.exists
+      - _pulsar_shared_dir.stat.isdir
+    fail_msg: >-
+      {{ pulsar_shared_dir }} is not a directory. Pulsar requires the shared
+      (NFS) volume to be mounted before it is deployed. Mount the shared
+      volume at {{ pulsar_shared_dir }} and re-run.
+    quiet: true
+
+- name: Create the Pulsar data directories on the shared volume
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
     owner: "{{ pulsar_user_name }}"
     mode: "0775"
   loop:
+    - "{{ pulsar_shared_subdir }}"
     - "{{ pulsar_staging_dir }}"
     - "{{ pulsar_dependencies_dir }}"
+    - "{{ pulsar_persistence_dir }}"
 
 # ---- Pulsar endpoint -------------------------------------------------------
 # On running BiBiGrid masters unattended-upgrades can hold the dpkg frontend
