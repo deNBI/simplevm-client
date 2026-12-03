@@ -128,3 +128,9 @@ pulsar_summary_file: "{{ pulsar_server_dir }}/byoc-connection.yml"
 # it in the Galaxy BYOC form. The reverse proxy (FORC) auth-gates access, so a
 # separate 0600 root-owned file is the safe place to keep it.
 pulsar_secrets_file: "{{ pulsar_server_dir }}/byoc-secrets.yml"
+
+# The FastAPI resenv (resenvs/pulsar, baked into the master image by packer)
+# runs as this unprivileged user and reads the two BYOC files at request time.
+# It must traverse /opt/pulsar and read both; the password file stays out of
+# world reach. Mirrored from resenvs/pulsar/pulsar_vars_file.yml (separate repo).
+pulsar_resenv_service_user: pulsar-resenv

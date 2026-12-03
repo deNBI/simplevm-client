@@ -146,6 +146,30 @@
     mode: "0600"
   no_log: true
 
+# The FastAPI resenv (service user, baked into the master image by packer from
+# resenvs/pulsar) reads these two files at request time. This role creates
+# /opt/pulsar as 0750 root:root and byoc-secrets.yml as 0600 root:root, which
+# that user cannot read -> the resenv would serve UNAVAILABLE. Grant the service
+# user group read+traverse (the password stays out of world reach). Guarded so a
+# host without the resenv user (resenv not baked in) doesn't fail.
+- name: Check whether the resenv service user exists
+  ansible.builtin.command: "id -u {{ pulsar_resenv_service_user }}"
+  register: _resenv_user_id
+  changed_when: false
+  failed_when: false
+
+- name: Grant the resenv service user read access to the BYOC files
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    owner: root
+    group: "{{ pulsar_resenv_service_user }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "{{ pulsar_server_dir }}", mode: "0750" }
+    - { path: "{{ pulsar_summary_file }}", mode: "0640" }
+    - { path: "{{ pulsar_secrets_file }}", mode: "0640" }
+  when: _resenv_user_id.rc == 0
+
 - name: Read the connection summary
   ansible.builtin.slurp:
     src: "{{ pulsar_summary_file }}"
