@@ -1576,18 +1576,18 @@ class OpenStackConnector:
         logger.debug(
             "Creating s3 mount script",
             extra={
-                "type": s3_auth_credentials.type,
                 "s3_bucket": s3_bucket,
                 "mount_path": s3_mount_path,
-                "storage_url": s3_auth_credentials.storage_url,
+                "method": s3_auth_credentials.method,
+                "tool": s3_auth_credentials.tool
             },
         )
-        if not s3_auth_credentials.auth_token:
-            logger.debug("No authentication token provided, returning empty script")
+        if not s3_auth_credentials.access_key or not s3_auth_credentials.secret_key:
+            logger.debug("No authentication credentials provided, returning empty script")
             return ""
         
-        if not s3_bucket or s3_bucket == "" or not s3_mount_path or not s3_auth_credentials.storage_url:
-            logger.debug("Bucket name, mount path or storage url is not provided, returning empty script")
+        if not s3_bucket or s3_bucket == "" or not s3_mount_path or not s3_auth_credentials.endpoint_url:
+            logger.debug("Bucket name, mount path or endpoint is not provided, returning empty script")
             return ""
 
         file_dir: str = os.path.dirname(os.path.abspath(__file__))
@@ -1595,11 +1595,14 @@ class OpenStackConnector:
         
         with open(s3_mount_script, "r") as file:
             text = file.read()
-            text = text.replace("TYPE", s3_auth_credentials.type)
-            text = text.replace("BUCKET_NAME", s3_bucket)
-            text = text.replace("FILE_PATH", s3_mount_path)
-            text = text.replace("STORAGE_URL", s3_auth_credentials.storage_url)
-            text = text.replace("AUTH_TOKEN", s3_auth_credentials.auth_token)
+            text = text.replace("USE_BUCKET_NAME", s3_bucket)
+            text = text.replace("USE_FILE_PATH", s3_mount_path)
+            text = text.replace("USE_ENDPOINT_URL", s3_auth_credentials.endpoint_url)
+            text = text.replace("USE_BUCKET_REGION", s3_auth_credentials.region)
+            text = text.replace("USE_ACCESS_KEY", s3_auth_credentials.access_key)
+            text = text.replace("USE_SECRET_KEY", s3_auth_credentials.secret_key)
+            text = text.replace("USE_TOOL", s3_auth_credentials.tool)
+            text = text.replace("USE_METHOD", s3_auth_credentials.method)
             text = encodeutils.safe_encode(text.encode("utf-8"))
         logger.debug(
             "S3 mount script created successfully"
