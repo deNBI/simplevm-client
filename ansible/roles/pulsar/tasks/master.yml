@@ -119,36 +119,37 @@
 
 # The BYOC summary reports the workers' CPU/RAM (max_accepted_*). The playbook
 # runs with gather_facts: false, so reach each worker over the control
-# connection and gather just those two facts. Best-effort: if a worker is
-# unreachable the error is ignored and the template falls back to its defaults
-# (1 core / 2048 MB) for that host.
-- name: Best-effort gather of worker facts for the BYOC summary
-  ansible.builtin.setup:
-    filter: ansible_processor_vcpus, ansible_memtotal_mb
+# connection and gather just those two values. A filtered `setup` does not
+# reliably return the derived fact `ansible_memtotal_mb` on these nodes (it
+# returns `ansible_processor_vcpus` but not the memory), so read both directly
+# from the worker: `nproc` for cores, MemTotal/1024 for MB. Output is
+# "<vcpus> <mem_mb>". Best-effort: an unreachable worker is ignored and the
+# template falls back to its 1 core / 2048 MB default for that host.
+- name: Best-effort gather of worker CPU/RAM for the BYOC summary
+  ansible.builtin.command: 'echo "$(nproc) $(awk "/MemTotal/{print int($2/1024)}" /proc/meminfo)"'
   delegate_to: "{{ item }}"
   loop: "{{ groups['workers'] | default([]) }}"
   loop_control:
     label: "{{ item }}"
-  register: _worker_facts
+  register: _worker_hw
+  changed_when: false
   ignore_errors: true
 
-# setup + delegate_to gathers the facts ON the worker but does not reliably put
-# them into hostvars[worker] (they land in the running host's facts or are
-# dropped), so the template must read an explicit per-worker map built here from
-# the registered result. Mixed-size workers are handled: the template takes the
-# max over the captured per-worker values.
+# Build an explicit per-worker map from the command output ("<vcpus> <mem_mb>").
+# The template reads this map (not hostvars) and takes the max over the values,
+# so mixed-size workers yield the single-node maximum correctly.
 - name: Build per-worker fact map for the BYOC summary
   ansible.builtin.set_fact:
     _pulsar_worker_facts: >-
       {{ (_pulsar_worker_facts | default({})) | combine({
            item.item: {
-             'vcpus':  (item.ansible_facts.ansible_processor_vcpus | default(1)),
-             'mem_mb': (item.ansible_facts.ansible_memtotal_mb     | default(2048))
+             'vcpus':  (item.stdout.split()[0] | int),
+             'mem_mb': (item.stdout.split()[1] | int)
            } }) }}
-  loop: "{{ _worker_facts.results }}"
+  loop: "{{ _worker_hw.results }}"
   loop_control:
     label: "{{ item.item }}"
-  when: item.ansible_facts is defined
+  when: item.stdout is defined
 
 - name: Write the connection summary for the Galaxy BYOC form
   ansible.builtin.template:
