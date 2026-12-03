@@ -263,10 +263,14 @@ class BibigridConnector:
             # in the Galaxy BYOC form (from the byoc-connection.yml summary).
             pulsar_byoc_name = "simplevm_test"
             pulsar_mq_user = f"galaxy_{pulsar_byoc_name}_byoc"
-            pulsar_mq_password = secrets.token_urlsafe(16)
+            # Alphanumerical (the Galaxy BYOC form requires "alphanumerical, at
+            # least 10 characters"). token_hex -> 32 hex chars (0-9a-f).
+            pulsar_mq_password = secrets.token_hex(16)
+            # Vhost follows the Galaxy convention /pulsar/<username> (the broker
+            # account is provisioned there from the BYOC form submission).
             pulsar_mq_url = (
                 f"pyamqp://{pulsar_mq_user}:{pulsar_mq_password}"
-                f"@mq.galaxyproject.eu:5671//{pulsar_byoc_name}?ssl=1"
+                f"@mq.galaxyproject.eu:5671//pulsar/{pulsar_mq_user}?ssl=1"
             )
             logger.info(
                 f"Pulsar cluster detected (master image "
