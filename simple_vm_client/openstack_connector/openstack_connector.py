@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import math
 import os
 import socket
@@ -9,6 +10,7 @@ import time
 import urllib
 import urllib.parse
 from contextlib import closing
+from token import NL
 from typing import Union
 from uuid import uuid4
 
@@ -1328,6 +1330,38 @@ class OpenStackConnector:
             extra={"image_id": image.id, "status": image.status},
         )
         return image
+
+    # Downloading Image via Stream writing it to given output.
+    # https://docs.openstack.org/openstacksdk/latest/user/guides/image.html#download-image-stream-true
+    def write_image_to(self,
+                       image_id: str,
+                       output) -> None:
+        """Stream the image bytes from glance to supplied output"""
+        logger.info("Streaming image %s from Glance", image_id)
+
+        # Checking integrity of the data by creating MD5
+        md5 =hashlib.md5(usedforsecurity=False)
+
+        # Downloading Chunks as stream and writing them to output.
+        with self.openstack_connection.image.download_image(image_id, stream=True) as response:
+            # Checking response Header from Glance.
+            if not response.headers.get("Content-MD5"):
+                logger.error(
+                    "No MD5 checksum in Header for image %s", image_id
+                )
+                raise ValueError(f"No MD5 Checksum for image {image_id}")
+
+            for chunk in response.iter_content(chunk_size=1024*1024):
+                output.write(chunk)
+                md5.update(chunk)
+
+            if md5.hexdigest() != response.headers["content-md5"]:
+                logger.error(
+                    "Checksum mismatch for image %s", image_id
+                )
+                raise ValueError(f"Checksum mismatch for image {image_id}")
+
+
 
     def create_snapshot(
         self,
