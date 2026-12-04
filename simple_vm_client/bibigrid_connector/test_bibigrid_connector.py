@@ -260,7 +260,7 @@ class TestBibigridConnector(unittest.TestCase):
                 "gateway": {"ip": INTERNAL_GATEWAY_IP, "portFunction": PORT_FUNCTION},
                 "userRoles": [
                     {
-                        "hosts": ["master"],
+                        "hosts": ["master", "workers"],
                         "roles": [{"name": "simplevm_metadata"}],
                         "vars": {
                             "simplevm_metadata_token": metadata_token,
