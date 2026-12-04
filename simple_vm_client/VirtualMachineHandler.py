@@ -481,8 +481,8 @@ class VirtualMachineHandler(Iface):
         slurm_version: str = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
-        influxdb_endpoint: str = None,
         additional_script: str = "",
+        influxdb_endpoint: str = None,
     ) -> str:
         if research_environment:
             research_environment_metadata = (
@@ -525,8 +525,8 @@ class VirtualMachineHandler(Iface):
         additional_user_keys: list[str],
         metadata_token: str = None,
         metadata_endpoint: str = None,
-        influxdb_endpoint: str = None,
         additional_script: str = "",
+        influxdb_endpoint: str = None,
     ) -> str:
         if research_environment:
             research_environment_metadata = (
