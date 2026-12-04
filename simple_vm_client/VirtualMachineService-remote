@@ -64,14 +64,14 @@ if len(sys.argv) <= 1 or sys.argv[1] == "--help":
     )
     print("  void unrescue_server(string openstack_id)")
     print(
-        "  string start_server(string flavor_name, string image_name, string public_key, string servername,  metadata,  volume_ids_path_new,  volume_ids_path_attach,  additional_owner_keys,  additional_user_keys, string research_environment,  additional_security_group_ids, string slurm_version, string metadata_token, string metadata_endpoint, string additional_script)"
+        "  string start_server(string flavor_name, string image_name, string public_key, string servername,  metadata,  volume_ids_path_new,  volume_ids_path_attach,  additional_owner_keys,  additional_user_keys, string research_environment,  additional_security_group_ids, string slurm_version, string metadata_token, string metadata_endpoint, string additional_script, string influxdb_endpoint)"
     )
     print("  bool is_bibigrid_available()")
     print("  bool is_openstack_connection_available()")
     print("  SystemHealth get_health_status()")
     print("  void detach_ip_from_server(string server_id, string floating_ip)")
     print(
-        "  string start_server_with_custom_key(string flavor_name, string image_name, string servername,  metadata, string research_environment,  volume_ids_path_new,  volume_ids_path_attach,  additional_security_group_ids,  additional_owner_keys,  additional_user_keys, string metadata_token, string metadata_endpoint, string additional_script)"
+        "  string start_server_with_custom_key(string flavor_name, string image_name, string servername,  metadata, string research_environment,  volume_ids_path_new,  volume_ids_path_attach,  additional_security_group_ids,  additional_owner_keys,  additional_user_keys, string metadata_token, string metadata_endpoint, string additional_script, string influxdb_endpoint)"
     )
     print("  bool exist_server(string name)")
     print(
@@ -126,7 +126,7 @@ if len(sys.argv) <= 1 or sys.argv[1] == "--help":
     print("   get_limits()")
     print("   get_flavor_resources()")
     print(
-        "  ClusterMessage start_cluster( public_keys, ClusterInstance master_instance,  worker_instances, ClusterInstanceMetadata metadata, string metadata_token, string metadata_endpoint)"
+        "  ClusterMessage start_cluster( public_keys, ClusterInstance master_instance,  worker_instances, ClusterInstanceMetadata metadata, string metadata_token, string metadata_endpoint, string influxdb_endpoint)"
     )
     print("  void terminate_cluster(string cluster_id)")
     print("  void delete_image(string image_id)")
@@ -471,8 +471,8 @@ elif cmd == "unrescue_server":
     )
 
 elif cmd == "start_server":
-    if len(args) != 15:
-        print("start_server requires 15 args")
+    if len(args) != 16:
+        print("start_server requires 16 args")
         sys.exit(1)
     pp.pprint(
         client.start_server(
@@ -491,6 +491,7 @@ elif cmd == "start_server":
             args[12],
             args[13],
             args[14],
+            args[15],
         )
     )
 
@@ -524,8 +525,8 @@ elif cmd == "detach_ip_from_server":
     )
 
 elif cmd == "start_server_with_custom_key":
-    if len(args) != 13:
-        print("start_server_with_custom_key requires 13 args")
+    if len(args) != 14:
+        print("start_server_with_custom_key requires 14 args")
         sys.exit(1)
     pp.pprint(
         client.start_server_with_custom_key(
@@ -542,6 +543,7 @@ elif cmd == "start_server_with_custom_key":
             args[10],
             args[11],
             args[12],
+            args[13],
         )
     )
 
@@ -942,8 +944,8 @@ elif cmd == "get_flavor_resources":
     pp.pprint(client.get_flavor_resources())
 
 elif cmd == "start_cluster":
-    if len(args) != 6:
-        print("start_cluster requires 6 args")
+    if len(args) != 7:
+        print("start_cluster requires 7 args")
         sys.exit(1)
     pp.pprint(
         client.start_cluster(
@@ -953,6 +955,7 @@ elif cmd == "start_cluster":
             eval(args[3]),
             args[4],
             args[5],
+            args[6],
         )
     )
 

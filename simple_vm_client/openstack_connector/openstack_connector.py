@@ -847,6 +847,19 @@ class OpenStackConnector:
 
         return text
 
+    def create_save_influxdb_endpoint_script(self, influxdb_endpoint: str) -> bytes:
+        logger.debug(
+            "Creating save influxdb endpoint script",
+            extra={"influxdb_endpoint": influxdb_endpoint},
+        )
+        file_dir = os.path.dirname(os.path.abspath(__file__))
+        script_path = os.path.join(file_dir, "scripts/bash/save_influxdb_endpoint.sh")
+        with open(script_path, "r") as file:
+            text = file.read().replace(
+                "REPLACE_WITH_ACTUAL_INFLUXDB_ENDPOINT", influxdb_endpoint
+            )
+        return encodeutils.safe_encode(text.encode("utf-8"))
+
     def netcat(self, port: int) -> bool:
         host = self.INTERNAL_GATEWAY_IP if self.INTERNAL_GATEWAY_IP else self.GATEWAY_IP
         logger.debug("Checking SSH connectivity", extra={"host": host, "port": port})
@@ -2505,6 +2518,7 @@ class OpenStackConnector:
         additional_user_keys: list[str],
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
         additional_script: str = "",
     ) -> str:
         logger.debug(
@@ -2555,6 +2569,16 @@ class OpenStackConnector:
                 + save_metadata_token_script
             )
 
+        # Must run after the metadata script, which overwrites the config file
+        if influxdb_endpoint:
+            init_script = (
+                init_script
+                + encodeutils.safe_encode("\n".encode("utf-8"))
+                + self.create_save_influxdb_endpoint_script(
+                    influxdb_endpoint=influxdb_endpoint
+                )
+            )
+
         if additional_script:
             init_script = (
                 init_script
@@ -2570,6 +2594,7 @@ class OpenStackConnector:
                 "has_owner_keys": len(additional_owner_keys or []) > 0,
                 "has_user_keys": len(additional_user_keys or []) > 0,
                 "has_metadata_token": metadata_token is not None,
+                "has_influxdb_endpoint": bool(influxdb_endpoint),
                 "has_additional_script": bool(additional_script),
             },
         )
@@ -2591,6 +2616,7 @@ class OpenStackConnector:
         slurm_version: str = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
         additional_script: str = "",
     ) -> str:
         logger.info(
@@ -2645,6 +2671,7 @@ class OpenStackConnector:
                 additional_user_keys=additional_user_keys,
                 metadata_token=metadata_token,
                 metadata_endpoint=metadata_endpoint,
+                influxdb_endpoint=influxdb_endpoint,
                 additional_script=additional_script,
             )
             logger.info(
@@ -2773,6 +2800,7 @@ class OpenStackConnector:
         additional_security_group_ids=None,  # type: ignore
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
         additional_script: str = "",
     ) -> tuple[str, str]:
         logger.info(
@@ -2818,6 +2846,7 @@ class OpenStackConnector:
                 additional_user_keys=additional_user_keys,
                 metadata_token=metadata_token,
                 metadata_endpoint=metadata_endpoint,
+                influxdb_endpoint=influxdb_endpoint,
                 additional_script=additional_script,
             )
             server = self.openstack_connection.create_server(

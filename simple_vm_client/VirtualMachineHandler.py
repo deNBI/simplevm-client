@@ -481,6 +481,7 @@ class VirtualMachineHandler(Iface):
         slurm_version: str = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
         additional_script: str = "",
     ) -> str:
         if research_environment:
@@ -506,6 +507,7 @@ class VirtualMachineHandler(Iface):
             slurm_version=slurm_version,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
+            influxdb_endpoint=influxdb_endpoint,
             additional_script=additional_script,
         )
 
@@ -523,6 +525,7 @@ class VirtualMachineHandler(Iface):
         additional_user_keys: list[str],
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
         additional_script: str = "",
     ) -> str:
         if research_environment:
@@ -546,6 +549,7 @@ class VirtualMachineHandler(Iface):
             additional_security_group_ids=additional_security_group_ids,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
+            influxdb_endpoint=influxdb_endpoint,
             additional_script=additional_script,
         )
         self.forc_connector.set_vm_wait_for_playbook(
@@ -623,8 +627,8 @@ class VirtualMachineHandler(Iface):
         metadata: ClusterInstanceMetadata,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
     ) -> ClusterMessage:
-
         return self.bibigrid_connector.start_cluster(
             public_keys=public_keys,
             master_instance=master_instance,
@@ -632,6 +636,7 @@ class VirtualMachineHandler(Iface):
             metadata=metadata,
             metadata_endpoint=metadata_endpoint,
             metadata_token=metadata_token,
+            influxdb_endpoint=influxdb_endpoint,
         )
 
     def terminate_cluster(self, cluster_id: str) -> dict[str, str]:

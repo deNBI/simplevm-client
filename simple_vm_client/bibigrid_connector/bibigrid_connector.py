@@ -209,6 +209,7 @@ class BibigridConnector:
         metadata: ClusterInstanceMetadata = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        influxdb_endpoint: str = None,
     ) -> ClusterMessage:
         master_volumes = master_instance.volumes if master_instance.volumes else []
         logger.info(
@@ -258,6 +259,8 @@ class BibigridConnector:
                         "vars": {
                             "simplevm_metadata_token": metadata_token,
                             "simplevm_metadata_info_endpoint": metadata_endpoint,
+                            "simplevm_metadata_influxdb_endpoint": influxdb_endpoint
+                            or "",
                         },
                     }
                 ],

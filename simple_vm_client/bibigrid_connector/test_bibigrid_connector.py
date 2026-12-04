@@ -211,6 +211,7 @@ class TestBibigridConnector(unittest.TestCase):
         public_key = "fake_public_key"
         metadata_token = "fake_token"
         metadata_endpoint = "http://fake_endpoint"
+        influxdb_endpoint = "http://fake_influx"
 
         # Mock the response from the requests.post call
         mock_post.return_value.json.return_value = {
@@ -226,6 +227,7 @@ class TestBibigridConnector(unittest.TestCase):
             metadata=METADATA,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
+            influxdb_endpoint=influxdb_endpoint,
         )
         wI = []
         for wk in DEFAULT_WORKER_INSTANCES:
@@ -265,6 +267,7 @@ class TestBibigridConnector(unittest.TestCase):
                         "vars": {
                             "simplevm_metadata_token": metadata_token,
                             "simplevm_metadata_info_endpoint": metadata_endpoint,
+                            "simplevm_metadata_influxdb_endpoint": influxdb_endpoint,
                         },
                     }
                 ],

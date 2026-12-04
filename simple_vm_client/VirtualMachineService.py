@@ -249,6 +249,7 @@ class Iface(object):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         """
         Parameters:
@@ -267,6 +268,7 @@ class Iface(object):
          - metadata_token
          - metadata_endpoint
          - additional_script
+         - influxdb_endpoint
 
         """
 
@@ -306,6 +308,7 @@ class Iface(object):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         """
         Start a new server with custom key for ansible.
@@ -324,6 +327,7 @@ class Iface(object):
          - metadata_token
          - metadata_endpoint
          - additional_script
+         - influxdb_endpoint
 
         """
 
@@ -509,8 +513,7 @@ class Iface(object):
 
     def get_servers_by_ids(self, server_ids):
         """
-        * Get list of servers by ids
-           *
+        Get list of servers by ids
 
         Parameters:
          - server_ids
@@ -522,8 +525,7 @@ class Iface(object):
 
     def get_servers_by_bibigrid_id(self, bibigrid_id):
         """
-        * Get servers by bibigrid cluster id.
-           *
+        Get servers by bibigrid cluster id.
 
         Parameters:
          - bibigrid_id
@@ -695,6 +697,7 @@ class Iface(object):
         metadata,
         metadata_token,
         metadata_endpoint,
+        influxdb_endpoint,
     ):
         """
         Parameters:
@@ -704,6 +707,7 @@ class Iface(object):
          - metadata
          - metadata_token
          - metadata_endpoint
+         - influxdb_endpoint
 
         """
 
@@ -1820,6 +1824,7 @@ class Client(Iface):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         """
         Parameters:
@@ -1838,6 +1843,7 @@ class Client(Iface):
          - metadata_token
          - metadata_endpoint
          - additional_script
+         - influxdb_endpoint
 
         """
         self.send_start_server(
@@ -1856,6 +1862,7 @@ class Client(Iface):
             metadata_token,
             metadata_endpoint,
             additional_script,
+            influxdb_endpoint,
         )
         return self.recv_start_server()
 
@@ -1876,6 +1883,7 @@ class Client(Iface):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         self._oprot.writeMessageBegin("start_server", TMessageType.CALL, self._seqid)
         args = start_server_args()
@@ -1894,6 +1902,7 @@ class Client(Iface):
         args.metadata_token = metadata_token
         args.metadata_endpoint = metadata_endpoint
         args.additional_script = additional_script
+        args.influxdb_endpoint = influxdb_endpoint
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
         self._oprot.trans.flush()
@@ -2074,6 +2083,7 @@ class Client(Iface):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         """
         Start a new server with custom key for ansible.
@@ -2092,6 +2102,7 @@ class Client(Iface):
          - metadata_token
          - metadata_endpoint
          - additional_script
+         - influxdb_endpoint
 
         """
         self.send_start_server_with_custom_key(
@@ -2108,6 +2119,7 @@ class Client(Iface):
             metadata_token,
             metadata_endpoint,
             additional_script,
+            influxdb_endpoint,
         )
         return self.recv_start_server_with_custom_key()
 
@@ -2126,6 +2138,7 @@ class Client(Iface):
         metadata_token,
         metadata_endpoint,
         additional_script,
+        influxdb_endpoint,
     ):
         self._oprot.writeMessageBegin(
             "start_server_with_custom_key", TMessageType.CALL, self._seqid
@@ -2144,6 +2157,7 @@ class Client(Iface):
         args.metadata_token = metadata_token
         args.metadata_endpoint = metadata_endpoint
         args.additional_script = additional_script
+        args.influxdb_endpoint = influxdb_endpoint
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
         self._oprot.trans.flush()
@@ -3019,8 +3033,7 @@ class Client(Iface):
 
     def get_servers_by_ids(self, server_ids):
         """
-        * Get list of servers by ids
-           *
+        Get list of servers by ids
 
         Parameters:
          - server_ids
@@ -3090,8 +3103,7 @@ class Client(Iface):
 
     def get_servers_by_bibigrid_id(self, bibigrid_id):
         """
-        * Get servers by bibigrid cluster id.
-           *
+        Get servers by bibigrid cluster id.
 
         Parameters:
          - bibigrid_id
@@ -3813,6 +3825,7 @@ class Client(Iface):
         metadata,
         metadata_token,
         metadata_endpoint,
+        influxdb_endpoint,
     ):
         """
         Parameters:
@@ -3822,6 +3835,7 @@ class Client(Iface):
          - metadata
          - metadata_token
          - metadata_endpoint
+         - influxdb_endpoint
 
         """
         self.send_start_cluster(
@@ -3831,6 +3845,7 @@ class Client(Iface):
             metadata,
             metadata_token,
             metadata_endpoint,
+            influxdb_endpoint,
         )
         return self.recv_start_cluster()
 
@@ -3842,6 +3857,7 @@ class Client(Iface):
         metadata,
         metadata_token,
         metadata_endpoint,
+        influxdb_endpoint,
     ):
         self._oprot.writeMessageBegin("start_cluster", TMessageType.CALL, self._seqid)
         args = start_cluster_args()
@@ -3851,6 +3867,7 @@ class Client(Iface):
         args.metadata = metadata
         args.metadata_token = metadata_token
         args.metadata_endpoint = metadata_endpoint
+        args.influxdb_endpoint = influxdb_endpoint
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
         self._oprot.trans.flush()
@@ -5378,6 +5395,7 @@ class Processor(Iface, TProcessor):
                 args.metadata_token,
                 args.metadata_endpoint,
                 args.additional_script,
+                args.influxdb_endpoint,
             )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
@@ -5535,6 +5553,7 @@ class Processor(Iface, TProcessor):
                 args.metadata_token,
                 args.metadata_endpoint,
                 args.additional_script,
+                args.influxdb_endpoint,
             )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
@@ -6727,6 +6746,7 @@ class Processor(Iface, TProcessor):
                 args.metadata,
                 args.metadata_token,
                 args.metadata_endpoint,
+                args.influxdb_endpoint,
             )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
@@ -11925,6 +11945,7 @@ class start_server_args(object):
      - metadata_token
      - metadata_endpoint
      - additional_script
+     - influxdb_endpoint
 
     """
 
@@ -11947,6 +11968,7 @@ class start_server_args(object):
         metadata_token=None,
         metadata_endpoint=None,
         additional_script=None,
+        influxdb_endpoint=None,
     ):
         self.flavor_name = flavor_name
         self.image_name = image_name
@@ -11963,6 +11985,7 @@ class start_server_args(object):
         self.metadata_token = metadata_token
         self.metadata_endpoint = metadata_endpoint
         self.additional_script = additional_script
+        self.influxdb_endpoint = influxdb_endpoint
 
     def read(self, iprot):
         if (
@@ -12167,6 +12190,15 @@ class start_server_args(object):
                     )
                 else:
                     iprot.skip(ftype)
+            elif fid == 17:
+                if ftype == TType.STRING:
+                    self.influxdb_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
+                else:
+                    iprot.skip(ftype)
             else:
                 iprot.skip(ftype)
             iprot.readFieldEnd()
@@ -12329,6 +12361,14 @@ class start_server_args(object):
                 else self.additional_script
             )
             oprot.writeFieldEnd()
+        if self.influxdb_endpoint is not None:
+            oprot.writeFieldBegin("influxdb_endpoint", TType.STRING, 17)
+            oprot.writeString(
+                self.influxdb_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.influxdb_endpoint
+            )
+            oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -12455,6 +12495,13 @@ start_server_args.thrift_spec = (
         "UTF8",
         None,
     ),  # 16
+    (
+        17,
+        TType.STRING,
+        "influxdb_endpoint",
+        "UTF8",
+        None,
+    ),  # 17
 )
 
 
@@ -13241,6 +13288,7 @@ class start_server_with_custom_key_args(object):
      - metadata_token
      - metadata_endpoint
      - additional_script
+     - influxdb_endpoint
 
     """
 
@@ -13261,6 +13309,7 @@ class start_server_with_custom_key_args(object):
         metadata_token=None,
         metadata_endpoint=None,
         additional_script=None,
+        influxdb_endpoint=None,
     ):
         self.flavor_name = flavor_name
         self.image_name = image_name
@@ -13275,6 +13324,7 @@ class start_server_with_custom_key_args(object):
         self.metadata_token = metadata_token
         self.metadata_endpoint = metadata_endpoint
         self.additional_script = additional_script
+        self.influxdb_endpoint = influxdb_endpoint
 
     def read(self, iprot):
         if (
@@ -13461,6 +13511,15 @@ class start_server_with_custom_key_args(object):
                     )
                 else:
                     iprot.skip(ftype)
+            elif fid == 15:
+                if ftype == TType.STRING:
+                    self.influxdb_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
+                else:
+                    iprot.skip(ftype)
             else:
                 iprot.skip(ftype)
             iprot.readFieldEnd()
@@ -13607,6 +13666,14 @@ class start_server_with_custom_key_args(object):
                 else self.additional_script
             )
             oprot.writeFieldEnd()
+        if self.influxdb_endpoint is not None:
+            oprot.writeFieldBegin("influxdb_endpoint", TType.STRING, 15)
+            oprot.writeString(
+                self.influxdb_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.influxdb_endpoint
+            )
+            oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -13719,6 +13786,13 @@ start_server_with_custom_key_args.thrift_spec = (
         "UTF8",
         None,
     ),  # 14
+    (
+        15,
+        TType.STRING,
+        "influxdb_endpoint",
+        "UTF8",
+        None,
+    ),  # 15
 )
 
 
@@ -21760,6 +21834,7 @@ class start_cluster_args(object):
      - metadata
      - metadata_token
      - metadata_endpoint
+     - influxdb_endpoint
 
     """
 
@@ -21773,6 +21848,7 @@ class start_cluster_args(object):
         metadata=None,
         metadata_token=None,
         metadata_endpoint=None,
+        influxdb_endpoint=None,
     ):
         self.public_keys = public_keys
         self.master_instance = master_instance
@@ -21780,6 +21856,7 @@ class start_cluster_args(object):
         self.metadata = metadata
         self.metadata_token = metadata_token
         self.metadata_endpoint = metadata_endpoint
+        self.influxdb_endpoint = influxdb_endpoint
 
     def read(self, iprot):
         if (
@@ -21849,6 +21926,15 @@ class start_cluster_args(object):
                     )
                 else:
                     iprot.skip(ftype)
+            elif fid == 7:
+                if ftype == TType.STRING:
+                    self.influxdb_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
+                else:
+                    iprot.skip(ftype)
             else:
                 iprot.skip(ftype)
             iprot.readFieldEnd()
@@ -21900,6 +21986,14 @@ class start_cluster_args(object):
                 self.metadata_endpoint.encode("utf-8")
                 if sys.version_info[0] == 2
                 else self.metadata_endpoint
+            )
+            oprot.writeFieldEnd()
+        if self.influxdb_endpoint is not None:
+            oprot.writeFieldBegin("influxdb_endpoint", TType.STRING, 7)
+            oprot.writeString(
+                self.influxdb_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.influxdb_endpoint
             )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -21964,6 +22058,13 @@ start_cluster_args.thrift_spec = (
         "UTF8",
         None,
     ),  # 6
+    (
+        7,
+        TType.STRING,
+        "influxdb_endpoint",
+        "UTF8",
+        None,
+    ),  # 7
 )
 
 

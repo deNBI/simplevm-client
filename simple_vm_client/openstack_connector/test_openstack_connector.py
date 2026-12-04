@@ -2040,6 +2040,7 @@ class TestOpenStackConnector(unittest.TestCase):
             additional_user_keys=additional_user_keys,
             metadata_token="test",
             metadata_endpoint=None,
+            influxdb_endpoint=None,
             additional_script="",
         )
 
@@ -2365,6 +2366,7 @@ class TestOpenStackConnector(unittest.TestCase):
             additional_owner_keys=additional_owner_keys,
             metadata_token="test",
             metadata_endpoint=None,
+            influxdb_endpoint=None,
             additional_script="",
         )
 
@@ -2501,6 +2503,45 @@ class TestOpenStackConnector(unittest.TestCase):
             + b"\nmock_mount_script"
         )
         self.assertEqual(result, expected_result)
+
+    def test_create_userdata_with_influxdb_endpoint_only(self):
+        result = self.openstack_connector.create_userdata(
+            volume_ids_path_new=[],
+            volume_ids_path_attach=[],
+            additional_owner_keys=[],
+            additional_user_keys=[],
+            influxdb_endpoint="http://influx.endpoint",
+        )
+        self.assertIn(b"INFLUXDB_ENDPOINT_ESCAPED='http://influx.endpoint'", result)
+        self.assertNotIn(b"METADATA_ACCESS_TOKEN", result)
+        self.assertNotIn(b"REPLACE_WITH_ACTUAL", result)
+
+    def test_create_userdata_influxdb_after_metadata(self):
+        result = self.openstack_connector.create_userdata(
+            volume_ids_path_new=[],
+            volume_ids_path_attach=[],
+            additional_owner_keys=[],
+            additional_user_keys=[],
+            metadata_token="token",
+            metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
+        )
+        self.assertNotIn(b"REPLACE_WITH_ACTUAL", result)
+        self.assertLess(
+            result.index(b"METADATA_ACCESS_TOKEN="),
+            result.index(b"INFLUXDB_ENDPOINT="),
+        )
+
+    def test_create_userdata_without_influxdb_endpoint(self):
+        result = self.openstack_connector.create_userdata(
+            volume_ids_path_new=[],
+            volume_ids_path_attach=[],
+            additional_owner_keys=[],
+            additional_user_keys=[],
+            metadata_token="token",
+            metadata_endpoint="http://metadata.endpoint",
+        )
+        self.assertNotIn(b"INFLUXDB_ENDPOINT", result)
 
     @patch.object(OpenStackConnector, "get_server")
     def test_get_vm_ports(self, mock_get_server):

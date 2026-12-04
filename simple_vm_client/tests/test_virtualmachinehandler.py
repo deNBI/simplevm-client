@@ -481,6 +481,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             additional_security_group_ids=[],
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
         )
         self.handler.openstack_connector.start_server.assert_called_once_with(
             flavor_name=FLAVOR.name,
@@ -497,6 +498,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             slurm_version=None,
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
             additional_script="",
         )
 
@@ -515,6 +517,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             additional_security_group_ids=[],
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
         )
         self.handler.openstack_connector.start_server.assert_called_once_with(
             flavor_name=FLAVOR.name,
@@ -531,6 +534,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             slurm_version=None,
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
             additional_script="",
         )
 
@@ -552,6 +556,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             additional_user_keys=[],
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
             additional_script="test",
         )
         self.handler.openstack_connector.start_server_with_playbook.assert_called_once_with(
@@ -567,6 +572,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             research_environment_metadata=None,
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
             additional_script="test",
         )
         self.handler.forc_connector.set_vm_wait_for_playbook.assert_called_once_with(
@@ -594,6 +600,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             additional_user_keys=[],
             metadata_token="test",
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
         )
         self.handler.openstack_connector.start_server_with_playbook.assert_called_once_with(
             flavor_name=FLAVOR.name,
@@ -608,6 +615,7 @@ class TestVirtualMachineHandler(unittest.TestCase):
             additional_owner_keys=[],
             additional_user_keys=[],
             metadata_endpoint="http://metadata.endpoint",
+            influxdb_endpoint="http://influx.endpoint",
             additional_script="",
         )
         self.handler.forc_connector.set_vm_wait_for_playbook.assert_called_once_with(
@@ -689,12 +697,16 @@ class TestVirtualMachineHandler(unittest.TestCase):
             master_instance=master,
             worker_instances=worker_instances,
             metadata=CLUSTTER_METADATA,
+            influxdb_endpoint="http://influx.endpoint",
         )
         self.handler.bibigrid_connector.start_cluster.assert_called_once_with(
             public_keys=["pub"],
             master_instance=master,
             worker_instances=worker_instances,
             metadata=CLUSTTER_METADATA,
+            metadata_endpoint=None,
+            metadata_token=None,
+            influxdb_endpoint="http://influx.endpoint",
         )
 
     def test_terminate_cluster(self):
