@@ -625,7 +625,10 @@ service VirtualMachineService {
      13:optional string slurm_version,
      14:optional string metadata_token,
      15:optional string metadata_endpoint,
-     16:optional string additional_script
+     16:optional string s3_bucket,
+     17:optional string s3_mount_path,
+     18:optional map<string,string> s3_auth_credentials,
+     19:optional string additional_script
 
 
     )
@@ -674,7 +677,10 @@ service VirtualMachineService {
     11:list <string> additional_user_keys,
     12:optional string metadata_token,
     13:optional string metadata_endpoint,
-    14:optional string additional_script
+    14:optional string s3_bucket,
+    15:optional string s3_mount_path,
+    16:optional map<string,string> s3_auth_credentials,
+    17:optional string additional_script
 
 
 

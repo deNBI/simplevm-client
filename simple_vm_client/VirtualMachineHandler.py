@@ -481,8 +481,14 @@ class VirtualMachineHandler(Iface):
         slurm_version: str = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        s3_bucket: str = None,
+        s3_mount_path: str = None,
+        s3_auth_credentials: dict[str, str] = None,
         additional_script: str = "",
     ) -> str:
+        use_s3_auth_credentials = None,
+        if s3_bucket and s3_mount_path and s3_auth_credentials:
+            use_s3_auth_credentials = self.openstack_connector.create_s3_auth_credentials(s3_auth_credentials)
         if research_environment:
             research_environment_metadata = (
                 self.forc_connector.get_metadata_by_research_environment(
@@ -506,6 +512,9 @@ class VirtualMachineHandler(Iface):
             slurm_version=slurm_version,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
+            s3_auth_credentials=use_s3_auth_credentials,
+            s3_bucket=s3_bucket,
+            s3_mount_path=s3_mount_path,
             additional_script=additional_script,
         )
 
@@ -523,8 +532,14 @@ class VirtualMachineHandler(Iface):
         additional_user_keys: list[str],
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        s3_bucket: str = None,
+        s3_mount_path: str = None,
+        s3_auth_credentials: dict[str, str] = None,
         additional_script: str = "",
     ) -> str:
+        use_s3_auth_credentials = None,
+        if s3_bucket and s3_mount_path and s3_auth_credentials:
+            use_s3_auth_credentials = self.openstack_connector.create_s3_auth_credentials(s3_auth_credentials)
         if research_environment:
             research_environment_metadata = (
                 self.forc_connector.get_metadata_by_research_environment(
@@ -546,6 +561,9 @@ class VirtualMachineHandler(Iface):
             additional_security_group_ids=additional_security_group_ids,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
+            s3_auth_credentials=use_s3_auth_credentials,
+            s3_bucket=s3_bucket,
+            s3_mount_path=s3_mount_path,
             additional_script=additional_script,
         )
         self.forc_connector.set_vm_wait_for_playbook(
