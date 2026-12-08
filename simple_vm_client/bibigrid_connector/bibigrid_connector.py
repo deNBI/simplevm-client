@@ -211,6 +211,7 @@ class BibigridConnector:
         metadata: ClusterInstanceMetadata = None,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        cluster_name: str = None,
     ) -> ClusterMessage:
         master_volumes = master_instance.volumes if master_instance.volumes else []
         logger.info(
@@ -258,11 +259,14 @@ class BibigridConnector:
         # the pulsar userRoles (one for the master/pulsar host, one for the
         # workers). Replace with an explicit flag/tag once testing is over.
         if "pulsar" in master_instance.image.lower():
-            # Autogenerate a RabbitMQ account for the testing phase. Only the
-            # user + password are secrets (mq mode); the user enters the account
-            # in the Galaxy BYOC form (from the byoc-connection.yml summary).
-            pulsar_byoc_name = "simplevm_test"
-            pulsar_mq_user = f"galaxy_{pulsar_byoc_name}_byoc"
+            # Derive the RabbitMQ account from the (unique) cluster name so each
+            # cluster gets its own account: <name>.lower() + "-pulsar". The user
+            # enters this account in the Galaxy BYOC form (from the
+            # byoc-secrets.yml summary). Only the password is a real secret
+            # (mq mode); the username is deterministic from the cluster name.
+            # Falls back to a generated name if the caller did not supply one.
+            base = (cluster_name or f"simplevm_{secrets.token_hex(4)}").lower()
+            pulsar_mq_user = f"{base}-pulsar"
             # Alphanumerical (the Galaxy BYOC form requires "alphanumerical, at
             # least 10 characters"). token_hex -> 32 hex chars (0-9a-f).
             pulsar_mq_password = secrets.token_hex(16)
