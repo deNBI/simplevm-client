@@ -695,7 +695,7 @@ class Iface(object):
         """
         pass
 
-    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint):
+    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
         """
         Parameters:
          - public_keys
@@ -704,6 +704,7 @@ class Iface(object):
          - metadata
          - metadata_token
          - metadata_endpoint
+         - cluster_name
 
         """
         pass
@@ -3407,7 +3408,7 @@ class Client(Iface):
             return result.success
         raise TApplicationException(TApplicationException.MISSING_RESULT, "get_flavor_resources failed: unknown result")
 
-    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint):
+    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
         """
         Parameters:
          - public_keys
@@ -3416,12 +3417,13 @@ class Client(Iface):
          - metadata
          - metadata_token
          - metadata_endpoint
+         - cluster_name
 
         """
-        self.send_start_cluster(public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint)
+        self.send_start_cluster(public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name)
         return self.recv_start_cluster()
 
-    def send_start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint):
+    def send_start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
         self._oprot.writeMessageBegin('start_cluster', TMessageType.CALL, self._seqid)
         args = start_cluster_args()
         args.public_keys = public_keys
@@ -3430,6 +3432,7 @@ class Client(Iface):
         args.metadata = metadata
         args.metadata_token = metadata_token
         args.metadata_endpoint = metadata_endpoint
+        args.cluster_name = cluster_name
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
         self._oprot.trans.flush()
@@ -5948,7 +5951,7 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = start_cluster_result()
         try:
-            result.success = self._handler.start_cluster(args.public_keys, args.master_instance, args.worker_instances, args.metadata, args.metadata_token, args.metadata_endpoint)
+            result.success = self._handler.start_cluster(args.public_keys, args.master_instance, args.worker_instances, args.metadata, args.metadata_token, args.metadata_endpoint, args.cluster_name)
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -16985,18 +16988,20 @@ class start_cluster_args(object):
      - metadata
      - metadata_token
      - metadata_endpoint
+     - cluster_name
 
     """
     thrift_spec = None
 
 
-    def __init__(self, public_keys = None, master_instance = None, worker_instances = None, metadata = None, metadata_token = None, metadata_endpoint = None,):
+    def __init__(self, public_keys = None, master_instance = None, worker_instances = None, metadata = None, metadata_token = None, metadata_endpoint = None, cluster_name = None,):
         self.public_keys = public_keys
         self.master_instance = master_instance
         self.worker_instances = worker_instances
         self.metadata = metadata
         self.metadata_token = metadata_token
         self.metadata_endpoint = metadata_endpoint
+        self.cluster_name = cluster_name
 
     def read(self, iprot):
         if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
@@ -17050,6 +17055,11 @@ class start_cluster_args(object):
                     self.metadata_endpoint = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
+            elif fid == 7:
+                if ftype == TType.STRING:
+                    self.cluster_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                else:
+                    iprot.skip(ftype)
             else:
                 iprot.skip(ftype)
             iprot.readFieldEnd()
@@ -17091,6 +17101,10 @@ class start_cluster_args(object):
             oprot.writeFieldBegin('metadata_endpoint', TType.STRING, 6)
             oprot.writeString(self.metadata_endpoint.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_endpoint)
             oprot.writeFieldEnd()
+        if self.cluster_name is not None:
+            oprot.writeFieldBegin('cluster_name', TType.STRING, 7)
+            oprot.writeString(self.cluster_name.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_name)
+            oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -17116,6 +17130,7 @@ start_cluster_args.thrift_spec = (
     (4, TType.STRUCT, 'metadata', [ClusterInstanceMetadata, None], None, ),  # 4
     (5, TType.STRING, 'metadata_token', 'UTF8', None, ),  # 5
     (6, TType.STRING, 'metadata_endpoint', 'UTF8', None, ),  # 6
+    (7, TType.STRING, 'cluster_name', 'UTF8', None, ),  # 7
 )
 
 

@@ -95,7 +95,7 @@ if len(sys.argv) <= 1 or sys.argv[1] == '--help':
     print('  string create_snapshot(string openstack_id, string name, string username,  base_tags, string description)')
     print('   get_limits()')
     print('   get_flavor_resources()')
-    print('  ClusterMessage start_cluster( public_keys, ClusterInstance master_instance,  worker_instances, ClusterInstanceMetadata metadata, string metadata_token, string metadata_endpoint)')
+    print('  ClusterMessage start_cluster( public_keys, ClusterInstance master_instance,  worker_instances, ClusterInstanceMetadata metadata, string metadata_token, string metadata_endpoint, string cluster_name)')
     print('  void terminate_cluster(string cluster_id)')
     print('  void delete_image(string image_id)')
     print('  void detach_volume(string volume_id, string server_id)')
@@ -616,10 +616,10 @@ elif cmd == 'get_flavor_resources':
     pp.pprint(client.get_flavor_resources())
 
 elif cmd == 'start_cluster':
-    if len(args) != 6:
-        print('start_cluster requires 6 args')
+    if len(args) != 7:
+        print('start_cluster requires 7 args')
         sys.exit(1)
-    pp.pprint(client.start_cluster(eval(args[0]), eval(args[1]), eval(args[2]), eval(args[3]), args[4], args[5],))
+    pp.pprint(client.start_cluster(eval(args[0]), eval(args[1]), eval(args[2]), eval(args[3]), args[4], args[5], args[6],))
 
 elif cmd == 'terminate_cluster':
     if len(args) != 1:
