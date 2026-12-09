@@ -295,12 +295,56 @@ class TestBibigridConnector(unittest.TestCase):
 
         self.assertEqual(result, ClusterMessage(cluster_id="123", message="started"))
 
+    def test_build_user_roles_non_pulsar(self):
+        master = ClusterInstance(image="master_image", type="flavor", volumes=[])
+
+        user_roles = self.connector.build_user_roles(
+            master_instance=master,
+            cluster_name="SomeCluster",
+            metadata_token="token",
+            metadata_endpoint="http://meta",
+        )
+
+        # Only the always-present metadata role, unchanged.
+        self.assertEqual(len(user_roles), 1)
+        self.assertEqual(user_roles[0]["hosts"], ["master"])
+        self.assertEqual(user_roles[0]["roles"], [{"name": "simplevm_metadata"}])
+        self.assertEqual(
+            user_roles[0]["vars"],
+            {
+                "simplevm_metadata_token": "token",
+                "simplevm_metadata_info_endpoint": "http://meta",
+            },
+        )
+
+    def test_build_user_roles_pulsar(self):
+        master = ClusterInstance(image="pulsar-master", type="flavor", volumes=[])
+
+        user_roles = self.connector.build_user_roles(
+            master_instance=master,
+            cluster_name="BoilingAnteaterCluster_100",
+            metadata_token="token",
+            metadata_endpoint="http://meta",
+        )
+
+        # Metadata role plus the two pulsar roles.
+        self.assertEqual(len(user_roles), 3)
+        self.assertEqual(user_roles[0]["roles"], [{"name": "simplevm_metadata"}])
+        for role in user_roles[1:]:
+            self.assertEqual(role["roles"], [{"name": "pulsar"}])
+        self.assertEqual(user_roles[1]["hosts"], ["master"])
+        self.assertEqual(user_roles[2]["hosts"], ["workers"])
+
     def test_is_pulsar_cluster(self):
-        pulsar_master = ClusterInstance(image="pulsar-master", type="flavor", volumes=[])
+        pulsar_master = ClusterInstance(
+            image="pulsar-master", type="flavor", volumes=[]
+        )
         non_pulsar_master = ClusterInstance(
             image="master_image", type="flavor", volumes=[]
         )
-        case_insensitive = ClusterInstance(image="MyPulsarImage", type="flavor", volumes=[])
+        case_insensitive = ClusterInstance(
+            image="MyPulsarImage", type="flavor", volumes=[]
+        )
 
         self.assertTrue(self.connector._is_pulsar_cluster(pulsar_master))
         self.assertFalse(self.connector._is_pulsar_cluster(non_pulsar_master))
