@@ -42,6 +42,34 @@ MIN_CORES = "min_cores"
 FILENAME = "resenv_repo"
 
 
+class CommunityResenvMetadata:
+    """Community-resenvs Template: Playbook-Repo + metadata.yaml (nested Format)."""
+
+    def __init__(
+        self,
+        template_name: str,
+        port: str,
+        repo_url: str,
+        repo_sha: str = "",
+        title: str = "",
+        description: str = "",
+        logo_url: str = "",
+        info_url: str = "",
+        disclaimer: str = "",
+        version: str = "",
+    ):
+        self.template_name = template_name
+        self.port = port
+        self.repo_url = repo_url
+        self.repo_sha = repo_sha
+        self.title = title
+        self.description = description
+        self.logo_url = logo_url
+        self.info_url = info_url
+        self.disclaimer = disclaimer
+        self.version = version
+
+
 class ResearchEnvironmentMetadata:
     def __init__(
         self,
@@ -102,10 +130,12 @@ class Template(object):
         github_playbook_repo: str,
         forc_backend_url: str,
         forc_api_key: str,
+        community_resenvs_repos: list[str] | None = None,
     ):
         self.GITHUB_PLAYBOOKS_REPO = github_playbook_repo
         self.FORC_BACKEND_URL = forc_backend_url
         self.FORC_API_KEY = forc_api_key
+        self.COMMUNITY_RESENV_REPOS = community_resenvs_repos or []
         if not self.FORC_BACKEND_URL:
             logger.info("No FORC URL defined. Skipping Forc...")
         self.TEMPLATES_URL = (
@@ -120,8 +150,10 @@ class Template(object):
         self._all_templates = [CONDA]
         self._loaded_resenv_metadata: dict[str, ResearchEnvironmentMetadata] = {}
         self._allowed_forc_templates: list[ResearchEnvironmentTemplate] = []
+        self._community_resenvs: dict[str, CommunityResenvMetadata] = {}
 
         self.update_playbooks()
+        self.update_community_playbooks()
 
     @property
     def loaded_research_env_metadata(self) -> dict[str, ResearchEnvironmentMetadata]:
@@ -247,6 +279,101 @@ class Template(object):
     def is_update_locked(self):
         return Template.is_locked
 
+    def _download_and_extract_community_playbooks(self) -> None:
+        for repo_url in self.COMMUNITY_RESENV_REPOS:
+            logger.info(f"STARTED update of community resenvs from - {repo_url}")
+            temp_filename = tempfile.mkstemp()[1]
+            try:
+                r = requests.get(repo_url)
+                r.raise_for_status()
+                with open(temp_filename, "wb") as output_file:
+                    output_file.write(r.content)
+                logger.info("Community resenvs download completed")
+                temp_dir = tempfile.mkdtemp()
+                try:
+                    with zipfile.ZipFile(temp_filename, "r") as zip_ref:
+                        zip_ref.extractall(temp_dir)
+                    # GitHub zips have a wrapper dir (e.g. community-resenvs-main/),
+                    # move its contents up one level
+                    entries = list(Path(temp_dir).iterdir())
+                    if len(entries) == 1 and entries[0].is_dir():
+                        temp_dir = str(entries[0])
+                    for src_path in Path(temp_dir).rglob("*"):
+                        rel_path = os.path.relpath(src_path, temp_dir)
+                        dest_path = Path(
+                            Template.get_playbook_community_resenvs_dir(), rel_path
+                        )
+                        if not dest_path.parent.exists():
+                            dest_path.parent.mkdir(parents=True)
+                        shutil.move(str(src_path), str(dest_path))
+                finally:
+                    shutil.rmtree(temp_dir, ignore_errors=True)
+            finally:
+                if os.path.exists(temp_filename):
+                    os.remove(temp_filename)
+
+    def _load_community_resenv_metadata(self) -> None:
+        community_dir = Template.get_playbook_community_resenvs_dir()
+        if not os.path.isdir(community_dir):
+            return
+        for entry in os.listdir(community_dir):
+            entry_path = os.path.join(community_dir, entry)
+            if not os.path.isdir(entry_path):
+                continue
+            for meta_file in ("metadata.yaml", "metadata.yml", "metadata.json"):
+                meta_path = os.path.join(entry_path, meta_file)
+                if os.path.isfile(meta_path):
+                    self._process_community_metadata(meta_path, entry)
+                    break
+
+    def _process_community_metadata(self, meta_path: str, template_name: str) -> None:
+        with open(meta_path) as f:
+            data = yaml.load(f, Loader=yaml.FullLoader) or {}
+        info = data.get("info", {}) or {}
+        source = data.get("source", {}) or {}
+        display = data.get("information_for_display", {}) or {}
+        try:
+            metadata = CommunityResenvMetadata(
+                template_name=info.get("template_name", template_name),
+                port=str(info.get("port", "")),
+                repo_url=source.get("repo_url", ""),
+                repo_sha=source.get("repo_sha", ""),
+                title=display.get("title", "") or "",
+                description=display.get("description", "") or "",
+                logo_url=display.get("logo_url", "") or "",
+                info_url=display.get("info_url", "") or "",
+                disclaimer=display.get("disclaimer", "") or "",
+                version=display.get("version", "") or "",
+            )
+        except Exception as e:
+            logger.exception(f"Failed to parse community metadata {meta_path}: {e}")
+            return
+        self._community_resenvs[metadata.template_name] = metadata
+        logger.info(
+            f"Loaded community resenv: {metadata.template_name} "
+            f"(repo={metadata.repo_url}, sha={metadata.repo_sha})"
+        )
+
+    def update_community_playbooks(self) -> None:
+        if not self.COMMUNITY_RESENV_REPOS:
+            return
+        Template.is_locked = True
+        try:
+            self._download_and_extract_community_playbooks()
+            self._load_community_resenv_metadata()
+            logger.info(
+                f"Loaded community resenvs: {list(self._community_resenvs.keys())}"
+            )
+        except Exception:
+            logger.exception("Could not update community playbooks")
+        finally:
+            Template.is_locked = False
+
+    def get_community_resenv_metadata(
+        self, template_name: str
+    ) -> CommunityResenvMetadata | None:
+        return self._community_resenvs.get(template_name)
+
     def _get_forc_templates(self) -> list[dict]:
         if self.TEMPLATES_URL:
             try:
@@ -289,6 +416,12 @@ class Template(object):
         return dir_path
 
     @staticmethod
+    def get_playbook_community_resenvs_dir() -> str:
+        dir = f"{os.path.dirname(os.path.realpath(__file__))}/plays/community_resenvs/"
+        Path(dir).mkdir(parents=True, exist_ok=True)
+        return dir
+
+    @staticmethod
     def get_playbook_resenvs_dir() -> str:
         Path(f"{os.path.dirname(os.path.realpath(__file__))}/plays/resenvs/").mkdir(
             parents=True, exist_ok=True
@@ -316,6 +449,31 @@ class Template(object):
                 allow_disable_auth=metadata.allow_disable_auth,
             )
             self._allowed_forc_templates.append(template)
+
+    def _add_community_template(self, metadata: CommunityResenvMetadata) -> None:
+        logger.info(f"Add community template {metadata.template_name} to allowed")
+        information_for_display: dict[str, str] = {}
+        if metadata.disclaimer:
+            information_for_display["disclaimer"] = metadata.disclaimer
+        if metadata.version:
+            information_for_display["version"] = metadata.version
+        template = ResearchEnvironmentTemplate(
+            template_name=metadata.template_name,
+            title=metadata.title,
+            description=metadata.description,
+            logo_url=metadata.logo_url,
+            info_url=metadata.info_url,
+            port=int(metadata.port) if metadata.port else 0,
+            incompatible_versions=[],
+            securitygroup_name=f"_{metadata.template_name}",
+            is_maintained=False,
+            information_for_display=information_for_display,
+            min_ram=0,
+            min_cores=0,
+            create_only_backend=False,
+            allow_disable_auth=False,
+        )
+        self._allowed_forc_templates.append(template)
 
     def _load_resenv_metadata(self) -> list[ResearchEnvironmentMetadata]:
         templates_metadata = []
@@ -371,6 +529,8 @@ class Template(object):
         logger.info(output)
 
     def get_allowed_templates(self) -> list[ResearchEnvironmentTemplate]:
+        for metadata in self._community_resenvs.values():
+            self._add_community_template(metadata)
         logger.info("Allowed templates:")
         for template in self._allowed_forc_templates:
             logger.info(template)

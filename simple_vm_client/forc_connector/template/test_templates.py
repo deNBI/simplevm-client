@@ -11,6 +11,7 @@ import yaml
 from simple_vm_client.forc_connector.template.template import (
     CONDA,
     FILENAME,
+    CommunityResenvMetadata,
     ResearchEnvironmentMetadata,
     Template,
 )
@@ -104,13 +105,18 @@ class TestTemplate(unittest.TestCase):
         return copy.deepcopy(METADATA_EXAMPLE)
 
     def init_template(
-        self, github_playbook_repo=None, forc_backend_url="", forc_api_key="1234"
+        self,
+        github_playbook_repo=None,
+        forc_backend_url="",
+        forc_api_key="1234",
+        community_resenvs_repos=None,
     ):
-        with patch.object(Template, "__init__", lambda x, y, z: None):
+        with patch.object(Template, "__init__", lambda x, y, z, w=None: None):
             template = Template(None, None)
             template.FORC_BACKEND_URL = forc_backend_url
             template.GITHUB_PLAYBOOKS_REPO = github_playbook_repo
             template.FORC_API_KEY = forc_api_key
+            template.COMMUNITY_RESENV_REPOS = community_resenvs_repos or []
             template.TEMPLATES_URL = f"{template.FORC_BACKEND_URL}templates"
             template.BACKENDS_URL = f"{template.FORC_BACKEND_URL}backends"
             template.BACKENDS_BY_OWNER_URL = f"{template.BACKENDS_URL}/byOwner"
@@ -121,6 +127,7 @@ class TestTemplate(unittest.TestCase):
                 {}
             )
             template._allowed_forc_templates: list[ResearchEnvironmentTemplate] = []
+            template._community_resenvs: dict[str, CommunityResenvMetadata] = {}
 
         return template
 
@@ -885,6 +892,101 @@ class TestTemplate(unittest.TestCase):
         self.assertEqual(
             result, {"template1": mock_metadata1, "template2": mock_metadata2}
         )
+
+    def test_process_community_metadata(self):
+        template = self.init_template(community_resenvs_repos=[])
+        meta_path = "/tmp/test_metadata.yaml"
+        with open(meta_path, "w") as f:
+            yaml.dump(
+                {
+                    "info": {
+                        "template_name": "test_community",
+                        "port": 8787,
+                        "meta_file_version": "v1",
+                    },
+                    "source": {
+                        "repo_url": "https://github.com/test/repo",
+                        "repo_sha": "abc123",
+                    },
+                    "information_for_display": {
+                        "title": "Test Community",
+                        "description": "Test description",
+                        "logo_url": "https://logo.test",
+                        "info_url": "https://info.test",
+                        "disclaimer": "Test disclaimer",
+                        "version": "v1.0.0",
+                    },
+                },
+                f,
+            )
+        template._process_community_metadata(meta_path, "test_community")
+        os.remove(meta_path)
+
+        self.assertIn("test_community", template._community_resenvs)
+        meta = template._community_resenvs["test_community"]
+        self.assertEqual(meta.template_name, "test_community")
+        self.assertEqual(meta.port, "8787")
+        self.assertEqual(meta.repo_url, "https://github.com/test/repo")
+        self.assertEqual(meta.repo_sha, "abc123")
+        self.assertEqual(meta.disclaimer, "Test disclaimer")
+        self.assertEqual(meta.version, "v1.0.0")
+
+    def test_get_community_resenv_metadata(self):
+        template = self.init_template(community_resenvs_repos=[])
+        meta = CommunityResenvMetadata(
+            template_name="test_community",
+            port="8787",
+            repo_url="https://github.com/test/repo",
+            repo_sha="abc123",
+        )
+        template._community_resenvs["test_community"] = meta
+
+        result = template.get_community_resenv_metadata("test_community")
+        self.assertEqual(result, meta)
+
+        result_none = template.get_community_resenv_metadata("nonexistent")
+        self.assertIsNone(result_none)
+
+    def test_add_community_template(self):
+        template = self.init_template(community_resenvs_repos=[])
+        meta = CommunityResenvMetadata(
+            template_name="test_community",
+            port="8787",
+            repo_url="https://github.com/test/repo",
+            title="Test Community",
+            description="Test description",
+            logo_url="https://logo.test",
+            info_url="https://info.test",
+            disclaimer="Test disclaimer",
+            version="v1.0.0",
+        )
+        template._add_community_template(meta)
+
+        self.assertEqual(len(template._allowed_forc_templates), 1)
+        allowed = template._allowed_forc_templates[0]
+        self.assertEqual(allowed.template_name, "test_community")
+        self.assertEqual(allowed.port, 8787)
+        self.assertEqual(allowed.securitygroup_name, "_test_community")
+        self.assertFalse(allowed.is_maintained)
+        self.assertEqual(
+            allowed.information_for_display.get("disclaimer"), "Test disclaimer"
+        )
+        self.assertEqual(allowed.information_for_display.get("version"), "v1.0.0")
+
+    def test_get_allowed_templates_includes_community(self):
+        template = self.init_template(community_resenvs_repos=[])
+        meta = CommunityResenvMetadata(
+            template_name="test_community",
+            port="8787",
+            repo_url="https://github.com/test/repo",
+            title="Test Community",
+            description="Test description",
+        )
+        template._community_resenvs["test_community"] = meta
+
+        result = template.get_allowed_templates()
+        names = [t.template_name for t in result]
+        self.assertIn("test_community", names)
 
 
 if __name__ == "__main__":

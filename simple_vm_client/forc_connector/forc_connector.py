@@ -22,7 +22,11 @@ from simple_vm_client.util.logger import setup_custom_logger
 from simple_vm_client.util.state_enums import VmTaskStates
 
 from .playbook.playbook import Playbook
-from .template.template import ResearchEnvironmentMetadata, Template
+from .template.template import (
+    CommunityResenvMetadata,
+    ResearchEnvironmentMetadata,
+    Template,
+)
 
 logger = setup_custom_logger(__name__)
 BIOCONDA = "bioconda"
@@ -41,6 +45,7 @@ class ForcConnector:
         self.REDIS_HOST: str = ""  # type: ignore
         self.REDIS_PORT: int = None  # type: ignore
         self.FORC_API_KEY: str = ""
+        self.COMMUNITY_RESENV_REPOS: list[str] = []
         self.UPDATE_TEMPLATES_SCHEDULE = 12
         self.redis_pool: redis.ConnectionPool = None  # type: ignore
         self.redis_connection: redis.Redis.connection_pool = None
@@ -50,6 +55,7 @@ class ForcConnector:
             github_playbook_repo=self.GITHUB_PLAYBOOKS_REPO,
             forc_backend_url=self.FORC_BACKEND_URL,
             forc_api_key=self.FORC_API_KEY,
+            community_resenvs_repos=self.COMMUNITY_RESENV_REPOS,
         )
         self.start_template_update_scheduler()
 
@@ -71,6 +77,7 @@ class ForcConnector:
             self.FORC_BACKEND_URL = cfg["forc"]["forc_backend_url"]
             self.FORC_ACCESS_URL = cfg["forc"]["forc_access_url"]
             self.GITHUB_PLAYBOOKS_REPO = cfg["forc"]["github_playbooks_repo"]
+            self.COMMUNITY_RESENV_REPOS = cfg["forc"].get("community_resenvs_repos", [])
             self.UPDATE_TEMPLATES_SCHEDULE = cfg["forc"].get(
                 "update_templates_schedule", 12
             )
@@ -305,6 +312,13 @@ class ForcConnector:
         logger.info(
             f"Create Backend - [Owner:{owner}, user_key_url:{user_key_url}, template:{template}, upstream_url:{upstream_url}"
         )
+
+        community_metadata = self.template.get_community_resenv_metadata(template)
+        if community_metadata:
+            logger.info(
+                f"Community template {template} mapped to FORC template 'webservice'"
+            )
+            template = "webservice"
 
         template_version = self.template.get_template_version_for(template=template)
         if not template_version:
@@ -598,6 +612,13 @@ class ForcConnector:
                 research_environment
             ]
             return resenv_metadata
+        community_metadata = self.template.get_community_resenv_metadata(
+            research_environment
+        )
+        if community_metadata:
+            return self._build_community_research_environment_metadata(
+                community_metadata
+            )
         elif (
             research_environment != "user_key_url" and research_environment != BIOCONDA
         ):
@@ -606,6 +627,26 @@ class ForcConnector:
             )
             return None
         return None
+
+    @staticmethod
+    def _build_community_research_environment_metadata(
+        community_metadata: CommunityResenvMetadata,
+    ) -> ResearchEnvironmentMetadata:
+        return ResearchEnvironmentMetadata(
+            template_name=community_metadata.template_name,
+            port=community_metadata.port,
+            securitygroup_name=f"_{community_metadata.template_name}",
+            securitygroup_description=community_metadata.description,
+            securitygroup_ssh=False,
+            direction="ingress",
+            protocol="tcp",
+            description=community_metadata.description,
+            logo_url=community_metadata.logo_url,
+            info_url=community_metadata.info_url,
+            information_for_display=community_metadata.disclaimer,
+            title=community_metadata.title,
+            community_driven=True,
+        )
 
     def create_and_deploy_playbook(
         self,
@@ -622,6 +663,9 @@ class ForcConnector:
     ) -> int:
         logger.info(f"Starting Playbook for (openstack_id): {openstack_id}")
         key: str = self.redis_connection.hget(openstack_id, "key").decode("utf-8")
+        community_metadata = self.template.get_community_resenv_metadata(
+            research_environment_template
+        )
         playbook = Playbook(
             ip=ip,
             port=port,
@@ -637,6 +681,7 @@ class ForcConnector:
             apt_packages=apt_packages,
             cloud_site=cloud_site,
             base_url=base_url,
+            community_resenv_metadata=community_metadata,
         )
         logger.info(playbook)
         max_wait_time = 5 * 60  # 5 minutes in seconds

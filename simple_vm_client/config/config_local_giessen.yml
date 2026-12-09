@@ -83,6 +83,8 @@ forc:
   forc_access_url: https://proxy-dev.gi.denbi.de/
   # Access URL for FORC - optional - default is forc_url without port.
   github_playbooks_repo: https://github.com/deNBI/resenvs/archive/refs/heads/staging.zip
+  community_resenvs_repos:
+    - https://github.com/deNBI/community-resenvs/archive/refs/heads/main.zip
   # GitHub repository URL for FORC playbooks.
   update_templates_schedule: 1.01
 

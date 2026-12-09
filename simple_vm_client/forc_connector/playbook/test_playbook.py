@@ -43,9 +43,13 @@ class TestPlaybook(unittest.TestCase):
             playbook.research_environment_template = None
             playbook.cloud_site = DEFAULT_CLOUD_SITE
             playbook.playbook_exec_name: str = "generic_playbook.yml"
+            playbook.community_resenv_metadata = None
+            playbook.inventory_group = "vm"
+            playbook._community_play_vars = {}
             playbook._start_time = None
             playbook._last_log_size_stdout = 0
             playbook._last_log_size_stderr = 0
+            playbook._last_idle_since = None
             playbook.IDLE_TIMEOUT = 60 * 60
             playbook.log_file_stdout = MagicMock()
             playbook.log_file_stdout.name = "/tmp/log_stdout"
@@ -240,6 +244,7 @@ class TestPlaybook(unittest.TestCase):
         instance._start_time = time.time() - 7200  # 2 hours ago
         instance._last_log_size_stdout = 0
         instance._last_log_size_stderr = 0
+        instance._last_idle_since = time.time() - 3700  # idle for 1h+
         instance.redis = MagicMock()
 
         mock_process = MagicMock()
