@@ -623,6 +623,7 @@ class VirtualMachineHandler(Iface):
         metadata: ClusterInstanceMetadata,
         metadata_token: str = None,
         metadata_endpoint: str = None,
+        cluster_name: str = None,
     ) -> ClusterMessage:
 
         return self.bibigrid_connector.start_cluster(
@@ -632,6 +633,7 @@ class VirtualMachineHandler(Iface):
             metadata=metadata,
             metadata_endpoint=metadata_endpoint,
             metadata_token=metadata_token,
+            cluster_name=cluster_name,
         )
 
     def terminate_cluster(self, cluster_id: str) -> dict[str, str]:

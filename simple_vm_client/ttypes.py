@@ -6,13 +6,14 @@
 #  options string: py
 #
 
+from thrift.Thrift import TType, TMessageType, TFrozenDict, TException, TApplicationException
+from thrift.protocol.TProtocol import TProtocolException
+from thrift.TRecursive import fix_spec
+from uuid import UUID
+
 import sys
 
-from thrift.protocol.TProtocol import TProtocolException
-from thrift.Thrift import TException, TType
 from thrift.transport import TTransport
-from thrift.TRecursive import fix_spec
-
 all_structs = []
 
 
@@ -24,62 +25,41 @@ class MetadataServerSSHUser(object):
      - user_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        unix_name=None,
-        public_keys=None,
-        user_id=None,
-    ):
+
+    def __init__(self, unix_name = None, public_keys = None, user_id = None,):
         self.unix_name = unix_name
         self.public_keys = public_keys
         self.user_id = user_id
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.unix_name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.unix_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.LIST:
                     self.public_keys = []
-                    _etype3, _size0 = iprot.readListBegin()
+                    (_etype3, _size0) = iprot.readListBegin()
                     for _i4 in range(_size0):
-                        _elem5 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _elem5 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.public_keys.append(_elem5)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.user_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.user_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -90,51 +70,40 @@ class MetadataServerSSHUser(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("MetadataServerSSHUser")
+        oprot.writeStructBegin('MetadataServerSSHUser')
         if self.unix_name is not None:
-            oprot.writeFieldBegin("unix_name", TType.STRING, 1)
-            oprot.writeString(
-                self.unix_name.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.unix_name
-            )
+            oprot.writeFieldBegin('unix_name', TType.STRING, 1)
+            oprot.writeString(self.unix_name.encode('utf-8') if sys.version_info[0] == 2 else self.unix_name)
             oprot.writeFieldEnd()
         if self.public_keys is not None:
-            oprot.writeFieldBegin("public_keys", TType.LIST, 2)
+            oprot.writeFieldBegin('public_keys', TType.LIST, 2)
             oprot.writeListBegin(TType.STRING, len(self.public_keys))
             for iter6 in self.public_keys:
-                oprot.writeString(
-                    iter6.encode("utf-8") if sys.version_info[0] == 2 else iter6
-                )
+                oprot.writeString(iter6.encode('utf-8') if sys.version_info[0] == 2 else iter6)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.user_id is not None:
-            oprot.writeFieldBegin("user_id", TType.STRING, 3)
-            oprot.writeString(
-                self.user_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.user_id
-            )
+            oprot.writeFieldBegin('user_id', TType.STRING, 3)
+            oprot.writeString(self.user_id.encode('utf-8') if sys.version_info[0] == 2 else self.user_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.unix_name is None:
-            raise TProtocolException(message="Required field unix_name is unset!")
+            raise TProtocolException(message='Required field unix_name is unset!')
         if self.public_keys is None:
-            raise TProtocolException(message="Required field public_keys is unset!")
+            raise TProtocolException(message='Required field public_keys is unset!')
         if self.user_id is None:
-            raise TProtocolException(message="Required field user_id is unset!")
+            raise TProtocolException(message='Required field user_id is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -151,62 +120,41 @@ class MetadataServerHomeUser(object):
      - user_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        unix_name=None,
-        public_keys=None,
-        user_id=None,
-    ):
+
+    def __init__(self, unix_name = None, public_keys = None, user_id = None,):
         self.unix_name = unix_name
         self.public_keys = public_keys
         self.user_id = user_id
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.unix_name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.unix_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.LIST:
                     self.public_keys = []
-                    _etype10, _size7 = iprot.readListBegin()
+                    (_etype10, _size7) = iprot.readListBegin()
                     for _i11 in range(_size7):
-                        _elem12 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _elem12 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.public_keys.append(_elem12)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.user_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.user_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -217,49 +165,38 @@ class MetadataServerHomeUser(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("MetadataServerHomeUser")
+        oprot.writeStructBegin('MetadataServerHomeUser')
         if self.unix_name is not None:
-            oprot.writeFieldBegin("unix_name", TType.STRING, 1)
-            oprot.writeString(
-                self.unix_name.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.unix_name
-            )
+            oprot.writeFieldBegin('unix_name', TType.STRING, 1)
+            oprot.writeString(self.unix_name.encode('utf-8') if sys.version_info[0] == 2 else self.unix_name)
             oprot.writeFieldEnd()
         if self.public_keys is not None:
-            oprot.writeFieldBegin("public_keys", TType.LIST, 2)
+            oprot.writeFieldBegin('public_keys', TType.LIST, 2)
             oprot.writeListBegin(TType.STRING, len(self.public_keys))
             for iter13 in self.public_keys:
-                oprot.writeString(
-                    iter13.encode("utf-8") if sys.version_info[0] == 2 else iter13
-                )
+                oprot.writeString(iter13.encode('utf-8') if sys.version_info[0] == 2 else iter13)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.user_id is not None:
-            oprot.writeFieldBegin("user_id", TType.STRING, 3)
-            oprot.writeString(
-                self.user_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.user_id
-            )
+            oprot.writeFieldBegin('user_id', TType.STRING, 3)
+            oprot.writeString(self.user_id.encode('utf-8') if sys.version_info[0] == 2 else self.user_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.unix_name is None:
-            raise TProtocolException(message="Required field unix_name is unset!")
+            raise TProtocolException(message='Required field unix_name is unset!')
         if self.user_id is None:
-            raise TProtocolException(message="Required field user_id is unset!")
+            raise TProtocolException(message='Required field user_id is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -276,57 +213,36 @@ class MetadataServerInfluxConfig(object):
      - mon_influx_bucket
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        mon_influx_host=None,
-        mon_influx_org=None,
-        mon_influx_bucket=None,
-    ):
+
+    def __init__(self, mon_influx_host = None, mon_influx_org = None, mon_influx_bucket = None,):
         self.mon_influx_host = mon_influx_host
         self.mon_influx_org = mon_influx_org
         self.mon_influx_bucket = mon_influx_bucket
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.mon_influx_host = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.mon_influx_host = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.mon_influx_org = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.mon_influx_org = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.mon_influx_bucket = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.mon_influx_bucket = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -337,34 +253,20 @@ class MetadataServerInfluxConfig(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("MetadataServerInfluxConfig")
+        oprot.writeStructBegin('MetadataServerInfluxConfig')
         if self.mon_influx_host is not None:
-            oprot.writeFieldBegin("mon_influx_host", TType.STRING, 1)
-            oprot.writeString(
-                self.mon_influx_host.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.mon_influx_host
-            )
+            oprot.writeFieldBegin('mon_influx_host', TType.STRING, 1)
+            oprot.writeString(self.mon_influx_host.encode('utf-8') if sys.version_info[0] == 2 else self.mon_influx_host)
             oprot.writeFieldEnd()
         if self.mon_influx_org is not None:
-            oprot.writeFieldBegin("mon_influx_org", TType.STRING, 2)
-            oprot.writeString(
-                self.mon_influx_org.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.mon_influx_org
-            )
+            oprot.writeFieldBegin('mon_influx_org', TType.STRING, 2)
+            oprot.writeString(self.mon_influx_org.encode('utf-8') if sys.version_info[0] == 2 else self.mon_influx_org)
             oprot.writeFieldEnd()
         if self.mon_influx_bucket is not None:
-            oprot.writeFieldBegin("mon_influx_bucket", TType.STRING, 3)
-            oprot.writeString(
-                self.mon_influx_bucket.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.mon_influx_bucket
-            )
+            oprot.writeFieldBegin('mon_influx_bucket', TType.STRING, 3)
+            oprot.writeString(self.mon_influx_bucket.encode('utf-8') if sys.version_info[0] == 2 else self.mon_influx_bucket)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -373,8 +275,9 @@ class MetadataServerInfluxConfig(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -394,18 +297,10 @@ class VirtualMachineServerMetadata(object):
      - location_url
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        ip=None,
-        hashed_auth_token=None,
-        ssh_users=None,
-        home_users=None,
-        mon_influx=None,
-        location_url=None,
-    ):
+
+    def __init__(self, ip = None, hashed_auth_token = None, ssh_users = None, home_users = None, mon_influx = None, location_url = None,):
         self.ip = ip
         self.hashed_auth_token = hashed_auth_token
         self.ssh_users = ssh_users
@@ -414,40 +309,28 @@ class VirtualMachineServerMetadata(object):
         self.location_url = location_url
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.ip = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.hashed_auth_token = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.hashed_auth_token = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.LIST:
                     self.ssh_users = []
-                    _etype17, _size14 = iprot.readListBegin()
+                    (_etype17, _size14) = iprot.readListBegin()
                     for _i18 in range(_size14):
                         _elem19 = MetadataServerSSHUser()
                         _elem19.read(iprot)
@@ -458,7 +341,7 @@ class VirtualMachineServerMetadata(object):
             elif fid == 4:
                 if ftype == TType.LIST:
                     self.home_users = []
-                    _etype23, _size20 = iprot.readListBegin()
+                    (_etype23, _size20) = iprot.readListBegin()
                     for _i24 in range(_size20):
                         _elem25 = MetadataServerHomeUser()
                         _elem25.read(iprot)
@@ -474,11 +357,7 @@ class VirtualMachineServerMetadata(object):
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.location_url = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.location_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -489,66 +368,53 @@ class VirtualMachineServerMetadata(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("VirtualMachineServerMetadata")
+        oprot.writeStructBegin('VirtualMachineServerMetadata')
         if self.ip is not None:
-            oprot.writeFieldBegin("ip", TType.STRING, 1)
-            oprot.writeString(
-                self.ip.encode("utf-8") if sys.version_info[0] == 2 else self.ip
-            )
+            oprot.writeFieldBegin('ip', TType.STRING, 1)
+            oprot.writeString(self.ip.encode('utf-8') if sys.version_info[0] == 2 else self.ip)
             oprot.writeFieldEnd()
         if self.hashed_auth_token is not None:
-            oprot.writeFieldBegin("hashed_auth_token", TType.STRING, 2)
-            oprot.writeString(
-                self.hashed_auth_token.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.hashed_auth_token
-            )
+            oprot.writeFieldBegin('hashed_auth_token', TType.STRING, 2)
+            oprot.writeString(self.hashed_auth_token.encode('utf-8') if sys.version_info[0] == 2 else self.hashed_auth_token)
             oprot.writeFieldEnd()
         if self.ssh_users is not None:
-            oprot.writeFieldBegin("ssh_users", TType.LIST, 3)
+            oprot.writeFieldBegin('ssh_users', TType.LIST, 3)
             oprot.writeListBegin(TType.STRUCT, len(self.ssh_users))
             for iter26 in self.ssh_users:
                 iter26.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.home_users is not None:
-            oprot.writeFieldBegin("home_users", TType.LIST, 4)
+            oprot.writeFieldBegin('home_users', TType.LIST, 4)
             oprot.writeListBegin(TType.STRUCT, len(self.home_users))
             for iter27 in self.home_users:
                 iter27.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.mon_influx is not None:
-            oprot.writeFieldBegin("mon_influx", TType.STRUCT, 5)
+            oprot.writeFieldBegin('mon_influx', TType.STRUCT, 5)
             self.mon_influx.write(oprot)
             oprot.writeFieldEnd()
         if self.location_url is not None:
-            oprot.writeFieldBegin("location_url", TType.STRING, 6)
-            oprot.writeString(
-                self.location_url.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.location_url
-            )
+            oprot.writeFieldBegin('location_url', TType.STRING, 6)
+            oprot.writeString(self.location_url.encode('utf-8') if sys.version_info[0] == 2 else self.location_url)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.ip is None:
-            raise TProtocolException(message="Required field ip is unset!")
+            raise TProtocolException(message='Required field ip is unset!')
         if self.hashed_auth_token is None:
-            raise TProtocolException(
-                message="Required field hashed_auth_token is unset!"
-            )
+            raise TProtocolException(message='Required field hashed_auth_token is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -568,18 +434,10 @@ class Backend(object):
      - auth_enabled
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        id=None,
-        owner=None,
-        location_url=None,
-        template=None,
-        template_version=None,
-        auth_enabled=True,
-    ):
+
+    def __init__(self, id = None, owner = None, location_url = None, template = None, template_version = None, auth_enabled = True,):
         self.id = id
         self.owner = owner
         self.location_url = location_url
@@ -588,16 +446,12 @@ class Backend(object):
         self.auth_enabled = auth_enabled
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -607,38 +461,22 @@ class Backend(object):
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.owner = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.owner = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.location_url = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.location_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.template = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.template = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.template_version = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.template_version = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
@@ -654,47 +492,31 @@ class Backend(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("Backend")
+        oprot.writeStructBegin('Backend')
         if self.id is not None:
-            oprot.writeFieldBegin("id", TType.I64, 1)
+            oprot.writeFieldBegin('id', TType.I64, 1)
             oprot.writeI64(self.id)
             oprot.writeFieldEnd()
         if self.owner is not None:
-            oprot.writeFieldBegin("owner", TType.STRING, 2)
-            oprot.writeString(
-                self.owner.encode("utf-8") if sys.version_info[0] == 2 else self.owner
-            )
+            oprot.writeFieldBegin('owner', TType.STRING, 2)
+            oprot.writeString(self.owner.encode('utf-8') if sys.version_info[0] == 2 else self.owner)
             oprot.writeFieldEnd()
         if self.location_url is not None:
-            oprot.writeFieldBegin("location_url", TType.STRING, 3)
-            oprot.writeString(
-                self.location_url.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.location_url
-            )
+            oprot.writeFieldBegin('location_url', TType.STRING, 3)
+            oprot.writeString(self.location_url.encode('utf-8') if sys.version_info[0] == 2 else self.location_url)
             oprot.writeFieldEnd()
         if self.template is not None:
-            oprot.writeFieldBegin("template", TType.STRING, 4)
-            oprot.writeString(
-                self.template.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.template
-            )
+            oprot.writeFieldBegin('template', TType.STRING, 4)
+            oprot.writeString(self.template.encode('utf-8') if sys.version_info[0] == 2 else self.template)
             oprot.writeFieldEnd()
         if self.template_version is not None:
-            oprot.writeFieldBegin("template_version", TType.STRING, 5)
-            oprot.writeString(
-                self.template_version.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.template_version
-            )
+            oprot.writeFieldBegin('template_version', TType.STRING, 5)
+            oprot.writeString(self.template_version.encode('utf-8') if sys.version_info[0] == 2 else self.template_version)
             oprot.writeFieldEnd()
         if self.auth_enabled is not None:
-            oprot.writeFieldBegin("auth_enabled", TType.BOOL, 6)
+            oprot.writeFieldBegin('auth_enabled', TType.BOOL, 6)
             oprot.writeBool(self.auth_enabled)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -704,8 +526,9 @@ class Backend(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -733,26 +556,10 @@ class ResearchEnvironmentTemplate(object):
      - create_only_backend
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        template_name=None,
-        title=None,
-        description=None,
-        logo_url=None,
-        info_url=None,
-        port=None,
-        incompatible_versions=None,
-        is_maintained=None,
-        information_for_display=None,
-        min_ram=0,
-        min_cores=0,
-        securitygroup_name=None,
-        allow_disable_auth=False,
-        create_only_backend=False,
-    ):
+
+    def __init__(self, template_name = None, title = None, description = None, logo_url = None, info_url = None, port = None, incompatible_versions = None, is_maintained = None, information_for_display = None, min_ram = 0, min_cores = 0, securitygroup_name = None, allow_disable_auth = False, create_only_backend = False,):
         self.template_name = template_name
         self.title = title
         self.description = description
@@ -773,61 +580,37 @@ class ResearchEnvironmentTemplate(object):
         self.create_only_backend = create_only_backend
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.template_name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.template_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.title = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.title = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.description = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.logo_url = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.logo_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.info_url = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.info_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
@@ -838,13 +621,9 @@ class ResearchEnvironmentTemplate(object):
             elif fid == 7:
                 if ftype == TType.LIST:
                     self.incompatible_versions = []
-                    _etype31, _size28 = iprot.readListBegin()
+                    (_etype31, _size28) = iprot.readListBegin()
                     for _i32 in range(_size28):
-                        _elem33 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _elem33 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.incompatible_versions.append(_elem33)
                     iprot.readListEnd()
                 else:
@@ -857,18 +636,10 @@ class ResearchEnvironmentTemplate(object):
             elif fid == 9:
                 if ftype == TType.MAP:
                     self.information_for_display = {}
-                    _ktype35, _vtype36, _size34 = iprot.readMapBegin()
+                    (_ktype35, _vtype36, _size34) = iprot.readMapBegin()
                     for _i38 in range(_size34):
-                        _key39 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
-                        _val40 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _key39 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _val40 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.information_for_display[_key39] = _val40
                     iprot.readMapEnd()
                 else:
@@ -885,11 +656,7 @@ class ResearchEnvironmentTemplate(object):
                     iprot.skip(ftype)
             elif fid == 12:
                 if ftype == TType.STRING:
-                    self.securitygroup_name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.securitygroup_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 13:
@@ -910,102 +677,70 @@ class ResearchEnvironmentTemplate(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ResearchEnvironmentTemplate")
+        oprot.writeStructBegin('ResearchEnvironmentTemplate')
         if self.template_name is not None:
-            oprot.writeFieldBegin("template_name", TType.STRING, 1)
-            oprot.writeString(
-                self.template_name.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.template_name
-            )
+            oprot.writeFieldBegin('template_name', TType.STRING, 1)
+            oprot.writeString(self.template_name.encode('utf-8') if sys.version_info[0] == 2 else self.template_name)
             oprot.writeFieldEnd()
         if self.title is not None:
-            oprot.writeFieldBegin("title", TType.STRING, 2)
-            oprot.writeString(
-                self.title.encode("utf-8") if sys.version_info[0] == 2 else self.title
-            )
+            oprot.writeFieldBegin('title', TType.STRING, 2)
+            oprot.writeString(self.title.encode('utf-8') if sys.version_info[0] == 2 else self.title)
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin("description", TType.STRING, 3)
-            oprot.writeString(
-                self.description.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.description
-            )
+            oprot.writeFieldBegin('description', TType.STRING, 3)
+            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
             oprot.writeFieldEnd()
         if self.logo_url is not None:
-            oprot.writeFieldBegin("logo_url", TType.STRING, 4)
-            oprot.writeString(
-                self.logo_url.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.logo_url
-            )
+            oprot.writeFieldBegin('logo_url', TType.STRING, 4)
+            oprot.writeString(self.logo_url.encode('utf-8') if sys.version_info[0] == 2 else self.logo_url)
             oprot.writeFieldEnd()
         if self.info_url is not None:
-            oprot.writeFieldBegin("info_url", TType.STRING, 5)
-            oprot.writeString(
-                self.info_url.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.info_url
-            )
+            oprot.writeFieldBegin('info_url', TType.STRING, 5)
+            oprot.writeString(self.info_url.encode('utf-8') if sys.version_info[0] == 2 else self.info_url)
             oprot.writeFieldEnd()
         if self.port is not None:
-            oprot.writeFieldBegin("port", TType.I32, 6)
+            oprot.writeFieldBegin('port', TType.I32, 6)
             oprot.writeI32(self.port)
             oprot.writeFieldEnd()
         if self.incompatible_versions is not None:
-            oprot.writeFieldBegin("incompatible_versions", TType.LIST, 7)
+            oprot.writeFieldBegin('incompatible_versions', TType.LIST, 7)
             oprot.writeListBegin(TType.STRING, len(self.incompatible_versions))
             for iter41 in self.incompatible_versions:
-                oprot.writeString(
-                    iter41.encode("utf-8") if sys.version_info[0] == 2 else iter41
-                )
+                oprot.writeString(iter41.encode('utf-8') if sys.version_info[0] == 2 else iter41)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.is_maintained is not None:
-            oprot.writeFieldBegin("is_maintained", TType.BOOL, 8)
+            oprot.writeFieldBegin('is_maintained', TType.BOOL, 8)
             oprot.writeBool(self.is_maintained)
             oprot.writeFieldEnd()
         if self.information_for_display is not None:
-            oprot.writeFieldBegin("information_for_display", TType.MAP, 9)
-            oprot.writeMapBegin(
-                TType.STRING, TType.STRING, len(self.information_for_display)
-            )
+            oprot.writeFieldBegin('information_for_display', TType.MAP, 9)
+            oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.information_for_display))
             for kiter42, viter43 in self.information_for_display.items():
-                oprot.writeString(
-                    kiter42.encode("utf-8") if sys.version_info[0] == 2 else kiter42
-                )
-                oprot.writeString(
-                    viter43.encode("utf-8") if sys.version_info[0] == 2 else viter43
-                )
+                oprot.writeString(kiter42.encode('utf-8') if sys.version_info[0] == 2 else kiter42)
+                oprot.writeString(viter43.encode('utf-8') if sys.version_info[0] == 2 else viter43)
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.min_ram is not None:
-            oprot.writeFieldBegin("min_ram", TType.I32, 10)
+            oprot.writeFieldBegin('min_ram', TType.I32, 10)
             oprot.writeI32(self.min_ram)
             oprot.writeFieldEnd()
         if self.min_cores is not None:
-            oprot.writeFieldBegin("min_cores", TType.I32, 11)
+            oprot.writeFieldBegin('min_cores', TType.I32, 11)
             oprot.writeI32(self.min_cores)
             oprot.writeFieldEnd()
         if self.securitygroup_name is not None:
-            oprot.writeFieldBegin("securitygroup_name", TType.STRING, 12)
-            oprot.writeString(
-                self.securitygroup_name.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.securitygroup_name
-            )
+            oprot.writeFieldBegin('securitygroup_name', TType.STRING, 12)
+            oprot.writeString(self.securitygroup_name.encode('utf-8') if sys.version_info[0] == 2 else self.securitygroup_name)
             oprot.writeFieldEnd()
         if self.allow_disable_auth is not None:
-            oprot.writeFieldBegin("allow_disable_auth", TType.BOOL, 13)
+            oprot.writeFieldBegin('allow_disable_auth', TType.BOOL, 13)
             oprot.writeBool(self.allow_disable_auth)
             oprot.writeFieldEnd()
         if self.create_only_backend is not None:
-            oprot.writeFieldBegin("create_only_backend", TType.BOOL, 14)
+            oprot.writeFieldBegin('create_only_backend', TType.BOOL, 14)
             oprot.writeBool(self.create_only_backend)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -1015,8 +750,9 @@ class ResearchEnvironmentTemplate(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1035,17 +771,10 @@ class CondaPackage(object):
      - home
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        build=None,
-        build_number=None,
-        name=None,
-        version=None,
-        home=None,
-    ):
+
+    def __init__(self, build = None, build_number = None, name = None, version = None, home = None,):
         self.build = build
         self.build_number = build_number
         self.name = name
@@ -1053,61 +782,37 @@ class CondaPackage(object):
         self.home = home
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.build = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.build = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.build_number = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.build_number = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.version = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.version = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.home = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.home = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -1118,44 +823,28 @@ class CondaPackage(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("CondaPackage")
+        oprot.writeStructBegin('CondaPackage')
         if self.build is not None:
-            oprot.writeFieldBegin("build", TType.STRING, 1)
-            oprot.writeString(
-                self.build.encode("utf-8") if sys.version_info[0] == 2 else self.build
-            )
+            oprot.writeFieldBegin('build', TType.STRING, 1)
+            oprot.writeString(self.build.encode('utf-8') if sys.version_info[0] == 2 else self.build)
             oprot.writeFieldEnd()
         if self.build_number is not None:
-            oprot.writeFieldBegin("build_number", TType.STRING, 2)
-            oprot.writeString(
-                self.build_number.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.build_number
-            )
+            oprot.writeFieldBegin('build_number', TType.STRING, 2)
+            oprot.writeString(self.build_number.encode('utf-8') if sys.version_info[0] == 2 else self.build_number)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 3)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 3)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.version is not None:
-            oprot.writeFieldBegin("version", TType.STRING, 4)
-            oprot.writeString(
-                self.version.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.version
-            )
+            oprot.writeFieldBegin('version', TType.STRING, 4)
+            oprot.writeString(self.version.encode('utf-8') if sys.version_info[0] == 2 else self.version)
             oprot.writeFieldEnd()
         if self.home is not None:
-            oprot.writeFieldBegin("home", TType.STRING, 5)
-            oprot.writeString(
-                self.home.encode("utf-8") if sys.version_info[0] == 2 else self.home
-            )
+            oprot.writeFieldBegin('home', TType.STRING, 5)
+            oprot.writeString(self.home.encode('utf-8') if sys.version_info[0] == 2 else self.home)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -1164,8 +853,9 @@ class CondaPackage(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1187,20 +877,10 @@ class Volume(object):
      - server_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        id=None,
-        name=None,
-        description=None,
-        status=None,
-        created_at=None,
-        device=None,
-        size=None,
-        server_id=None,
-    ):
+
+    def __init__(self, id = None, name = None, description = None, status = None, created_at = None, device = None, size = None, server_id = None,):
         self.id = id
         self.name = name
         self.description = description
@@ -1211,70 +891,42 @@ class Volume(object):
         self.server_id = server_id
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.description = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.status = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.status = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.created_at = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.created_at = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.device = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.device = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
@@ -1284,11 +936,7 @@ class Volume(object):
                     iprot.skip(ftype)
             elif fid == 8:
                 if ftype == TType.STRING:
-                    self.server_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -1299,62 +947,40 @@ class Volume(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("Volume")
+        oprot.writeStructBegin('Volume')
         if self.id is not None:
-            oprot.writeFieldBegin("id", TType.STRING, 1)
-            oprot.writeString(
-                self.id.encode("utf-8") if sys.version_info[0] == 2 else self.id
-            )
+            oprot.writeFieldBegin('id', TType.STRING, 1)
+            oprot.writeString(self.id.encode('utf-8') if sys.version_info[0] == 2 else self.id)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 2)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 2)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin("description", TType.STRING, 3)
-            oprot.writeString(
-                self.description.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.description
-            )
+            oprot.writeFieldBegin('description', TType.STRING, 3)
+            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
             oprot.writeFieldEnd()
         if self.status is not None:
-            oprot.writeFieldBegin("status", TType.STRING, 4)
-            oprot.writeString(
-                self.status.encode("utf-8") if sys.version_info[0] == 2 else self.status
-            )
+            oprot.writeFieldBegin('status', TType.STRING, 4)
+            oprot.writeString(self.status.encode('utf-8') if sys.version_info[0] == 2 else self.status)
             oprot.writeFieldEnd()
         if self.created_at is not None:
-            oprot.writeFieldBegin("created_at", TType.STRING, 5)
-            oprot.writeString(
-                self.created_at.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.created_at
-            )
+            oprot.writeFieldBegin('created_at', TType.STRING, 5)
+            oprot.writeString(self.created_at.encode('utf-8') if sys.version_info[0] == 2 else self.created_at)
             oprot.writeFieldEnd()
         if self.device is not None:
-            oprot.writeFieldBegin("device", TType.STRING, 6)
-            oprot.writeString(
-                self.device.encode("utf-8") if sys.version_info[0] == 2 else self.device
-            )
+            oprot.writeFieldBegin('device', TType.STRING, 6)
+            oprot.writeString(self.device.encode('utf-8') if sys.version_info[0] == 2 else self.device)
             oprot.writeFieldEnd()
         if self.size is not None:
-            oprot.writeFieldBegin("size", TType.I32, 7)
+            oprot.writeFieldBegin('size', TType.I32, 7)
             oprot.writeI32(self.size)
             oprot.writeFieldEnd()
         if self.server_id is not None:
-            oprot.writeFieldBegin("server_id", TType.STRING, 8)
-            oprot.writeString(
-                self.server_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.server_id
-            )
+            oprot.writeFieldBegin('server_id', TType.STRING, 8)
+            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -1363,8 +989,9 @@ class Volume(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1387,19 +1014,10 @@ class Snapshot(object):
      - volume_id: The OpenStack id of the snapshot source volume
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        id=None,
-        name=None,
-        description=None,
-        status=None,
-        created_at=None,
-        size=None,
-        volume_id=None,
-    ):
+
+    def __init__(self, id = None, name = None, description = None, status = None, created_at = None, size = None, volume_id = None,):
         self.id = id
         self.name = name
         self.description = description
@@ -1409,61 +1027,37 @@ class Snapshot(object):
         self.volume_id = volume_id
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.description = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.status = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.status = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.created_at = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.created_at = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
@@ -1473,11 +1067,7 @@ class Snapshot(object):
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.volume_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -1488,56 +1078,36 @@ class Snapshot(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("Snapshot")
+        oprot.writeStructBegin('Snapshot')
         if self.id is not None:
-            oprot.writeFieldBegin("id", TType.STRING, 1)
-            oprot.writeString(
-                self.id.encode("utf-8") if sys.version_info[0] == 2 else self.id
-            )
+            oprot.writeFieldBegin('id', TType.STRING, 1)
+            oprot.writeString(self.id.encode('utf-8') if sys.version_info[0] == 2 else self.id)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 2)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 2)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin("description", TType.STRING, 3)
-            oprot.writeString(
-                self.description.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.description
-            )
+            oprot.writeFieldBegin('description', TType.STRING, 3)
+            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
             oprot.writeFieldEnd()
         if self.status is not None:
-            oprot.writeFieldBegin("status", TType.STRING, 4)
-            oprot.writeString(
-                self.status.encode("utf-8") if sys.version_info[0] == 2 else self.status
-            )
+            oprot.writeFieldBegin('status', TType.STRING, 4)
+            oprot.writeString(self.status.encode('utf-8') if sys.version_info[0] == 2 else self.status)
             oprot.writeFieldEnd()
         if self.created_at is not None:
-            oprot.writeFieldBegin("created_at", TType.STRING, 5)
-            oprot.writeString(
-                self.created_at.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.created_at
-            )
+            oprot.writeFieldBegin('created_at', TType.STRING, 5)
+            oprot.writeString(self.created_at.encode('utf-8') if sys.version_info[0] == 2 else self.created_at)
             oprot.writeFieldEnd()
         if self.size is not None:
-            oprot.writeFieldBegin("size", TType.I32, 6)
+            oprot.writeFieldBegin('size', TType.I32, 6)
             oprot.writeI32(self.size)
             oprot.writeFieldEnd()
         if self.volume_id is not None:
-            oprot.writeFieldBegin("volume_id", TType.STRING, 7)
-            oprot.writeString(
-                self.volume_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.volume_id
-            )
+            oprot.writeFieldBegin('volume_id', TType.STRING, 7)
+            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -1546,8 +1116,9 @@ class Snapshot(object):
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1569,18 +1140,10 @@ class Flavor(object):
      - ephemeral_disk: The ephemeral disk space of the flavor
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        vcpus=None,
-        ram=None,
-        disk=None,
-        name=None,
-        description=None,
-        ephemeral_disk=None,
-    ):
+
+    def __init__(self, vcpus = None, ram = None, disk = None, name = None, description = None, ephemeral_disk = None,):
         self.vcpus = vcpus
         self.ram = ram
         self.disk = disk
@@ -1589,16 +1152,12 @@ class Flavor(object):
         self.ephemeral_disk = ephemeral_disk
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -1618,20 +1177,12 @@ class Flavor(object):
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.description = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
@@ -1647,39 +1198,31 @@ class Flavor(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("Flavor")
+        oprot.writeStructBegin('Flavor')
         if self.vcpus is not None:
-            oprot.writeFieldBegin("vcpus", TType.I32, 1)
+            oprot.writeFieldBegin('vcpus', TType.I32, 1)
             oprot.writeI32(self.vcpus)
             oprot.writeFieldEnd()
         if self.ram is not None:
-            oprot.writeFieldBegin("ram", TType.I32, 2)
+            oprot.writeFieldBegin('ram', TType.I32, 2)
             oprot.writeI32(self.ram)
             oprot.writeFieldEnd()
         if self.disk is not None:
-            oprot.writeFieldBegin("disk", TType.I32, 3)
+            oprot.writeFieldBegin('disk', TType.I32, 3)
             oprot.writeI32(self.disk)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 4)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 4)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin("description", TType.STRING, 5)
-            oprot.writeString(
-                self.description.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.description
-            )
+            oprot.writeFieldBegin('description', TType.STRING, 5)
+            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
             oprot.writeFieldEnd()
         if self.ephemeral_disk is not None:
-            oprot.writeFieldBegin("ephemeral_disk", TType.I32, 6)
+            oprot.writeFieldBegin('ephemeral_disk', TType.I32, 6)
             oprot.writeI32(self.ephemeral_disk)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -1687,18 +1230,19 @@ class Flavor(object):
 
     def validate(self):
         if self.vcpus is None:
-            raise TProtocolException(message="Required field vcpus is unset!")
+            raise TProtocolException(message='Required field vcpus is unset!')
         if self.ram is None:
-            raise TProtocolException(message="Required field ram is unset!")
+            raise TProtocolException(message='Required field ram is unset!')
         if self.disk is None:
-            raise TProtocolException(message="Required field disk is unset!")
+            raise TProtocolException(message='Required field disk is unset!')
         if self.name is None:
-            raise TProtocolException(message="Required field name is unset!")
+            raise TProtocolException(message='Required field name is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1725,23 +1269,10 @@ class FlavorResource(object):
      - ephemeral_disk: Ephemeral disk in GB
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        id=None,
-        name=None,
-        available=None,
-        total=None,
-        cores=None,
-        mem=None,
-        type=None,
-        gpu_type=None,
-        gpu_count=None,
-        root_disk=None,
-        ephemeral_disk=None,
-    ):
+
+    def __init__(self, id = None, name = None, available = None, total = None, cores = None, mem = None, type = None, gpu_type = None, gpu_count = None, root_disk = None, ephemeral_disk = None,):
         self.id = id
         self.name = name
         self.available = available
@@ -1755,34 +1286,22 @@ class FlavorResource(object):
         self.ephemeral_disk = ephemeral_disk
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
@@ -1807,20 +1326,12 @@ class FlavorResource(object):
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.type = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.type = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 8:
                 if ftype == TType.STRING:
-                    self.gpu_type = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.gpu_type = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 9:
@@ -1846,63 +1357,51 @@ class FlavorResource(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("FlavorResource")
+        oprot.writeStructBegin('FlavorResource')
         if self.id is not None:
-            oprot.writeFieldBegin("id", TType.STRING, 1)
-            oprot.writeString(
-                self.id.encode("utf-8") if sys.version_info[0] == 2 else self.id
-            )
+            oprot.writeFieldBegin('id', TType.STRING, 1)
+            oprot.writeString(self.id.encode('utf-8') if sys.version_info[0] == 2 else self.id)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 2)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 2)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.available is not None:
-            oprot.writeFieldBegin("available", TType.I32, 3)
+            oprot.writeFieldBegin('available', TType.I32, 3)
             oprot.writeI32(self.available)
             oprot.writeFieldEnd()
         if self.total is not None:
-            oprot.writeFieldBegin("total", TType.I32, 4)
+            oprot.writeFieldBegin('total', TType.I32, 4)
             oprot.writeI32(self.total)
             oprot.writeFieldEnd()
         if self.cores is not None:
-            oprot.writeFieldBegin("cores", TType.I32, 5)
+            oprot.writeFieldBegin('cores', TType.I32, 5)
             oprot.writeI32(self.cores)
             oprot.writeFieldEnd()
         if self.mem is not None:
-            oprot.writeFieldBegin("mem", TType.I32, 6)
+            oprot.writeFieldBegin('mem', TType.I32, 6)
             oprot.writeI32(self.mem)
             oprot.writeFieldEnd()
         if self.type is not None:
-            oprot.writeFieldBegin("type", TType.STRING, 7)
-            oprot.writeString(
-                self.type.encode("utf-8") if sys.version_info[0] == 2 else self.type
-            )
+            oprot.writeFieldBegin('type', TType.STRING, 7)
+            oprot.writeString(self.type.encode('utf-8') if sys.version_info[0] == 2 else self.type)
             oprot.writeFieldEnd()
         if self.gpu_type is not None:
-            oprot.writeFieldBegin("gpu_type", TType.STRING, 8)
-            oprot.writeString(
-                self.gpu_type.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.gpu_type
-            )
+            oprot.writeFieldBegin('gpu_type', TType.STRING, 8)
+            oprot.writeString(self.gpu_type.encode('utf-8') if sys.version_info[0] == 2 else self.gpu_type)
             oprot.writeFieldEnd()
         if self.gpu_count is not None:
-            oprot.writeFieldBegin("gpu_count", TType.I32, 9)
+            oprot.writeFieldBegin('gpu_count', TType.I32, 9)
             oprot.writeI32(self.gpu_count)
             oprot.writeFieldEnd()
         if self.root_disk is not None:
-            oprot.writeFieldBegin("root_disk", TType.I32, 10)
+            oprot.writeFieldBegin('root_disk', TType.I32, 10)
             oprot.writeI32(self.root_disk)
             oprot.writeFieldEnd()
         if self.ephemeral_disk is not None:
-            oprot.writeFieldBegin("ephemeral_disk", TType.I32, 11)
+            oprot.writeFieldBegin('ephemeral_disk', TType.I32, 11)
             oprot.writeI32(self.ephemeral_disk)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -1910,24 +1409,25 @@ class FlavorResource(object):
 
     def validate(self):
         if self.id is None:
-            raise TProtocolException(message="Required field id is unset!")
+            raise TProtocolException(message='Required field id is unset!')
         if self.name is None:
-            raise TProtocolException(message="Required field name is unset!")
+            raise TProtocolException(message='Required field name is unset!')
         if self.available is None:
-            raise TProtocolException(message="Required field available is unset!")
+            raise TProtocolException(message='Required field available is unset!')
         if self.total is None:
-            raise TProtocolException(message="Required field total is unset!")
+            raise TProtocolException(message='Required field total is unset!')
         if self.cores is None:
-            raise TProtocolException(message="Required field cores is unset!")
+            raise TProtocolException(message='Required field cores is unset!')
         if self.mem is None:
-            raise TProtocolException(message="Required field mem is unset!")
+            raise TProtocolException(message='Required field mem is unset!')
         if self.type is None:
-            raise TProtocolException(message="Required field type is unset!")
+            raise TProtocolException(message='Required field type is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -1957,26 +1457,10 @@ class Image(object):
      - slurm_version
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        name=None,
-        min_disk=None,
-        min_ram=None,
-        status=None,
-        created_at=None,
-        updated_at=None,
-        openstack_id=None,
-        description=None,
-        tags=None,
-        is_snapshot=None,
-        os_version=None,
-        os_distro=None,
-        title=None,
-        slurm_version=None,
-    ):
+
+    def __init__(self, name = None, min_disk = None, min_ram = None, status = None, created_at = None, updated_at = None, openstack_id = None, description = None, tags = None, is_snapshot = None, os_version = None, os_distro = None, title = None, slurm_version = None,):
         self.name = name
         self.min_disk = min_disk
         self.min_ram = min_ram
@@ -1993,25 +1477,17 @@ class Image(object):
         self.slurm_version = slurm_version
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -2026,59 +1502,35 @@ class Image(object):
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.status = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.status = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.created_at = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.created_at = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.updated_at = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.updated_at = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.openstack_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 8:
                 if ftype == TType.STRING:
-                    self.description = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 9:
                 if ftype == TType.LIST:
                     self.tags = []
-                    _etype47, _size44 = iprot.readListBegin()
+                    (_etype47, _size44) = iprot.readListBegin()
                     for _i48 in range(_size44):
-                        _elem49 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _elem49 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.tags.append(_elem49)
                     iprot.readListEnd()
                 else:
@@ -2090,38 +1542,22 @@ class Image(object):
                     iprot.skip(ftype)
             elif fid == 11:
                 if ftype == TType.STRING:
-                    self.os_version = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.os_version = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 12:
                 if ftype == TType.STRING:
-                    self.os_distro = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.os_distro = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 13:
                 if ftype == TType.STRING:
-                    self.title = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.title = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 14:
                 if ftype == TType.STRING:
-                    self.slurm_version = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.slurm_version = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -2132,127 +1568,90 @@ class Image(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("Image")
+        oprot.writeStructBegin('Image')
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 1)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 1)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.min_disk is not None:
-            oprot.writeFieldBegin("min_disk", TType.I32, 2)
+            oprot.writeFieldBegin('min_disk', TType.I32, 2)
             oprot.writeI32(self.min_disk)
             oprot.writeFieldEnd()
         if self.min_ram is not None:
-            oprot.writeFieldBegin("min_ram", TType.I32, 3)
+            oprot.writeFieldBegin('min_ram', TType.I32, 3)
             oprot.writeI32(self.min_ram)
             oprot.writeFieldEnd()
         if self.status is not None:
-            oprot.writeFieldBegin("status", TType.STRING, 4)
-            oprot.writeString(
-                self.status.encode("utf-8") if sys.version_info[0] == 2 else self.status
-            )
+            oprot.writeFieldBegin('status', TType.STRING, 4)
+            oprot.writeString(self.status.encode('utf-8') if sys.version_info[0] == 2 else self.status)
             oprot.writeFieldEnd()
         if self.created_at is not None:
-            oprot.writeFieldBegin("created_at", TType.STRING, 5)
-            oprot.writeString(
-                self.created_at.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.created_at
-            )
+            oprot.writeFieldBegin('created_at', TType.STRING, 5)
+            oprot.writeString(self.created_at.encode('utf-8') if sys.version_info[0] == 2 else self.created_at)
             oprot.writeFieldEnd()
         if self.updated_at is not None:
-            oprot.writeFieldBegin("updated_at", TType.STRING, 6)
-            oprot.writeString(
-                self.updated_at.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.updated_at
-            )
+            oprot.writeFieldBegin('updated_at', TType.STRING, 6)
+            oprot.writeString(self.updated_at.encode('utf-8') if sys.version_info[0] == 2 else self.updated_at)
             oprot.writeFieldEnd()
         if self.openstack_id is not None:
-            oprot.writeFieldBegin("openstack_id", TType.STRING, 7)
-            oprot.writeString(
-                self.openstack_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.openstack_id
-            )
+            oprot.writeFieldBegin('openstack_id', TType.STRING, 7)
+            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin("description", TType.STRING, 8)
-            oprot.writeString(
-                self.description.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.description
-            )
+            oprot.writeFieldBegin('description', TType.STRING, 8)
+            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
             oprot.writeFieldEnd()
         if self.tags is not None:
-            oprot.writeFieldBegin("tags", TType.LIST, 9)
+            oprot.writeFieldBegin('tags', TType.LIST, 9)
             oprot.writeListBegin(TType.STRING, len(self.tags))
             for iter50 in self.tags:
-                oprot.writeString(
-                    iter50.encode("utf-8") if sys.version_info[0] == 2 else iter50
-                )
+                oprot.writeString(iter50.encode('utf-8') if sys.version_info[0] == 2 else iter50)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.is_snapshot is not None:
-            oprot.writeFieldBegin("is_snapshot", TType.BOOL, 10)
+            oprot.writeFieldBegin('is_snapshot', TType.BOOL, 10)
             oprot.writeBool(self.is_snapshot)
             oprot.writeFieldEnd()
         if self.os_version is not None:
-            oprot.writeFieldBegin("os_version", TType.STRING, 11)
-            oprot.writeString(
-                self.os_version.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.os_version
-            )
+            oprot.writeFieldBegin('os_version', TType.STRING, 11)
+            oprot.writeString(self.os_version.encode('utf-8') if sys.version_info[0] == 2 else self.os_version)
             oprot.writeFieldEnd()
         if self.os_distro is not None:
-            oprot.writeFieldBegin("os_distro", TType.STRING, 12)
-            oprot.writeString(
-                self.os_distro.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.os_distro
-            )
+            oprot.writeFieldBegin('os_distro', TType.STRING, 12)
+            oprot.writeString(self.os_distro.encode('utf-8') if sys.version_info[0] == 2 else self.os_distro)
             oprot.writeFieldEnd()
         if self.title is not None:
-            oprot.writeFieldBegin("title", TType.STRING, 13)
-            oprot.writeString(
-                self.title.encode("utf-8") if sys.version_info[0] == 2 else self.title
-            )
+            oprot.writeFieldBegin('title', TType.STRING, 13)
+            oprot.writeString(self.title.encode('utf-8') if sys.version_info[0] == 2 else self.title)
             oprot.writeFieldEnd()
         if self.slurm_version is not None:
-            oprot.writeFieldBegin("slurm_version", TType.STRING, 14)
-            oprot.writeString(
-                self.slurm_version.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.slurm_version
-            )
+            oprot.writeFieldBegin('slurm_version', TType.STRING, 14)
+            oprot.writeString(self.slurm_version.encode('utf-8') if sys.version_info[0] == 2 else self.slurm_version)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.name is None:
-            raise TProtocolException(message="Required field name is unset!")
+            raise TProtocolException(message='Required field name is unset!')
         if self.min_disk is None:
-            raise TProtocolException(message="Required field min_disk is unset!")
+            raise TProtocolException(message='Required field min_disk is unset!')
         if self.min_ram is None:
-            raise TProtocolException(message="Required field min_ram is unset!")
+            raise TProtocolException(message='Required field min_ram is unset!')
         if self.status is None:
-            raise TProtocolException(message="Required field status is unset!")
+            raise TProtocolException(message='Required field status is unset!')
         if self.openstack_id is None:
-            raise TProtocolException(message="Required field openstack_id is unset!")
+            raise TProtocolException(message='Required field openstack_id is unset!')
         if self.tags is None:
-            raise TProtocolException(message="Required field tags is unset!")
+            raise TProtocolException(message='Required field tags is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -2281,25 +1680,10 @@ class VM(object):
      - attached_volume_ids
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        flavor=None,
-        image=None,
-        metadata=None,
-        project_id=None,
-        keyname=None,
-        openstack_id=None,
-        name=None,
-        created_at=None,
-        floating_ip=None,
-        fixed_ip=None,
-        task_state=None,
-        vm_state=None,
-        attached_volume_ids=None,
-    ):
+
+    def __init__(self, flavor = None, image = None, metadata = None, project_id = None, keyname = None, openstack_id = None, name = None, created_at = None, floating_ip = None, fixed_ip = None, task_state = None, vm_state = None, attached_volume_ids = None,):
         self.flavor = flavor
         self.image = image
         self.metadata = metadata
@@ -2315,16 +1699,12 @@ class VM(object):
         self.attached_volume_ids = attached_volume_ids
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -2342,113 +1722,65 @@ class VM(object):
             elif fid == 3:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    _ktype52, _vtype53, _size51 = iprot.readMapBegin()
+                    (_ktype52, _vtype53, _size51) = iprot.readMapBegin()
                     for _i55 in range(_size51):
-                        _key56 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
-                        _val57 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _key56 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _val57 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.metadata[_key56] = _val57
                     iprot.readMapEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.project_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.project_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.keyname = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.keyname = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.openstack_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 8:
                 if ftype == TType.STRING:
-                    self.created_at = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.created_at = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 9:
                 if ftype == TType.STRING:
-                    self.floating_ip = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.floating_ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 10:
                 if ftype == TType.STRING:
-                    self.fixed_ip = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.fixed_ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 11:
                 if ftype == TType.STRING:
-                    self.task_state = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.task_state = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 12:
                 if ftype == TType.STRING:
-                    self.vm_state = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.vm_state = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 13:
                 if ftype == TType.LIST:
                     self.attached_volume_ids = []
-                    _etype61, _size58 = iprot.readListBegin()
+                    (_etype61, _size58) = iprot.readListBegin()
                     for _i62 in range(_size58):
-                        _elem63 = (
-                            iprot.readString().decode("utf-8", errors="replace")
-                            if sys.version_info[0] == 2
-                            else iprot.readString()
-                        )
+                        _elem63 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                         self.attached_volume_ids.append(_elem63)
                     iprot.readListEnd()
                 else:
@@ -2461,108 +1793,66 @@ class VM(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("VM")
+        oprot.writeStructBegin('VM')
         if self.flavor is not None:
-            oprot.writeFieldBegin("flavor", TType.STRUCT, 1)
+            oprot.writeFieldBegin('flavor', TType.STRUCT, 1)
             self.flavor.write(oprot)
             oprot.writeFieldEnd()
         if self.image is not None:
-            oprot.writeFieldBegin("image", TType.STRUCT, 2)
+            oprot.writeFieldBegin('image', TType.STRUCT, 2)
             self.image.write(oprot)
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin("metadata", TType.MAP, 3)
+            oprot.writeFieldBegin('metadata', TType.MAP, 3)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter64, viter65 in self.metadata.items():
-                oprot.writeString(
-                    kiter64.encode("utf-8") if sys.version_info[0] == 2 else kiter64
-                )
-                oprot.writeString(
-                    viter65.encode("utf-8") if sys.version_info[0] == 2 else viter65
-                )
+                oprot.writeString(kiter64.encode('utf-8') if sys.version_info[0] == 2 else kiter64)
+                oprot.writeString(viter65.encode('utf-8') if sys.version_info[0] == 2 else viter65)
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.project_id is not None:
-            oprot.writeFieldBegin("project_id", TType.STRING, 4)
-            oprot.writeString(
-                self.project_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.project_id
-            )
+            oprot.writeFieldBegin('project_id', TType.STRING, 4)
+            oprot.writeString(self.project_id.encode('utf-8') if sys.version_info[0] == 2 else self.project_id)
             oprot.writeFieldEnd()
         if self.keyname is not None:
-            oprot.writeFieldBegin("keyname", TType.STRING, 5)
-            oprot.writeString(
-                self.keyname.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.keyname
-            )
+            oprot.writeFieldBegin('keyname', TType.STRING, 5)
+            oprot.writeString(self.keyname.encode('utf-8') if sys.version_info[0] == 2 else self.keyname)
             oprot.writeFieldEnd()
         if self.openstack_id is not None:
-            oprot.writeFieldBegin("openstack_id", TType.STRING, 6)
-            oprot.writeString(
-                self.openstack_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.openstack_id
-            )
+            oprot.writeFieldBegin('openstack_id', TType.STRING, 6)
+            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 7)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 7)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         if self.created_at is not None:
-            oprot.writeFieldBegin("created_at", TType.STRING, 8)
-            oprot.writeString(
-                self.created_at.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.created_at
-            )
+            oprot.writeFieldBegin('created_at', TType.STRING, 8)
+            oprot.writeString(self.created_at.encode('utf-8') if sys.version_info[0] == 2 else self.created_at)
             oprot.writeFieldEnd()
         if self.floating_ip is not None:
-            oprot.writeFieldBegin("floating_ip", TType.STRING, 9)
-            oprot.writeString(
-                self.floating_ip.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.floating_ip
-            )
+            oprot.writeFieldBegin('floating_ip', TType.STRING, 9)
+            oprot.writeString(self.floating_ip.encode('utf-8') if sys.version_info[0] == 2 else self.floating_ip)
             oprot.writeFieldEnd()
         if self.fixed_ip is not None:
-            oprot.writeFieldBegin("fixed_ip", TType.STRING, 10)
-            oprot.writeString(
-                self.fixed_ip.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.fixed_ip
-            )
+            oprot.writeFieldBegin('fixed_ip', TType.STRING, 10)
+            oprot.writeString(self.fixed_ip.encode('utf-8') if sys.version_info[0] == 2 else self.fixed_ip)
             oprot.writeFieldEnd()
         if self.task_state is not None:
-            oprot.writeFieldBegin("task_state", TType.STRING, 11)
-            oprot.writeString(
-                self.task_state.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.task_state
-            )
+            oprot.writeFieldBegin('task_state', TType.STRING, 11)
+            oprot.writeString(self.task_state.encode('utf-8') if sys.version_info[0] == 2 else self.task_state)
             oprot.writeFieldEnd()
         if self.vm_state is not None:
-            oprot.writeFieldBegin("vm_state", TType.STRING, 12)
-            oprot.writeString(
-                self.vm_state.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.vm_state
-            )
+            oprot.writeFieldBegin('vm_state', TType.STRING, 12)
+            oprot.writeString(self.vm_state.encode('utf-8') if sys.version_info[0] == 2 else self.vm_state)
             oprot.writeFieldEnd()
         if self.attached_volume_ids is not None:
-            oprot.writeFieldBegin("attached_volume_ids", TType.LIST, 13)
+            oprot.writeFieldBegin('attached_volume_ids', TType.LIST, 13)
             oprot.writeListBegin(TType.STRING, len(self.attached_volume_ids))
             for iter66 in self.attached_volume_ids:
-                oprot.writeString(
-                    iter66.encode("utf-8") if sys.version_info[0] == 2 else iter66
-                )
+                oprot.writeString(iter66.encode('utf-8') if sys.version_info[0] == 2 else iter66)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -2570,22 +1860,23 @@ class VM(object):
 
     def validate(self):
         if self.keyname is None:
-            raise TProtocolException(message="Required field keyname is unset!")
+            raise TProtocolException(message='Required field keyname is unset!')
         if self.openstack_id is None:
-            raise TProtocolException(message="Required field openstack_id is unset!")
+            raise TProtocolException(message='Required field openstack_id is unset!')
         if self.name is None:
-            raise TProtocolException(message="Required field name is unset!")
+            raise TProtocolException(message='Required field name is unset!')
         if self.created_at is None:
-            raise TProtocolException(message="Required field created_at is unset!")
+            raise TProtocolException(message='Required field created_at is unset!')
         if self.fixed_ip is None:
-            raise TProtocolException(message="Required field fixed_ip is unset!")
+            raise TProtocolException(message='Required field fixed_ip is unset!')
         if self.vm_state is None:
-            raise TProtocolException(message="Required field vm_state is unset!")
+            raise TProtocolException(message='Required field vm_state is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -2602,57 +1893,36 @@ class ClusterInstanceMetadata(object):
      - project_name
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        user_id=None,
-        project_id=None,
-        project_name=None,
-    ):
+
+    def __init__(self, user_id = None, project_id = None, project_name = None,):
         self.user_id = user_id
         self.project_id = project_id
         self.project_name = project_name
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.user_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.user_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.project_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.project_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.project_name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.project_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -2663,50 +1933,37 @@ class ClusterInstanceMetadata(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterInstanceMetadata")
+        oprot.writeStructBegin('ClusterInstanceMetadata')
         if self.user_id is not None:
-            oprot.writeFieldBegin("user_id", TType.STRING, 1)
-            oprot.writeString(
-                self.user_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.user_id
-            )
+            oprot.writeFieldBegin('user_id', TType.STRING, 1)
+            oprot.writeString(self.user_id.encode('utf-8') if sys.version_info[0] == 2 else self.user_id)
             oprot.writeFieldEnd()
         if self.project_id is not None:
-            oprot.writeFieldBegin("project_id", TType.STRING, 2)
-            oprot.writeString(
-                self.project_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.project_id
-            )
+            oprot.writeFieldBegin('project_id', TType.STRING, 2)
+            oprot.writeString(self.project_id.encode('utf-8') if sys.version_info[0] == 2 else self.project_id)
             oprot.writeFieldEnd()
         if self.project_name is not None:
-            oprot.writeFieldBegin("project_name", TType.STRING, 3)
-            oprot.writeString(
-                self.project_name.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.project_name
-            )
+            oprot.writeFieldBegin('project_name', TType.STRING, 3)
+            oprot.writeString(self.project_name.encode('utf-8') if sys.version_info[0] == 2 else self.project_name)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.user_id is None:
-            raise TProtocolException(message="Required field user_id is unset!")
+            raise TProtocolException(message='Required field user_id is unset!')
         if self.project_id is None:
-            raise TProtocolException(message="Required field project_id is unset!")
+            raise TProtocolException(message='Required field project_id is unset!')
         if self.project_name is None:
-            raise TProtocolException(message="Required field project_name is unset!")
+            raise TProtocolException(message='Required field project_name is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -2724,50 +1981,32 @@ class ClusterInstance(object):
      - volumes
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        type=None,
-        image=None,
-        onDemand=False,
-        volumes=None,
-    ):
+
+    def __init__(self, type = None, image = None, onDemand = False, volumes = None,):
         self.type = type
         self.image = image
         self.onDemand = onDemand
         self.volumes = volumes
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.type = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.type = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.image = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.image = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
@@ -2778,7 +2017,7 @@ class ClusterInstance(object):
             elif fid == 4:
                 if ftype == TType.LIST:
                     self.volumes = []
-                    _etype70, _size67 = iprot.readListBegin()
+                    (_etype70, _size67) = iprot.readListBegin()
                     for _i71 in range(_size67):
                         _elem72 = ClusterVolume()
                         _elem72.read(iprot)
@@ -2794,29 +2033,23 @@ class ClusterInstance(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterInstance")
+        oprot.writeStructBegin('ClusterInstance')
         if self.type is not None:
-            oprot.writeFieldBegin("type", TType.STRING, 1)
-            oprot.writeString(
-                self.type.encode("utf-8") if sys.version_info[0] == 2 else self.type
-            )
+            oprot.writeFieldBegin('type', TType.STRING, 1)
+            oprot.writeString(self.type.encode('utf-8') if sys.version_info[0] == 2 else self.type)
             oprot.writeFieldEnd()
         if self.image is not None:
-            oprot.writeFieldBegin("image", TType.STRING, 2)
-            oprot.writeString(
-                self.image.encode("utf-8") if sys.version_info[0] == 2 else self.image
-            )
+            oprot.writeFieldBegin('image', TType.STRING, 2)
+            oprot.writeString(self.image.encode('utf-8') if sys.version_info[0] == 2 else self.image)
             oprot.writeFieldEnd()
         if self.onDemand is not None:
-            oprot.writeFieldBegin("onDemand", TType.BOOL, 3)
+            oprot.writeFieldBegin('onDemand', TType.BOOL, 3)
             oprot.writeBool(self.onDemand)
             oprot.writeFieldEnd()
         if self.volumes is not None:
-            oprot.writeFieldBegin("volumes", TType.LIST, 4)
+            oprot.writeFieldBegin('volumes', TType.LIST, 4)
             oprot.writeListBegin(TType.STRUCT, len(self.volumes))
             for iter73 in self.volumes:
                 iter73.write(oprot)
@@ -2827,14 +2060,15 @@ class ClusterInstance(object):
 
     def validate(self):
         if self.type is None:
-            raise TProtocolException(message="Required field type is unset!")
+            raise TProtocolException(message='Required field type is unset!')
         if self.image is None:
-            raise TProtocolException(message="Required field image is unset!")
+            raise TProtocolException(message='Required field image is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -2854,18 +2088,10 @@ class ClusterVolume(object):
      - mount_path
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        openstack_id=None,
-        permanent=None,
-        exists=None,
-        size=None,
-        type="ext4",
-        mount_path=None,
-    ):
+
+    def __init__(self, openstack_id = None, permanent = None, exists = None, size = None, type = "ext4", mount_path = None,):
         self.openstack_id = openstack_id
         self.permanent = permanent
         self.exists = exists
@@ -2874,25 +2100,17 @@ class ClusterVolume(object):
         self.mount_path = mount_path
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -2912,20 +2130,12 @@ class ClusterVolume(object):
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.type = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.type = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.mount_path = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.mount_path = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -2936,62 +2146,51 @@ class ClusterVolume(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterVolume")
+        oprot.writeStructBegin('ClusterVolume')
         if self.openstack_id is not None:
-            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
-            oprot.writeString(
-                self.openstack_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.openstack_id
-            )
+            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
+            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
             oprot.writeFieldEnd()
         if self.permanent is not None:
-            oprot.writeFieldBegin("permanent", TType.BOOL, 2)
+            oprot.writeFieldBegin('permanent', TType.BOOL, 2)
             oprot.writeBool(self.permanent)
             oprot.writeFieldEnd()
         if self.exists is not None:
-            oprot.writeFieldBegin("exists", TType.BOOL, 3)
+            oprot.writeFieldBegin('exists', TType.BOOL, 3)
             oprot.writeBool(self.exists)
             oprot.writeFieldEnd()
         if self.size is not None:
-            oprot.writeFieldBegin("size", TType.I32, 4)
+            oprot.writeFieldBegin('size', TType.I32, 4)
             oprot.writeI32(self.size)
             oprot.writeFieldEnd()
         if self.type is not None:
-            oprot.writeFieldBegin("type", TType.STRING, 5)
-            oprot.writeString(
-                self.type.encode("utf-8") if sys.version_info[0] == 2 else self.type
-            )
+            oprot.writeFieldBegin('type', TType.STRING, 5)
+            oprot.writeString(self.type.encode('utf-8') if sys.version_info[0] == 2 else self.type)
             oprot.writeFieldEnd()
         if self.mount_path is not None:
-            oprot.writeFieldBegin("mount_path", TType.STRING, 6)
-            oprot.writeString(
-                self.mount_path.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.mount_path
-            )
+            oprot.writeFieldBegin('mount_path', TType.STRING, 6)
+            oprot.writeString(self.mount_path.encode('utf-8') if sys.version_info[0] == 2 else self.mount_path)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.permanent is None:
-            raise TProtocolException(message="Required field permanent is unset!")
+            raise TProtocolException(message='Required field permanent is unset!')
         if self.exists is None:
-            raise TProtocolException(message="Required field exists is unset!")
+            raise TProtocolException(message='Required field exists is unset!')
         if self.size is None:
-            raise TProtocolException(message="Required field size is unset!")
+            raise TProtocolException(message='Required field size is unset!')
         if self.mount_path is None:
-            raise TProtocolException(message="Required field mount_path is unset!")
+            raise TProtocolException(message='Required field mount_path is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3007,46 +2206,30 @@ class ClusterMessage(object):
      - cluster_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        cluster_id=None,
-    ):
+
+    def __init__(self, message = None, cluster_id = None,):
         self.message = message
         self.cluster_id = cluster_id
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.cluster_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3057,40 +2240,31 @@ class ClusterMessage(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterMessage")
+        oprot.writeStructBegin('ClusterMessage')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.cluster_id is not None:
-            oprot.writeFieldBegin("cluster_id", TType.STRING, 2)
-            oprot.writeString(
-                self.cluster_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.cluster_id
-            )
+            oprot.writeFieldBegin('cluster_id', TType.STRING, 2)
+            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.message is None:
-            raise TProtocolException(message="Required field message is unset!")
+            raise TProtocolException(message='Required field message is unset!')
         if self.cluster_id is None:
-            raise TProtocolException(message="Required field cluster_id is unset!")
+            raise TProtocolException(message='Required field cluster_id is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3107,48 +2281,31 @@ class ClusterInfo(object):
      - ready
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        cluster_id=None,
-        ready=None,
-    ):
+
+    def __init__(self, message = None, cluster_id = None, ready = None,):
         self.message = message
         self.cluster_id = cluster_id
         self.ready = ready
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.cluster_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
@@ -3164,29 +2321,19 @@ class ClusterInfo(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterInfo")
+        oprot.writeStructBegin('ClusterInfo')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.cluster_id is not None:
-            oprot.writeFieldBegin("cluster_id", TType.STRING, 2)
-            oprot.writeString(
-                self.cluster_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.cluster_id
-            )
+            oprot.writeFieldBegin('cluster_id', TType.STRING, 2)
+            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
             oprot.writeFieldEnd()
         if self.ready is not None:
-            oprot.writeFieldBegin("ready", TType.BOOL, 3)
+            oprot.writeFieldBegin('ready', TType.BOOL, 3)
             oprot.writeBool(self.ready)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -3194,16 +2341,17 @@ class ClusterInfo(object):
 
     def validate(self):
         if self.message is None:
-            raise TProtocolException(message="Required field message is unset!")
+            raise TProtocolException(message='Required field message is unset!')
         if self.cluster_id is None:
-            raise TProtocolException(message="Required field cluster_id is unset!")
+            raise TProtocolException(message='Required field cluster_id is unset!')
         if self.ready is None:
-            raise TProtocolException(message="Required field ready is unset!")
+            raise TProtocolException(message='Required field ready is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3223,18 +2371,10 @@ class ClusterState(object):
      - last_changed
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        cluster_id=None,
-        message=None,
-        state=None,
-        ssh_user=None,
-        floating_ip=None,
-        last_changed=None,
-    ):
+
+    def __init__(self, cluster_id = None, message = None, state = None, ssh_user = None, floating_ip = None, last_changed = None,):
         self.cluster_id = cluster_id
         self.message = message
         self.state = state
@@ -3243,70 +2383,42 @@ class ClusterState(object):
         self.last_changed = last_changed
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.state = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.state = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.ssh_user = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.ssh_user = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.floating_ip = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.floating_ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.last_changed = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.last_changed = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3317,72 +2429,49 @@ class ClusterState(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterState")
+        oprot.writeStructBegin('ClusterState')
         if self.cluster_id is not None:
-            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
-            oprot.writeString(
-                self.cluster_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.cluster_id
-            )
+            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
+            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
             oprot.writeFieldEnd()
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 2)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 2)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.state is not None:
-            oprot.writeFieldBegin("state", TType.STRING, 3)
-            oprot.writeString(
-                self.state.encode("utf-8") if sys.version_info[0] == 2 else self.state
-            )
+            oprot.writeFieldBegin('state', TType.STRING, 3)
+            oprot.writeString(self.state.encode('utf-8') if sys.version_info[0] == 2 else self.state)
             oprot.writeFieldEnd()
         if self.ssh_user is not None:
-            oprot.writeFieldBegin("ssh_user", TType.STRING, 4)
-            oprot.writeString(
-                self.ssh_user.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.ssh_user
-            )
+            oprot.writeFieldBegin('ssh_user', TType.STRING, 4)
+            oprot.writeString(self.ssh_user.encode('utf-8') if sys.version_info[0] == 2 else self.ssh_user)
             oprot.writeFieldEnd()
         if self.floating_ip is not None:
-            oprot.writeFieldBegin("floating_ip", TType.STRING, 5)
-            oprot.writeString(
-                self.floating_ip.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.floating_ip
-            )
+            oprot.writeFieldBegin('floating_ip', TType.STRING, 5)
+            oprot.writeString(self.floating_ip.encode('utf-8') if sys.version_info[0] == 2 else self.floating_ip)
             oprot.writeFieldEnd()
         if self.last_changed is not None:
-            oprot.writeFieldBegin("last_changed", TType.STRING, 6)
-            oprot.writeString(
-                self.last_changed.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.last_changed
-            )
+            oprot.writeFieldBegin('last_changed', TType.STRING, 6)
+            oprot.writeString(self.last_changed.encode('utf-8') if sys.version_info[0] == 2 else self.last_changed)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.cluster_id is None:
-            raise TProtocolException(message="Required field cluster_id is unset!")
+            raise TProtocolException(message='Required field cluster_id is unset!')
         if self.message is None:
-            raise TProtocolException(message="Required field message is unset!")
+            raise TProtocolException(message='Required field message is unset!')
         if self.state is None:
-            raise TProtocolException(message="Required field state is unset!")
+            raise TProtocolException(message='Required field state is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3399,57 +2488,36 @@ class ClusterLog(object):
      - log
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        cluster_id=None,
-        log=None,
-    ):
+
+    def __init__(self, message = None, cluster_id = None, log = None,):
         self.message = message
         self.cluster_id = cluster_id
         self.log = log
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.cluster_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.log = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.log = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3460,48 +2528,37 @@ class ClusterLog(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterLog")
+        oprot.writeStructBegin('ClusterLog')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.cluster_id is not None:
-            oprot.writeFieldBegin("cluster_id", TType.STRING, 2)
-            oprot.writeString(
-                self.cluster_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.cluster_id
-            )
+            oprot.writeFieldBegin('cluster_id', TType.STRING, 2)
+            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
             oprot.writeFieldEnd()
         if self.log is not None:
-            oprot.writeFieldBegin("log", TType.STRING, 3)
-            oprot.writeString(
-                self.log.encode("utf-8") if sys.version_info[0] == 2 else self.log
-            )
+            oprot.writeFieldBegin('log', TType.STRING, 3)
+            oprot.writeString(self.log.encode('utf-8') if sys.version_info[0] == 2 else self.log)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.message is None:
-            raise TProtocolException(message="Required field message is unset!")
+            raise TProtocolException(message='Required field message is unset!')
         if self.cluster_id is None:
-            raise TProtocolException(message="Required field cluster_id is unset!")
+            raise TProtocolException(message='Required field cluster_id is unset!')
         if self.log is None:
-            raise TProtocolException(message="Required field log is unset!")
+            raise TProtocolException(message='Required field log is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3520,30 +2577,21 @@ class PlaybookResult(object):
      - stderr: The error logs of the run
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        status=None,
-        stdout=None,
-        stderr=None,
-    ):
+
+    def __init__(self, status = None, stdout = None, stderr = None,):
         self.status = status
         self.stdout = stdout
         self.stderr = stderr
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -3553,20 +2601,12 @@ class PlaybookResult(object):
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.stdout = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.stdout = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.stderr = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    self.stderr = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3577,42 +2617,37 @@ class PlaybookResult(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("PlaybookResult")
+        oprot.writeStructBegin('PlaybookResult')
         if self.status is not None:
-            oprot.writeFieldBegin("status", TType.I32, 1)
+            oprot.writeFieldBegin('status', TType.I32, 1)
             oprot.writeI32(self.status)
             oprot.writeFieldEnd()
         if self.stdout is not None:
-            oprot.writeFieldBegin("stdout", TType.STRING, 2)
-            oprot.writeString(
-                self.stdout.encode("utf-8") if sys.version_info[0] == 2 else self.stdout
-            )
+            oprot.writeFieldBegin('stdout', TType.STRING, 2)
+            oprot.writeString(self.stdout.encode('utf-8') if sys.version_info[0] == 2 else self.stdout)
             oprot.writeFieldEnd()
         if self.stderr is not None:
-            oprot.writeFieldBegin("stderr", TType.STRING, 3)
-            oprot.writeString(
-                self.stderr.encode("utf-8") if sys.version_info[0] == 2 else self.stderr
-            )
+            oprot.writeFieldBegin('stderr', TType.STRING, 3)
+            oprot.writeString(self.stderr.encode('utf-8') if sys.version_info[0] == 2 else self.stderr)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
     def validate(self):
         if self.status is None:
-            raise TProtocolException(message="Required field status is unset!")
+            raise TProtocolException(message='Required field status is unset!')
         if self.stdout is None:
-            raise TProtocolException(message="Required field stdout is unset!")
+            raise TProtocolException(message='Required field stdout is unset!')
         if self.stderr is None:
-            raise TProtocolException(message="Required field stderr is unset!")
+            raise TProtocolException(message='Required field stderr is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3628,28 +2663,20 @@ class ComponentHealth(object):
      - healthy
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        activated=None,
-        healthy=None,
-    ):
+
+    def __init__(self, activated = None, healthy = None,):
         self.activated = activated
         self.healthy = healthy
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -3670,17 +2697,15 @@ class ComponentHealth(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ComponentHealth")
+        oprot.writeStructBegin('ComponentHealth')
         if self.activated is not None:
-            oprot.writeFieldBegin("activated", TType.BOOL, 1)
+            oprot.writeFieldBegin('activated', TType.BOOL, 1)
             oprot.writeBool(self.activated)
             oprot.writeFieldEnd()
         if self.healthy is not None:
-            oprot.writeFieldBegin("healthy", TType.BOOL, 2)
+            oprot.writeFieldBegin('healthy', TType.BOOL, 2)
             oprot.writeBool(self.healthy)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -3688,12 +2713,13 @@ class ComponentHealth(object):
 
     def validate(self):
         if self.activated is None:
-            raise TProtocolException(message="Required field activated is unset!")
+            raise TProtocolException(message='Required field activated is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3712,17 +2738,10 @@ class SystemHealth(object):
      - flavor_exporter
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        openstack=None,
-        forc=None,
-        bibigrid=None,
-        metadata=None,
-        flavor_exporter=None,
-    ):
+
+    def __init__(self, openstack = None, forc = None, bibigrid = None, metadata = None, flavor_exporter = None,):
         self.openstack = openstack
         self.forc = forc
         self.bibigrid = bibigrid
@@ -3730,16 +2749,12 @@ class SystemHealth(object):
         self.flavor_exporter = flavor_exporter
 
     def read(self, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and self.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -3780,29 +2795,27 @@ class SystemHealth(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("SystemHealth")
+        oprot.writeStructBegin('SystemHealth')
         if self.openstack is not None:
-            oprot.writeFieldBegin("openstack", TType.STRUCT, 1)
+            oprot.writeFieldBegin('openstack', TType.STRUCT, 1)
             self.openstack.write(oprot)
             oprot.writeFieldEnd()
         if self.forc is not None:
-            oprot.writeFieldBegin("forc", TType.STRUCT, 2)
+            oprot.writeFieldBegin('forc', TType.STRUCT, 2)
             self.forc.write(oprot)
             oprot.writeFieldEnd()
         if self.bibigrid is not None:
-            oprot.writeFieldBegin("bibigrid", TType.STRUCT, 3)
+            oprot.writeFieldBegin('bibigrid', TType.STRUCT, 3)
             self.bibigrid.write(oprot)
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin("metadata", TType.STRUCT, 4)
+            oprot.writeFieldBegin('metadata', TType.STRUCT, 4)
             self.metadata.write(oprot)
             oprot.writeFieldEnd()
         if self.flavor_exporter is not None:
-            oprot.writeFieldBegin("flavor_exporter", TType.STRUCT, 5)
+            oprot.writeFieldBegin('flavor_exporter', TType.STRUCT, 5)
             self.flavor_exporter.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -3810,20 +2823,21 @@ class SystemHealth(object):
 
     def validate(self):
         if self.openstack is None:
-            raise TProtocolException(message="Required field openstack is unset!")
+            raise TProtocolException(message='Required field openstack is unset!')
         if self.forc is None:
-            raise TProtocolException(message="Required field forc is unset!")
+            raise TProtocolException(message='Required field forc is unset!')
         if self.bibigrid is None:
-            raise TProtocolException(message="Required field bibigrid is unset!")
+            raise TProtocolException(message='Required field bibigrid is unset!')
         if self.metadata is None:
-            raise TProtocolException(message="Required field metadata is unset!")
+            raise TProtocolException(message='Required field metadata is unset!')
         if self.flavor_exporter is None:
-            raise TProtocolException(message="Required field flavor_exporter is unset!")
+            raise TProtocolException(message='Required field flavor_exporter is unset!')
         return
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3838,14 +2852,11 @@ class MetadataServerNotAvailableException(TException):
      - message
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-    ):
-        super(MetadataServerNotAvailableException, self).__setattr__("message", message)
+
+    def __init__(self, message = None,):
+        super(MetadataServerNotAvailableException, self).__setattr__('message', message)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -3854,29 +2865,21 @@ class MetadataServerNotAvailableException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash((self.message,))
+        return hash(self.__class__) ^ hash((self.message, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3890,18 +2893,12 @@ class MetadataServerNotAvailableException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("MetadataServerNotAvailableException")
+        oprot.writeStructBegin('MetadataServerNotAvailableException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -3913,8 +2910,9 @@ class MetadataServerNotAvailableException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -3929,14 +2927,11 @@ class MetadataServerNotAllowedException(TException):
      - message
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-    ):
-        super(MetadataServerNotAllowedException, self).__setattr__("message", message)
+
+    def __init__(self, message = None,):
+        super(MetadataServerNotAllowedException, self).__setattr__('message', message)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -3945,29 +2940,21 @@ class MetadataServerNotAllowedException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash((self.message,))
+        return hash(self.__class__) ^ hash((self.message, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -3981,18 +2968,12 @@ class MetadataServerNotAllowedException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("MetadataServerNotAllowedException")
+        oprot.writeStructBegin('MetadataServerNotAllowedException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4004,8 +2985,9 @@ class MetadataServerNotAllowedException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4022,20 +3004,13 @@ class ResourceNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        resource_type=None,
-        name_or_id=None,
-    ):
-        super(ResourceNotFoundException, self).__setattr__("message", message)
-        super(ResourceNotFoundException, self).__setattr__(
-            "resource_type", resource_type
-        )
-        super(ResourceNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, resource_type = None, name_or_id = None,):
+        super(ResourceNotFoundException, self).__setattr__('message', message)
+        super(ResourceNotFoundException, self).__setattr__('resource_type', resource_type)
+        super(ResourceNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4044,55 +3019,33 @@ class ResourceNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.resource_type,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.resource_type, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         resource_type = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    resource_type = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    resource_type = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4108,34 +3061,20 @@ class ResourceNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ResourceNotFoundException")
+        oprot.writeStructBegin('ResourceNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.resource_type is not None:
-            oprot.writeFieldBegin("resource_type", TType.STRING, 2)
-            oprot.writeString(
-                self.resource_type.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.resource_type
-            )
+            oprot.writeFieldBegin('resource_type', TType.STRING, 2)
+            oprot.writeString(self.resource_type.encode('utf-8') if sys.version_info[0] == 2 else self.resource_type)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 3)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 3)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4147,8 +3086,9 @@ class ResourceNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4163,14 +3103,11 @@ class ResourceNotAvailableException(TException):
      - message: Name already used.
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-    ):
-        super(ResourceNotAvailableException, self).__setattr__("message", message)
+
+    def __init__(self, message = None,):
+        super(ResourceNotAvailableException, self).__setattr__('message', message)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4179,29 +3116,21 @@ class ResourceNotAvailableException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash((self.message,))
+        return hash(self.__class__) ^ hash((self.message, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4215,18 +3144,12 @@ class ResourceNotAvailableException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ResourceNotAvailableException")
+        oprot.writeStructBegin('ResourceNotAvailableException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4238,8 +3161,9 @@ class ResourceNotAvailableException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4255,16 +3179,12 @@ class TemplateNotFoundException(TException):
      - template
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        template=None,
-    ):
-        super(TemplateNotFoundException, self).__setattr__("message", message)
-        super(TemplateNotFoundException, self).__setattr__("template", template)
+
+    def __init__(self, message = None, template = None,):
+        super(TemplateNotFoundException, self).__setattr__('message', message)
+        super(TemplateNotFoundException, self).__setattr__('template', template)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4273,44 +3193,27 @@ class TemplateNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.template,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.template, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         template = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    template = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    template = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4325,26 +3228,16 @@ class TemplateNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("TemplateNotFoundException")
+        oprot.writeStructBegin('TemplateNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.template is not None:
-            oprot.writeFieldBegin("template", TType.STRING, 2)
-            oprot.writeString(
-                self.template.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.template
-            )
+            oprot.writeFieldBegin('template', TType.STRING, 2)
+            oprot.writeString(self.template.encode('utf-8') if sys.version_info[0] == 2 else self.template)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4356,8 +3249,9 @@ class TemplateNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4373,16 +3267,12 @@ class NameAlreadyUsedException(TException):
      - name
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name=None,
-    ):
-        super(NameAlreadyUsedException, self).__setattr__("message", message)
-        super(NameAlreadyUsedException, self).__setattr__("name", name)
+
+    def __init__(self, message = None, name = None,):
+        super(NameAlreadyUsedException, self).__setattr__('message', message)
+        super(NameAlreadyUsedException, self).__setattr__('name', name)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4391,44 +3281,27 @@ class NameAlreadyUsedException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4443,24 +3316,16 @@ class NameAlreadyUsedException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("NameAlreadyUsedException")
+        oprot.writeStructBegin('NameAlreadyUsedException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin("name", TType.STRING, 2)
-            oprot.writeString(
-                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
-            )
+            oprot.writeFieldBegin('name', TType.STRING, 2)
+            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4472,8 +3337,9 @@ class NameAlreadyUsedException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4489,16 +3355,12 @@ class ServerNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(ServerNotFoundException, self).__setattr__("message", message)
-        super(ServerNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(ServerNotFoundException, self).__setattr__('message', message)
+        super(ServerNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4507,44 +3369,27 @@ class ServerNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4559,26 +3404,16 @@ class ServerNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ServerNotFoundException")
+        oprot.writeStructBegin('ServerNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4590,8 +3425,9 @@ class ServerNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4607,18 +3443,12 @@ class SecurityGroupNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(SecurityGroupNotFoundException, self).__setattr__("message", message)
-        super(SecurityGroupNotFoundException, self).__setattr__(
-            "name_or_id", name_or_id
-        )
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(SecurityGroupNotFoundException, self).__setattr__('message', message)
+        super(SecurityGroupNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4627,44 +3457,27 @@ class SecurityGroupNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4679,26 +3492,16 @@ class SecurityGroupNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("SecurityGroupNotFoundException")
+        oprot.writeStructBegin('SecurityGroupNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4710,8 +3513,9 @@ class SecurityGroupNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4727,18 +3531,12 @@ class SecurityGroupRuleNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(SecurityGroupRuleNotFoundException, self).__setattr__("message", message)
-        super(SecurityGroupRuleNotFoundException, self).__setattr__(
-            "name_or_id", name_or_id
-        )
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(SecurityGroupRuleNotFoundException, self).__setattr__('message', message)
+        super(SecurityGroupRuleNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4747,44 +3545,27 @@ class SecurityGroupRuleNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4799,26 +3580,16 @@ class SecurityGroupRuleNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("SecurityGroupRuleNotFoundException")
+        oprot.writeStructBegin('SecurityGroupRuleNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4830,8 +3601,9 @@ class SecurityGroupRuleNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4847,16 +3619,12 @@ class FlavorNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(FlavorNotFoundException, self).__setattr__("message", message)
-        super(FlavorNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(FlavorNotFoundException, self).__setattr__('message', message)
+        super(FlavorNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4865,44 +3633,27 @@ class FlavorNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -4917,26 +3668,16 @@ class FlavorNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("FlavorNotFoundException")
+        oprot.writeStructBegin('FlavorNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -4948,8 +3689,9 @@ class FlavorNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -4965,16 +3707,12 @@ class VolumeNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(VolumeNotFoundException, self).__setattr__("message", message)
-        super(VolumeNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(VolumeNotFoundException, self).__setattr__('message', message)
+        super(VolumeNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -4983,44 +3721,27 @@ class VolumeNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5035,26 +3756,16 @@ class VolumeNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("VolumeNotFoundException")
+        oprot.writeStructBegin('VolumeNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5066,8 +3777,9 @@ class VolumeNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5083,16 +3795,12 @@ class SnapshotNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(SnapshotNotFoundException, self).__setattr__("message", message)
-        super(SnapshotNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(SnapshotNotFoundException, self).__setattr__('message', message)
+        super(SnapshotNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5101,44 +3809,27 @@ class SnapshotNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5153,26 +3844,16 @@ class SnapshotNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("SnapshotNotFoundException")
+        oprot.writeStructBegin('SnapshotNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5184,8 +3865,9 @@ class SnapshotNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5201,16 +3883,12 @@ class ImageNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(ImageNotFoundException, self).__setattr__("message", message)
-        super(ImageNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(ImageNotFoundException, self).__setattr__('message', message)
+        super(ImageNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5219,44 +3897,27 @@ class ImageNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5271,26 +3932,16 @@ class ImageNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ImageNotFoundException")
+        oprot.writeStructBegin('ImageNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5302,8 +3953,9 @@ class ImageNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5319,16 +3971,12 @@ class ClusterNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(ClusterNotFoundException, self).__setattr__("message", message)
-        super(ClusterNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(ClusterNotFoundException, self).__setattr__('message', message)
+        super(ClusterNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5337,44 +3985,27 @@ class ClusterNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5389,26 +4020,16 @@ class ClusterNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("ClusterNotFoundException")
+        oprot.writeStructBegin('ClusterNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5420,8 +4041,9 @@ class ClusterNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5437,16 +4059,12 @@ class BackendNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(BackendNotFoundException, self).__setattr__("message", message)
-        super(BackendNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(BackendNotFoundException, self).__setattr__('message', message)
+        super(BackendNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5455,44 +4073,27 @@ class BackendNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5507,26 +4108,16 @@ class BackendNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("BackendNotFoundException")
+        oprot.writeStructBegin('BackendNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5538,8 +4129,9 @@ class BackendNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5555,16 +4147,12 @@ class PlaybookNotFoundException(TException):
      - name_or_id
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-        name_or_id=None,
-    ):
-        super(PlaybookNotFoundException, self).__setattr__("message", message)
-        super(PlaybookNotFoundException, self).__setattr__("name_or_id", name_or_id)
+
+    def __init__(self, message = None, name_or_id = None,):
+        super(PlaybookNotFoundException, self).__setattr__('message', message)
+        super(PlaybookNotFoundException, self).__setattr__('name_or_id', name_or_id)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5573,44 +4161,27 @@ class PlaybookNotFoundException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash(
-            (
-                self.message,
-                self.name_or_id,
-            )
-        )
+        return hash(self.__class__) ^ hash((self.message, self.name_or_id, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         name_or_id = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    name_or_id = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5625,26 +4196,16 @@ class PlaybookNotFoundException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("PlaybookNotFoundException")
+        oprot.writeStructBegin('PlaybookNotFoundException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         if self.name_or_id is not None:
-            oprot.writeFieldBegin("name_or_id", TType.STRING, 2)
-            oprot.writeString(
-                self.name_or_id.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.name_or_id
-            )
+            oprot.writeFieldBegin('name_or_id', TType.STRING, 2)
+            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5656,8 +4217,9 @@ class PlaybookNotFoundException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5672,14 +4234,11 @@ class DefaultException(TException):
      - message
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-    ):
-        super(DefaultException, self).__setattr__("message", message)
+
+    def __init__(self, message = None,):
+        super(DefaultException, self).__setattr__('message', message)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5688,29 +4247,21 @@ class DefaultException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash((self.message,))
+        return hash(self.__class__) ^ hash((self.message, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5724,18 +4275,12 @@ class DefaultException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("DefaultException")
+        oprot.writeStructBegin('DefaultException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5747,8 +4292,9 @@ class DefaultException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
@@ -5765,14 +4311,11 @@ class OpenStackConflictException(TException):
      - message
 
     """
-
     thrift_spec = None
 
-    def __init__(
-        self,
-        message=None,
-    ):
-        super(OpenStackConflictException, self).__setattr__("message", message)
+
+    def __init__(self, message = None,):
+        super(OpenStackConflictException, self).__setattr__('message', message)
 
     def __setattr__(self, *args):
         raise TypeError("can't modify immutable instance")
@@ -5781,29 +4324,21 @@ class OpenStackConflictException(TException):
         raise TypeError("can't modify immutable instance")
 
     def __hash__(self):
-        return hash(self.__class__) ^ hash((self.message,))
+        return hash(self.__class__) ^ hash((self.message, ))
 
     @classmethod
     def read(cls, iprot):
-        if (
-            iprot._fast_decode is not None
-            and isinstance(iprot.trans, TTransport.CReadableTransport)
-            and cls.thrift_spec is not None
-        ):
+        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and cls.thrift_spec is not None:
             return iprot._fast_decode(None, iprot, [cls, cls.thrift_spec])
         iprot.readStructBegin()
         message = None
         while True:
-            fname, ftype, fid = iprot.readFieldBegin()
+            (fname, ftype, fid) = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    message = (
-                        iprot.readString().decode("utf-8", errors="replace")
-                        if sys.version_info[0] == 2
-                        else iprot.readString()
-                    )
+                    message = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
                 else:
                     iprot.skip(ftype)
             else:
@@ -5817,18 +4352,12 @@ class OpenStackConflictException(TException):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(
-                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
-            )
+            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
             return
-        oprot.writeStructBegin("OpenStackConflictException")
+        oprot.writeStructBegin('OpenStackConflictException')
         if self.message is not None:
-            oprot.writeFieldBegin("message", TType.STRING, 1)
-            oprot.writeString(
-                self.message.encode("utf-8")
-                if sys.version_info[0] == 2
-                else self.message
-            )
+            oprot.writeFieldBegin('message', TType.STRING, 1)
+            oprot.writeString(self.message.encode('utf-8') if sys.version_info[0] == 2 else self.message)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -5840,1355 +4369,346 @@ class OpenStackConflictException(TException):
         return repr(self)
 
     def __repr__(self):
-        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
-        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
+        L = ['%s=%r' % (key, value)
+             for key, value in self.__dict__.items()]
+        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
-
-
 all_structs.append(MetadataServerSSHUser)
 MetadataServerSSHUser.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "unix_name",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.LIST,
-        "public_keys",
-        (TType.STRING, "UTF8", False),
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "user_id",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'unix_name', 'UTF8', None, ),  # 1
+    (2, TType.LIST, 'public_keys', (TType.STRING, 'UTF8', False), None, ),  # 2
+    (3, TType.STRING, 'user_id', 'UTF8', None, ),  # 3
 )
 all_structs.append(MetadataServerHomeUser)
 MetadataServerHomeUser.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "unix_name",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.LIST,
-        "public_keys",
-        (TType.STRING, "UTF8", False),
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "user_id",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'unix_name', 'UTF8', None, ),  # 1
+    (2, TType.LIST, 'public_keys', (TType.STRING, 'UTF8', False), None, ),  # 2
+    (3, TType.STRING, 'user_id', 'UTF8', None, ),  # 3
 )
 all_structs.append(MetadataServerInfluxConfig)
 MetadataServerInfluxConfig.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "mon_influx_host",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "mon_influx_org",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "mon_influx_bucket",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'mon_influx_host', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'mon_influx_org', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'mon_influx_bucket', 'UTF8', None, ),  # 3
 )
 all_structs.append(VirtualMachineServerMetadata)
 VirtualMachineServerMetadata.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "ip",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "hashed_auth_token",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.LIST,
-        "ssh_users",
-        (TType.STRUCT, [MetadataServerSSHUser, None], False),
-        None,
-    ),  # 3
-    (
-        4,
-        TType.LIST,
-        "home_users",
-        (TType.STRUCT, [MetadataServerHomeUser, None], False),
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRUCT,
-        "mon_influx",
-        [MetadataServerInfluxConfig, None],
-        None,
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "location_url",
-        "UTF8",
-        None,
-    ),  # 6
+    (1, TType.STRING, 'ip', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'hashed_auth_token', 'UTF8', None, ),  # 2
+    (3, TType.LIST, 'ssh_users', (TType.STRUCT, [MetadataServerSSHUser, None], False), None, ),  # 3
+    (4, TType.LIST, 'home_users', (TType.STRUCT, [MetadataServerHomeUser, None], False), None, ),  # 4
+    (5, TType.STRUCT, 'mon_influx', [MetadataServerInfluxConfig, None], None, ),  # 5
+    (6, TType.STRING, 'location_url', 'UTF8', None, ),  # 6
 )
 all_structs.append(Backend)
 Backend.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.I64,
-        "id",
-        None,
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "owner",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "location_url",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "template",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "template_version",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.BOOL,
-        "auth_enabled",
-        None,
-        True,
-    ),  # 6
+    (1, TType.I64, 'id', None, None, ),  # 1
+    (2, TType.STRING, 'owner', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'location_url', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'template', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'template_version', 'UTF8', None, ),  # 5
+    (6, TType.BOOL, 'auth_enabled', None, True, ),  # 6
 )
 all_structs.append(ResearchEnvironmentTemplate)
 ResearchEnvironmentTemplate.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "template_name",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "title",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "description",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "logo_url",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "info_url",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.I32,
-        "port",
-        None,
-        None,
-    ),  # 6
-    (
-        7,
-        TType.LIST,
-        "incompatible_versions",
-        (TType.STRING, "UTF8", False),
-        None,
-    ),  # 7
-    (
-        8,
-        TType.BOOL,
-        "is_maintained",
-        None,
-        None,
-    ),  # 8
-    (
-        9,
-        TType.MAP,
-        "information_for_display",
-        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
-        None,
-    ),  # 9
-    (
-        10,
-        TType.I32,
-        "min_ram",
-        None,
-        0,
-    ),  # 10
-    (
-        11,
-        TType.I32,
-        "min_cores",
-        None,
-        0,
-    ),  # 11
-    (
-        12,
-        TType.STRING,
-        "securitygroup_name",
-        "UTF8",
-        None,
-    ),  # 12
-    (
-        13,
-        TType.BOOL,
-        "allow_disable_auth",
-        None,
-        False,
-    ),  # 13
-    (
-        14,
-        TType.BOOL,
-        "create_only_backend",
-        None,
-        False,
-    ),  # 14
+    (1, TType.STRING, 'template_name', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'title', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'description', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'logo_url', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'info_url', 'UTF8', None, ),  # 5
+    (6, TType.I32, 'port', None, None, ),  # 6
+    (7, TType.LIST, 'incompatible_versions', (TType.STRING, 'UTF8', False), None, ),  # 7
+    (8, TType.BOOL, 'is_maintained', None, None, ),  # 8
+    (9, TType.MAP, 'information_for_display', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 9
+    (10, TType.I32, 'min_ram', None, 0, ),  # 10
+    (11, TType.I32, 'min_cores', None, 0, ),  # 11
+    (12, TType.STRING, 'securitygroup_name', 'UTF8', None, ),  # 12
+    (13, TType.BOOL, 'allow_disable_auth', None, False, ),  # 13
+    (14, TType.BOOL, 'create_only_backend', None, False, ),  # 14
 )
 all_structs.append(CondaPackage)
 CondaPackage.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "build",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "build_number",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "version",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "home",
-        "UTF8",
-        None,
-    ),  # 5
+    (1, TType.STRING, 'build', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'build_number', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'name', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'version', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'home', 'UTF8', None, ),  # 5
 )
 all_structs.append(Volume)
 Volume.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "description",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "status",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "created_at",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "device",
-        "UTF8",
-        None,
-    ),  # 6
-    (
-        7,
-        TType.I32,
-        "size",
-        None,
-        None,
-    ),  # 7
-    (
-        8,
-        TType.STRING,
-        "server_id",
-        "UTF8",
-        None,
-    ),  # 8
+    (1, TType.STRING, 'id', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'description', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'status', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'created_at', 'UTF8', None, ),  # 5
+    (6, TType.STRING, 'device', 'UTF8', None, ),  # 6
+    (7, TType.I32, 'size', None, None, ),  # 7
+    (8, TType.STRING, 'server_id', 'UTF8', None, ),  # 8
 )
 all_structs.append(Snapshot)
 Snapshot.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "description",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "status",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "created_at",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.I32,
-        "size",
-        None,
-        None,
-    ),  # 6
-    (
-        7,
-        TType.STRING,
-        "volume_id",
-        "UTF8",
-        None,
-    ),  # 7
+    (1, TType.STRING, 'id', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'description', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'status', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'created_at', 'UTF8', None, ),  # 5
+    (6, TType.I32, 'size', None, None, ),  # 6
+    (7, TType.STRING, 'volume_id', 'UTF8', None, ),  # 7
 )
 all_structs.append(Flavor)
 Flavor.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.I32,
-        "vcpus",
-        None,
-        None,
-    ),  # 1
-    (
-        2,
-        TType.I32,
-        "ram",
-        None,
-        None,
-    ),  # 2
-    (
-        3,
-        TType.I32,
-        "disk",
-        None,
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "description",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.I32,
-        "ephemeral_disk",
-        None,
-        None,
-    ),  # 6
+    (1, TType.I32, 'vcpus', None, None, ),  # 1
+    (2, TType.I32, 'ram', None, None, ),  # 2
+    (3, TType.I32, 'disk', None, None, ),  # 3
+    (4, TType.STRING, 'name', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'description', 'UTF8', None, ),  # 5
+    (6, TType.I32, 'ephemeral_disk', None, None, ),  # 6
 )
 all_structs.append(FlavorResource)
 FlavorResource.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.I32,
-        "available",
-        None,
-        None,
-    ),  # 3
-    (
-        4,
-        TType.I32,
-        "total",
-        None,
-        None,
-    ),  # 4
-    (
-        5,
-        TType.I32,
-        "cores",
-        None,
-        None,
-    ),  # 5
-    (
-        6,
-        TType.I32,
-        "mem",
-        None,
-        None,
-    ),  # 6
-    (
-        7,
-        TType.STRING,
-        "type",
-        "UTF8",
-        None,
-    ),  # 7
-    (
-        8,
-        TType.STRING,
-        "gpu_type",
-        "UTF8",
-        None,
-    ),  # 8
-    (
-        9,
-        TType.I32,
-        "gpu_count",
-        None,
-        None,
-    ),  # 9
-    (
-        10,
-        TType.I32,
-        "root_disk",
-        None,
-        None,
-    ),  # 10
-    (
-        11,
-        TType.I32,
-        "ephemeral_disk",
-        None,
-        None,
-    ),  # 11
+    (1, TType.STRING, 'id', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
+    (3, TType.I32, 'available', None, None, ),  # 3
+    (4, TType.I32, 'total', None, None, ),  # 4
+    (5, TType.I32, 'cores', None, None, ),  # 5
+    (6, TType.I32, 'mem', None, None, ),  # 6
+    (7, TType.STRING, 'type', 'UTF8', None, ),  # 7
+    (8, TType.STRING, 'gpu_type', 'UTF8', None, ),  # 8
+    (9, TType.I32, 'gpu_count', None, None, ),  # 9
+    (10, TType.I32, 'root_disk', None, None, ),  # 10
+    (11, TType.I32, 'ephemeral_disk', None, None, ),  # 11
 )
 all_structs.append(Image)
 Image.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.I32,
-        "min_disk",
-        None,
-        None,
-    ),  # 2
-    (
-        3,
-        TType.I32,
-        "min_ram",
-        None,
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "status",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "created_at",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "updated_at",
-        "UTF8",
-        None,
-    ),  # 6
-    (
-        7,
-        TType.STRING,
-        "openstack_id",
-        "UTF8",
-        None,
-    ),  # 7
-    (
-        8,
-        TType.STRING,
-        "description",
-        "UTF8",
-        None,
-    ),  # 8
-    (
-        9,
-        TType.LIST,
-        "tags",
-        (TType.STRING, "UTF8", False),
-        None,
-    ),  # 9
-    (
-        10,
-        TType.BOOL,
-        "is_snapshot",
-        None,
-        None,
-    ),  # 10
-    (
-        11,
-        TType.STRING,
-        "os_version",
-        "UTF8",
-        None,
-    ),  # 11
-    (
-        12,
-        TType.STRING,
-        "os_distro",
-        "UTF8",
-        None,
-    ),  # 12
-    (
-        13,
-        TType.STRING,
-        "title",
-        "UTF8",
-        None,
-    ),  # 13
-    (
-        14,
-        TType.STRING,
-        "slurm_version",
-        "UTF8",
-        None,
-    ),  # 14
+    (1, TType.STRING, 'name', 'UTF8', None, ),  # 1
+    (2, TType.I32, 'min_disk', None, None, ),  # 2
+    (3, TType.I32, 'min_ram', None, None, ),  # 3
+    (4, TType.STRING, 'status', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'created_at', 'UTF8', None, ),  # 5
+    (6, TType.STRING, 'updated_at', 'UTF8', None, ),  # 6
+    (7, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 7
+    (8, TType.STRING, 'description', 'UTF8', None, ),  # 8
+    (9, TType.LIST, 'tags', (TType.STRING, 'UTF8', False), None, ),  # 9
+    (10, TType.BOOL, 'is_snapshot', None, None, ),  # 10
+    (11, TType.STRING, 'os_version', 'UTF8', None, ),  # 11
+    (12, TType.STRING, 'os_distro', 'UTF8', None, ),  # 12
+    (13, TType.STRING, 'title', 'UTF8', None, ),  # 13
+    (14, TType.STRING, 'slurm_version', 'UTF8', None, ),  # 14
 )
 all_structs.append(VM)
 VM.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRUCT,
-        "flavor",
-        [Flavor, None],
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRUCT,
-        "image",
-        [Image, None],
-        None,
-    ),  # 2
-    (
-        3,
-        TType.MAP,
-        "metadata",
-        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "project_id",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "keyname",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "openstack_id",
-        "UTF8",
-        None,
-    ),  # 6
-    (
-        7,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 7
-    (
-        8,
-        TType.STRING,
-        "created_at",
-        "UTF8",
-        None,
-    ),  # 8
-    (
-        9,
-        TType.STRING,
-        "floating_ip",
-        "UTF8",
-        None,
-    ),  # 9
-    (
-        10,
-        TType.STRING,
-        "fixed_ip",
-        "UTF8",
-        None,
-    ),  # 10
-    (
-        11,
-        TType.STRING,
-        "task_state",
-        "UTF8",
-        None,
-    ),  # 11
-    (
-        12,
-        TType.STRING,
-        "vm_state",
-        "UTF8",
-        None,
-    ),  # 12
-    (
-        13,
-        TType.LIST,
-        "attached_volume_ids",
-        (TType.STRING, "UTF8", False),
-        None,
-    ),  # 13
+    (1, TType.STRUCT, 'flavor', [Flavor, None], None, ),  # 1
+    (2, TType.STRUCT, 'image', [Image, None], None, ),  # 2
+    (3, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 3
+    (4, TType.STRING, 'project_id', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'keyname', 'UTF8', None, ),  # 5
+    (6, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 6
+    (7, TType.STRING, 'name', 'UTF8', None, ),  # 7
+    (8, TType.STRING, 'created_at', 'UTF8', None, ),  # 8
+    (9, TType.STRING, 'floating_ip', 'UTF8', None, ),  # 9
+    (10, TType.STRING, 'fixed_ip', 'UTF8', None, ),  # 10
+    (11, TType.STRING, 'task_state', 'UTF8', None, ),  # 11
+    (12, TType.STRING, 'vm_state', 'UTF8', None, ),  # 12
+    (13, TType.LIST, 'attached_volume_ids', (TType.STRING, 'UTF8', False), None, ),  # 13
 )
 all_structs.append(ClusterInstanceMetadata)
 ClusterInstanceMetadata.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "user_id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "project_id",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "project_name",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'user_id', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'project_id', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'project_name', 'UTF8', None, ),  # 3
 )
 all_structs.append(ClusterInstance)
 ClusterInstance.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "type",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "image",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.BOOL,
-        "onDemand",
-        None,
-        False,
-    ),  # 3
-    (
-        4,
-        TType.LIST,
-        "volumes",
-        (TType.STRUCT, [ClusterVolume, None], False),
-        None,
-    ),  # 4
+    (1, TType.STRING, 'type', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'image', 'UTF8', None, ),  # 2
+    (3, TType.BOOL, 'onDemand', None, False, ),  # 3
+    (4, TType.LIST, 'volumes', (TType.STRUCT, [ClusterVolume, None], False), None, ),  # 4
 )
 all_structs.append(ClusterVolume)
 ClusterVolume.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "openstack_id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.BOOL,
-        "permanent",
-        None,
-        None,
-    ),  # 2
-    (
-        3,
-        TType.BOOL,
-        "exists",
-        None,
-        None,
-    ),  # 3
-    (
-        4,
-        TType.I32,
-        "size",
-        None,
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "type",
-        "UTF8",
-        "ext4",
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "mount_path",
-        "UTF8",
-        None,
-    ),  # 6
+    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (2, TType.BOOL, 'permanent', None, None, ),  # 2
+    (3, TType.BOOL, 'exists', None, None, ),  # 3
+    (4, TType.I32, 'size', None, None, ),  # 4
+    (5, TType.STRING, 'type', 'UTF8', "ext4", ),  # 5
+    (6, TType.STRING, 'mount_path', 'UTF8', None, ),  # 6
 )
 all_structs.append(ClusterMessage)
 ClusterMessage.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "cluster_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(ClusterInfo)
 ClusterInfo.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "cluster_id",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.BOOL,
-        "ready",
-        None,
-        None,
-    ),  # 3
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 2
+    (3, TType.BOOL, 'ready', None, None, ),  # 3
 )
 all_structs.append(ClusterState)
 ClusterState.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "cluster_id",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "state",
-        "UTF8",
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRING,
-        "ssh_user",
-        "UTF8",
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRING,
-        "floating_ip",
-        "UTF8",
-        None,
-    ),  # 5
-    (
-        6,
-        TType.STRING,
-        "last_changed",
-        "UTF8",
-        None,
-    ),  # 6
+    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'message', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'state', 'UTF8', None, ),  # 3
+    (4, TType.STRING, 'ssh_user', 'UTF8', None, ),  # 4
+    (5, TType.STRING, 'floating_ip', 'UTF8', None, ),  # 5
+    (6, TType.STRING, 'last_changed', 'UTF8', None, ),  # 6
 )
 all_structs.append(ClusterLog)
 ClusterLog.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "cluster_id",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "log",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'log', 'UTF8', None, ),  # 3
 )
 all_structs.append(PlaybookResult)
 PlaybookResult.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.I32,
-        "status",
-        None,
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "stdout",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "stderr",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.I32, 'status', None, None, ),  # 1
+    (2, TType.STRING, 'stdout', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'stderr', 'UTF8', None, ),  # 3
 )
 all_structs.append(ComponentHealth)
 ComponentHealth.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.BOOL,
-        "activated",
-        None,
-        None,
-    ),  # 1
-    (
-        2,
-        TType.BOOL,
-        "healthy",
-        None,
-        None,
-    ),  # 2
+    (1, TType.BOOL, 'activated', None, None, ),  # 1
+    (2, TType.BOOL, 'healthy', None, None, ),  # 2
 )
 all_structs.append(SystemHealth)
 SystemHealth.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRUCT,
-        "openstack",
-        [ComponentHealth, None],
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRUCT,
-        "forc",
-        [ComponentHealth, None],
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRUCT,
-        "bibigrid",
-        [ComponentHealth, None],
-        None,
-    ),  # 3
-    (
-        4,
-        TType.STRUCT,
-        "metadata",
-        [ComponentHealth, None],
-        None,
-    ),  # 4
-    (
-        5,
-        TType.STRUCT,
-        "flavor_exporter",
-        [ComponentHealth, None],
-        None,
-    ),  # 5
+    (1, TType.STRUCT, 'openstack', [ComponentHealth, None], None, ),  # 1
+    (2, TType.STRUCT, 'forc', [ComponentHealth, None], None, ),  # 2
+    (3, TType.STRUCT, 'bibigrid', [ComponentHealth, None], None, ),  # 3
+    (4, TType.STRUCT, 'metadata', [ComponentHealth, None], None, ),  # 4
+    (5, TType.STRUCT, 'flavor_exporter', [ComponentHealth, None], None, ),  # 5
 )
 all_structs.append(MetadataServerNotAvailableException)
 MetadataServerNotAvailableException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
 )
 all_structs.append(MetadataServerNotAllowedException)
 MetadataServerNotAllowedException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
 )
 all_structs.append(ResourceNotFoundException)
 ResourceNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "resource_type",
-        "UTF8",
-        None,
-    ),  # 2
-    (
-        3,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 3
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'resource_type', 'UTF8', None, ),  # 2
+    (3, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 3
 )
 all_structs.append(ResourceNotAvailableException)
 ResourceNotAvailableException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
 )
 all_structs.append(TemplateNotFoundException)
 TemplateNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "template",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'template', 'UTF8', None, ),  # 2
 )
 all_structs.append(NameAlreadyUsedException)
 NameAlreadyUsedException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
 )
 all_structs.append(ServerNotFoundException)
 ServerNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(SecurityGroupNotFoundException)
 SecurityGroupNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(SecurityGroupRuleNotFoundException)
 SecurityGroupRuleNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(FlavorNotFoundException)
 FlavorNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(VolumeNotFoundException)
 VolumeNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(SnapshotNotFoundException)
 SnapshotNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(ImageNotFoundException)
 ImageNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(ClusterNotFoundException)
 ClusterNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(BackendNotFoundException)
 BackendNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(PlaybookNotFoundException)
 PlaybookNotFoundException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
-    (
-        2,
-        TType.STRING,
-        "name_or_id",
-        "UTF8",
-        None,
-    ),  # 2
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
+    (2, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 2
 )
 all_structs.append(DefaultException)
 DefaultException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
 )
 all_structs.append(OpenStackConflictException)
 OpenStackConflictException.thrift_spec = (
     None,  # 0
-    (
-        1,
-        TType.STRING,
-        "message",
-        "UTF8",
-        None,
-    ),  # 1
+    (1, TType.STRING, 'message', 'UTF8', None, ),  # 1
 )
 fix_spec(all_structs)
 del all_structs
