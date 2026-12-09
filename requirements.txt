@@ -12,11 +12,11 @@ redis==8.2.0
 requests==2.34.2
 pyyaml==6.0.4
 pre-commit==4.7.0
-types-PyYAML==6.0.12.20261122
+types-PyYAML==6.0.12.20261206
 sympy==1.14.0
 colorama==0.4.6
 gevent==26.9.0
 types-redis==4.6.0.20241004
 oslo.utils==10.3.0
-passlib==1.9.5
+passlib==1.9.6
 apscheduler==3.11.3

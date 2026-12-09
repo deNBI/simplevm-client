@@ -19,7 +19,7 @@ services:
 
   client_redis_bielefeld:
     container_name: simplevm_client_redis_bielefeld
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     expose:
       - "6379"
     networks:
@@ -52,7 +52,7 @@ services:
 
   simplevm_metadata_server_redis_bielefeld:
     container_name: simplevm_metadata_server_redis_bielefeld
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     expose:
       - "6379"
     networks:
@@ -79,7 +79,7 @@ services:
 
   client_redis_giessen:
     container_name: simplevm_client_redis_giessen
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     expose:
       - "6379"
     networks:
@@ -112,7 +112,7 @@ services:
 
   simplevm_metadata_server_redis_giessen:
     container_name: simplevm_metadata_server_redis_giessen
-    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     expose:
       - "6379"
     networks:
