@@ -306,8 +306,44 @@ class TestBibigridConnector(unittest.TestCase):
         self.assertFalse(self.connector._is_pulsar_cluster(non_pulsar_master))
         self.assertTrue(self.connector._is_pulsar_cluster(case_insensitive))
 
-    def test_build_pulsar_user_roles(self):
-        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_user_roles(
+    def test_build_user_roles_non_pulsar(self):
+        # A non-pulsar cluster gets only the always-present metadata role.
+        master = ClusterInstance(image="master_image", type="flavor", volumes=[])
+        roles = self.connector._build_user_roles(
+            master_instance=master,
+            metadata_token="tok",
+            metadata_endpoint="http://ep",
+        )
+        self.assertEqual(len(roles), 1)
+        self.assertEqual(roles[0]["roles"], [{"name": "simplevm_metadata"}])
+        self.assertEqual(roles[0]["hosts"], ["master"])
+
+    def test_build_user_roles_pulsar(self):
+        # A pulsar cluster gets the metadata role plus the pulsar roles
+        # (master + workers) = 3 entries.
+        master = ClusterInstance(image="pulsar-master", type="flavor", volumes=[])
+        roles = self.connector._build_user_roles(
+            master_instance=master,
+            metadata_token="tok",
+            metadata_endpoint="http://ep",
+            cluster_name="BoilingAnteaterCluster_100",
+        )
+        self.assertEqual(len(roles), 3)
+        self.assertEqual(roles[0]["roles"], [{"name": "simplevm_metadata"}])
+        self.assertEqual(roles[1]["roles"], [{"name": "pulsar"}])
+        self.assertEqual(roles[1]["hosts"], ["master"])
+        self.assertEqual(roles[2]["roles"], [{"name": "pulsar"}])
+        self.assertEqual(roles[2]["hosts"], ["workers"])
+
+    def test_extend_with_pulsar_roles_noop_for_non_pulsar(self):
+        # The extend is a no-op (and mutates nothing) for a non-pulsar cluster.
+        master = ClusterInstance(image="master_image", type="flavor", volumes=[])
+        user_roles = [{"hosts": ["master"], "roles": [{"name": "simplevm_metadata"}]}]
+        self.connector._extend_with_pulsar_roles(user_roles, master)
+        self.assertEqual(len(user_roles), 1)
+
+    def test_build_pulsar_role_entries(self):
+        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(
             "BoilingAnteaterCluster_100"
         )
 
@@ -335,10 +371,10 @@ class TestBibigridConnector(unittest.TestCase):
         self.assertIn("//pulsar/" + pulsar_mq_user, url)  # vhost
         self.assertTrue(url.endswith("?ssl=1"))
 
-    def test_build_pulsar_user_roles_falls_back_to_generated_name(self):
+    def test_build_pulsar_role_entries_falls_back_to_generated_name(self):
         # No cluster name supplied -> a generated base name is used; the
         # username must still carry the "-pulsar" suffix and be alphanumerical.
-        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_user_roles(None)
+        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(None)
         self.assertEqual(len(pulsar_roles), 2)
         self.assertTrue(pulsar_mq_user.endswith("-pulsar"))
         # base is "simplevm_<hex>"; the generated hex part is 8 chars, so the
