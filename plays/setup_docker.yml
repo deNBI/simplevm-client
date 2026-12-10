@@ -4,7 +4,7 @@
   become: true
   vars:
     arch_map: { x86_64: amd64, aarch64: arm64 }
-    docker_arch: "{{ arch_map[ansible_architecture] | default(ansible_architecture) }}"
+    docker_arch: "{{ arch_map[ansible_facts['architecture']] | default(ansible_facts['architecture']) }}"
 
   tasks:
     - name: Install prerequisites
@@ -35,7 +35,7 @@
         repo: >-
           deb [arch={{ docker_arch }} signed-by=/etc/apt/keyrings/docker.asc]
           https://download.docker.com/linux/ubuntu
-          {{ ansible_distribution_release }} stable
+          {{ ansible_facts['distribution_release'] }} stable
         filename: docker
         state: present
         update_cache: true
@@ -62,10 +62,10 @@
 
     - name: Add invoking user to docker group
       ansible.builtin.user:
-        name: "{{ ansible_user }}"
+        name: "{{ ansible_user_id }}"
         groups: docker
         append: true
       when:
-        - ansible_user is defined
-        - ansible_user != 'root'
+        - ansible_user_id is defined
+        - ansible_user_id != 'root'
       tags: [ 'always' ]

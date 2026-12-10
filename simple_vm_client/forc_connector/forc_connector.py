@@ -662,6 +662,11 @@ class ForcConnector:
         base_url: str = "",
     ) -> int:
         logger.info(f"Starting Playbook for (openstack_id): {openstack_id}")
+        logger.info(
+            f"Playbook for {openstack_id}: base_url='{base_url}', "
+            f"template={research_environment_template}, "
+            f"create_only_backend={create_only_backend}"
+        )
         key: str = self.redis_connection.hget(openstack_id, "key").decode("utf-8")
         community_metadata = self.template.get_community_resenv_metadata(
             research_environment_template

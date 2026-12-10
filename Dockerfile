@@ -5,13 +5,12 @@ FROM python:3.14.10-alpine3.24@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81b
 # to avoid including build tools (like binutils) in the final image.
 COPY requirements.txt /code/requirements.txt
 RUN apk upgrade --no-cache && \
-    apk add --no-cache openssh-client && \
+    apk add --no-cache openssh-client git && \
     apk add --no-cache --virtual .build-deps \
         build-base \
         libffi-dev \
         openssl-dev \
-        musl-dev \
-        git && \
+        musl-dev && \
     pip install --no-cache-dir -r /code/requirements.txt openstackclient && \
     apk del .build-deps
 

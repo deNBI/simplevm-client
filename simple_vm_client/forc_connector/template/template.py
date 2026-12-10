@@ -293,18 +293,18 @@ class Template(object):
                 try:
                     with zipfile.ZipFile(temp_filename, "r") as zip_ref:
                         zip_ref.extractall(temp_dir)
-                    # GitHub zips have a wrapper dir (e.g. community-resenvs-main/),
-                    # move its contents up one level
                     entries = list(Path(temp_dir).iterdir())
                     if len(entries) == 1 and entries[0].is_dir():
                         temp_dir = str(entries[0])
+                    dest_dir = Template.get_playbook_community_resenvs_dir()
+                    # Clean the entire dest dir before moving files in
+                    if os.path.isdir(dest_dir):
+                        shutil.rmtree(dest_dir)
+                    os.makedirs(dest_dir, exist_ok=True)
                     for src_path in Path(temp_dir).rglob("*"):
                         rel_path = os.path.relpath(src_path, temp_dir)
-                        dest_path = Path(
-                            Template.get_playbook_community_resenvs_dir(), rel_path
-                        )
-                        if not dest_path.parent.exists():
-                            dest_path.parent.mkdir(parents=True)
+                        dest_path = Path(dest_dir, rel_path)
+                        dest_path.parent.mkdir(parents=True, exist_ok=True)
                         shutil.move(str(src_path), str(dest_path))
                 finally:
                     shutil.rmtree(temp_dir, ignore_errors=True)

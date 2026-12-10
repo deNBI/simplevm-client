@@ -252,15 +252,15 @@ class Playbook(object):
             community_vars_dict = {
                 "template_version": metadata.version,
                 "create_only_backend": self.create_only_backend,
-                "base_url": self.base_url,
             }
-            if self.base_url:
-                community_vars_dict["location_url"] = self.base_url
             data = {"community_playbook_vars": community_vars_dict}
             self.yaml_exec.dump(data, variables)
 
-        # Add community vars to the generic playbook
+        # Add community vars + deployment vars to the generic playbook
         self._community_play_vars = community_vars
+        self._community_play_vars["base_url"] = self.base_url
+        if self.base_url:
+            self._community_play_vars["location_url"] = self.base_url
         self.add_to_playbook_lists("community_playbook", "community_playbook")
 
     def _download_community_playbook_repo(self, repo_url: str, repo_sha: str) -> str:
