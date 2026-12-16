@@ -1,0 +1,7 @@
+[Unit]
+Description=Restart Pulsar while RabbitMQ refuses its login, update its status for the information page
+After={{ pulsar_systemd_service_name }}.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pulsar-watchdog --unit {{ pulsar_systemd_service_name }}.service --summary {{ pulsar_summary_file }} --secrets {{ pulsar_secrets_file }} --window {{ pulsar_watchdog_interval }}

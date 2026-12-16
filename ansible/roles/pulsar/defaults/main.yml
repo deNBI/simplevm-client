@@ -9,6 +9,9 @@
 #               native CLI (queued_cli manager), so no DRMAA library is added.
 #   * NFS    -> reuse BiBiGrid's existing /vol/spool share (no 2nd export).
 #   * user   -> reuse the existing cluster user (ubuntu), no dedicated user.
+#               The cluster belongs to the Galaxy user who brings it (BYOC),
+#               so a second account with the same uid on every node buys
+#               little; Pulsar just must not run as root (root-squashed NFS).
 #
 # The role runs on both the master (pulsar host) and the workers, branching on
 # BiBiGrid's group_names (master / workers).
@@ -40,7 +43,9 @@ pulsar_create_user: false
 pulsar_user: "{{ pulsar_user_name }}"
 
 # ---- Pulsar endpoint (galaxyproject.pulsar) -------------------------------
-pulsar_package_version: "0.15.15"
+# 0.16.6 or newer: its queued_cli manager passes Galaxy's
+# submit_native_specification (cores, memory) on to sbatch; 0.15.x dropped it.
+pulsar_package_version: "0.16.6"
 pulsar_server_dir: /opt/pulsar
 pulsar_venv_dir: "{{ pulsar_server_dir }}/venv"
 pulsar_virtualenv_command: /usr/bin/python3 -m venv
@@ -52,11 +57,20 @@ pulsar_systemd: true
 # galaxyproject.pulsar's default (pulsar.service); the included role's defaults
 # are not loaded when the handler runs, so it must be defined here.
 pulsar_systemd_service_name: pulsar
+# After a (re)start, Pulsar must keep running with the same process for 10
+# checks this many seconds apart (tasks/service_check.yml)
+pulsar_service_check_interval: 3
+# How often the watchdog checks Pulsar's queue consumers (systemd time span).
+# While RabbitMQ refuses the login, Pulsar is restarted this often.
+pulsar_watchdog_interval: 5min
 # Tell galaxyproject.pulsar to notify our "Restart Pulsar" handler (defined in
 # handlers/main.yml). The role ships its own same-named handler that never
 # actually restarts systemd, so we point it at ours via this var.
 pulsar_restart_handler_name: Restart Pulsar
 pulsar_systemd_runner: webless
+# galaxyproject.pulsar defaults to DEBUG. Pulsar logs to the journal, where the
+# watchdog reads it; DEBUG volume risks journald rate limiting dropping lines.
+pulsar_log_level: INFO
 # The native CLI Slurm manager (queued_cli) needs no special env, so this is
 # intentionally empty. (The old DRMAA_LIBRARY_PATH export was dropped: BiBiGrid's
 # Slurm is ABI-incompatible with the PPA slurm-drmaa lib.)
@@ -83,11 +97,20 @@ pulsar_base_config:
   conda_auto_init: false
   conda_auto_install: false
   managers: "{{ {pulsar_manager_name: pulsar_managers[pulsar_scheduler] | combine(pulsar_staging_retries)} }}"
+  # Same as Galaxy's PulsarMQJobRunner for these endpoints: acknowledge
+  # messages, republish unacknowledged ones, retry failed publishes.
+  amqp_acknowledge: true
+  amqp_ack_republish_time: 300
+  amqp_publish_retry: true
+  amqp_publish_retry_max_retries: 60
 
 pulsar_managers:
   # BiBiGrid provides a working native Slurm. Use Pulsar's CLI manager
   # (sbatch/scancel/squeue/sacct) instead of the DRMAA layer, whose PPA lib is
   # ABI-incompatible with BiBiGrid's slurm-bibigrid (libslurm.so.42 vs .so.40).
+  # Each job's resources come from Galaxy's submit_native_specification,
+  # passed to sbatch (Pulsar >= 0.16.6). Setting native_specification here
+  # would override it for every job.
   slurm:
     type: queued_cli
     shell_plugin: LocalShell
@@ -107,8 +130,9 @@ pulsar_staging_retries:
   postprocess_action_interval_max: 30
 
 pulsar_build_packages:
-  Debian: [build-essential, python3-venv, python3-dev, libcurl4-gnutls-dev, libgnutls28-dev]
-  RedHat: [gcc, python3-devel, libcurl-devel, openssl-devel]
+  # acl: setfacl, for the resenv user's access to /opt/pulsar (master.yml)
+  Debian: [build-essential, python3-venv, python3-dev, libcurl4-gnutls-dev, libgnutls28-dev, acl]
+  RedHat: [gcc, python3-devel, libcurl-devel, openssl-devel, acl]
 
 # Max seconds to wait for the dpkg frontend lock before failing (Debian only;
 # running BiBiGrid masters can have unattended-upgrades hold it for a while).
@@ -117,7 +141,14 @@ pulsar_dpkg_lock_timeout: 900
 # ---- Workers (reference data + containers) ---------------------------------
 pulsar_cvmfs: true
 cvmfs_role: client
-galaxy_cvmfs_repos_enabled: config-rep
+# config-repo: cvmfs-config.galaxyproject.org supplies the current server
+# list. Any other value makes galaxyproject.cvmfs write its built-in list of
+# servers, several of which no longer answer.
+galaxy_cvmfs_repos_enabled: config-repo
+# Mounted and checked on every worker after the CVMFS setup
+pulsar_cvmfs_check_repositories:
+  - data.galaxyproject.org
+  - singularity.galaxyproject.org
 
 # ---- GPUs / limits (written to the connection summary) --------------------
 pulsar_min_gpus: 0
