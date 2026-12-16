@@ -4,4 +4,4 @@ After={{ pulsar_systemd_service_name }}.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/sbin/pulsar-watchdog --unit {{ pulsar_systemd_service_name }}.service --summary {{ pulsar_summary_file }} --secrets {{ pulsar_secrets_file }} --window {{ pulsar_watchdog_interval }}
+ExecStart=/usr/local/sbin/pulsar-watchdog --unit {{ pulsar_systemd_service_name }}.service --summary {{ pulsar_summary_file }} --secrets {{ pulsar_secrets_file }} --window {{ pulsar_watchdog_interval }} --restart-after {{ pulsar_watchdog_restart_after }}

@@ -60,9 +60,12 @@ pulsar_systemd_service_name: pulsar
 # After a (re)start, Pulsar must keep running with the same process for 10
 # checks this many seconds apart (tasks/service_check.yml)
 pulsar_service_check_interval: 3
-# How often the watchdog checks Pulsar's queue consumers (systemd time span).
-# While RabbitMQ refuses the login, Pulsar is restarted this often.
-pulsar_watchdog_interval: 5min
+# How often the watchdog checks Pulsar and updates the information page's
+# status (systemd time span; also how far back a RabbitMQ retry counts)
+pulsar_watchdog_interval: 1min
+# Restart only a Pulsar run at least this many seconds old: while RabbitMQ
+# refuses the login, Pulsar is restarted at most this often
+pulsar_watchdog_restart_after: 300
 # Tell galaxyproject.pulsar to notify our "Restart Pulsar" handler (defined in
 # handlers/main.yml). The role ships its own same-named handler that never
 # actually restarts systemd, so we point it at ours via this var.

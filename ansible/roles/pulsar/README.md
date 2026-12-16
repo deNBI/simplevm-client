@@ -43,7 +43,7 @@ once for the workers, with these variables:
 | `failed` | FAILED | Pulsar does not run, cannot reach RabbitMQ, or its queue consumers stopped for another reason |
 
 `pulsar_service_message` holds the details for `waiting_for_mq` and `failed` (log lines, password masked); the page
-explains the states itself.
+explains the states itself. `pulsar_service_checked` is when the state was last checked (UTC).
 
 **Why a watchdog.** A new cluster usually starts before its RabbitMQ account exists: Galaxy's admins create it only
 after the user submits the BYOC form. Pulsar's queue consumers then stop on the refused login while the process keeps
@@ -53,10 +53,13 @@ running, and Pulsar does not reconnect when the account appears later; only a re
   current run. Nothing here fails the build (BiBiGrid would delete the cluster).
 - **Afterwards** the systemd timer `pulsar-watchdog.timer` runs `/usr/local/sbin/pulsar-watchdog`
   (`files/pulsar_watchdog.py`) every `pulsar_watchdog_interval`. It reads the log of Pulsar's current run only. If the
-  consumers stopped, it restarts Pulsar; once a restart logs in, that run's log is clean and nothing is restarted
-  again. If RabbitMQ cannot be reached at all, Pulsar retries by itself, so the watchdog only reports it. A stopped
+  consumers stopped, it restarts Pulsar, but only a run at least `pulsar_watchdog_restart_after` seconds old; once a
+  restart logs in, that run's log is clean and nothing is restarted again. If RabbitMQ cannot be reached at all, Pulsar retries by itself, so the watchdog only reports it. A stopped
   service is reported, not restarted, and a service that systemd is restarting is left for the next run. Each run
-  rewrites the two `pulsar_service` lines, so the page is at most one interval old.
+  rewrites the `pulsar_service` lines.
+- **How fresh the page is.** The page reads the file on every request, so the status is at most one minute old. It
+  shows when it was last checked, and reloads itself every 30 seconds while the state is not OPERATIONAL, so a user
+  waiting for the account sees it switch without reloading. It does not query Pulsar itself.
 - Pulsar logs at INFO (`pulsar_log_level`), not the upstream DEBUG, so journald's rate limit does not drop the lines
   the watchdog looks for.
 
@@ -72,7 +75,8 @@ The watchdog is a script in this role, not a package: it needs only `python3` (s
 | `pulsar_shared_dir` | `/vol/spool` | BiBiGrid's NFS share; Pulsar uses `<shared_dir>/pulsar` |
 | `pulsar_cvmfs` | `true` | mount the Galaxy CVMFS repositories on the workers |
 | `pulsar_service_check_interval` | `3` | seconds between the 10 checks during the build |
-| `pulsar_watchdog_interval` | `5min` | how often the watchdog runs; while RabbitMQ refuses the login, Pulsar restarts this often |
+| `pulsar_watchdog_interval` | `1min` | how often the watchdog checks Pulsar and updates the status |
+| `pulsar_watchdog_restart_after` | `300` | seconds a Pulsar run must be old before the watchdog restarts it |
 
 The role wraps `galaxyproject.pulsar`, `galaxyproject.cvmfs` and `usegalaxy_eu.apptainer` (`requirements.yml`). Their
 own defaults win over this role's defaults, so `tasks/endpoint.yml` and `tasks/workers.yml` pass the values that must

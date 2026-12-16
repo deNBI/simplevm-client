@@ -27,9 +27,10 @@ shared_directory: {{ pulsar_shared_subdir }}
 # Not form fields
 pulsar_connected: {{ pulsar_connected_state }}
 # running, waiting_for_mq (RabbitMQ refuses the login: account not active yet)
-# or failed. Set during the cluster build, then kept current by the
-# pulsar-watchdog timer (files/pulsar_watchdog.py).
+# or failed, and when it was checked (UTC). Set during the cluster build, then
+# kept current by the pulsar-watchdog timer (files/pulsar_watchdog.py).
 pulsar_service: {{ pulsar_service_state | default('not checked') }}
 {% if pulsar_service_message | default('') %}
 pulsar_service_message: {{ pulsar_service_message | to_json }}
 {% endif %}
+pulsar_service_checked: "{{ now(utc=True).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
