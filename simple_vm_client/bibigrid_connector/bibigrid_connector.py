@@ -18,6 +18,10 @@ from simple_vm_client.util.logger import setup_custom_logger
 
 logger = setup_custom_logger(__name__)
 DEFAULT_TIMEOUT = (5, 30)
+# Default RabbitMQ broker portion (host:port + vhost) for the Pulsar BYOC
+# message-queue URL. Overridable per cluster via start_cluster's
+# ``pulsar_broker`` argument.
+DEFAULT_PULSAR_BROKER = "mq.galaxyproject.eu:5671//pulsar/"
 
 
 class BibigridConnector:
@@ -212,6 +216,7 @@ class BibigridConnector:
         metadata_token: str = None,
         metadata_endpoint: str = None,
         cluster_name: str = None,
+        pulsar_broker: str = None,
     ) -> ClusterMessage:
         master_volumes = master_instance.volumes if master_instance.volumes else []
         logger.info(
@@ -246,6 +251,7 @@ class BibigridConnector:
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
             cluster_name=cluster_name,
+            pulsar_broker=pulsar_broker,
         )
 
         # Create configuration matching the required YAML structure
@@ -317,6 +323,7 @@ class BibigridConnector:
         metadata_token: str = None,
         metadata_endpoint: str = None,
         cluster_name: str = None,
+        pulsar_broker: str = None,
     ) -> list[dict]:
         """Assemble the ``userRoles`` list for a cluster create.
 
@@ -337,7 +344,10 @@ class BibigridConnector:
         ]
 
         self._extend_with_pulsar_roles(
-            user_roles, master_instance=master_instance, cluster_name=cluster_name
+            user_roles,
+            master_instance=master_instance,
+            cluster_name=cluster_name,
+            pulsar_broker=pulsar_broker,
         )
 
         return user_roles
@@ -347,6 +357,7 @@ class BibigridConnector:
         user_roles: list[dict],
         master_instance: ClusterInstance,
         cluster_name: str = None,
+        pulsar_broker: str = None,
     ) -> None:
         """Extend ``user_roles`` with the Pulsar BYOC roles if this is a Pulsar
         cluster (mutates ``user_roles`` in place).
@@ -357,7 +368,9 @@ class BibigridConnector:
         if not self._is_pulsar_cluster(master_instance):
             return
 
-        pulsar_roles, pulsar_mq_user = self._build_pulsar_role_entries(cluster_name)
+        pulsar_roles, pulsar_mq_user = self._build_pulsar_role_entries(
+            cluster_name, pulsar_broker=pulsar_broker
+        )
         logger.info(
             f"Pulsar cluster detected (master image "
             f"'{master_instance.image}'); adding pulsar userRoles with "
@@ -373,7 +386,7 @@ class BibigridConnector:
         return "pulsar" in master_instance.image.lower()
 
     def _build_pulsar_role_entries(
-        self, cluster_name: str
+        self, cluster_name: str, pulsar_broker: str = None
     ) -> tuple[list[dict], str]:
         """Build the Pulsar BYOC userRoles entries (one for the master/pulsar
         host, one for the workers) and the RabbitMQ account they are wired to.
@@ -385,6 +398,11 @@ class BibigridConnector:
         deterministic from the cluster name. Falls back to a generated name if
         the caller did not supply one.
 
+        The broker portion (host:port + vhost) defaults to the usegalaxy.eu
+        broker (``mq.galaxyproject.eu:5671//pulsar/``) but can be overridden via
+        ``pulsar_broker`` so the full message-queue URL is built against a
+        different broker/vhost.
+
         Returns ``(pulsar_role_entries, pulsar_mq_user)``.
         """
         base = (cluster_name or f"simplevm_{secrets.token_hex(4)}").lower()
@@ -392,11 +410,13 @@ class BibigridConnector:
         # Alphanumerical (the Galaxy BYOC form requires "alphanumerical, at
         # least 10 characters"). token_hex -> 32 hex chars (0-9a-f).
         pulsar_mq_password = secrets.token_hex(16)
-        # Vhost follows the Galaxy convention /pulsar/<username> (the broker
-        # account is provisioned there from the BYOC form submission).
+        # Broker portion (host:port + vhost) the user enters into the Galaxy
+        # BYOC form; defaults to the usegalaxy.eu broker. The full URL is
+        # pyamqp://<user>:<pass>@<broker><user>?ssl=1.
+        broker = pulsar_broker or DEFAULT_PULSAR_BROKER
         pulsar_mq_url = (
             f"pyamqp://{pulsar_mq_user}:{pulsar_mq_password}"
-            f"@mq.galaxyproject.eu:5671//pulsar/{pulsar_mq_user}?ssl=1"
+            f"@{broker}{pulsar_mq_user}?ssl=1"
         )
         pulsar_vars = {
             "pulsar_scheduler": "slurm",

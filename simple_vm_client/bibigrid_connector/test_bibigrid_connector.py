@@ -381,6 +381,28 @@ class TestBibigridConnector(unittest.TestCase):
         # username is at least that long plus the "-pulsar" suffix.
         self.assertGreaterEqual(len(pulsar_mq_user), len("simplevm_12345678-pulsar"))
 
+    def test_build_pulsar_role_entries_default_broker(self):
+        # With no override, the URL uses the default usegalaxy.eu broker.
+        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(
+            "BoilingAnteaterCluster_100"
+        )
+        url = pulsar_roles[0]["vars"]["pulsar_message_queue_url"]
+        self.assertIn("@mq.galaxyproject.eu:5671//pulsar/" + pulsar_mq_user, url)
+
+    def test_build_pulsar_role_entries_broker_override(self):
+        # An override replaces the default broker portion (host:port//vhost).
+        pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(
+            "BoilingAnteaterCluster_100",
+            pulsar_broker="my-broker.example.org:5671//myvhost/",
+        )
+        url = pulsar_roles[0]["vars"]["pulsar_message_queue_url"]
+        # The override is used verbatim as the broker portion; the default is
+        # absent.
+        self.assertIn("@my-broker.example.org:5671//myvhost/" + pulsar_mq_user, url)
+        self.assertNotIn("mq.galaxyproject.eu", url)
+        self.assertTrue(url.startswith("pyamqp://"))
+        self.assertTrue(url.endswith("?ssl=1"))
+
     @patch(
         "simple_vm_client.bibigrid_connector.bibigrid_connector.requests.Session.get"
     )
