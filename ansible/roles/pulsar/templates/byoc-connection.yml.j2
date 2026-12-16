@@ -14,8 +14,9 @@ relay_topic_prefix: {{ pulsar_relay_topic_prefix }}
 {% endif %}
 {% endif %}
 jobs_directory: {{ pulsar_staging_dir }}
-max_accepted_cores: {{ ((_pulsar_worker_facts | default({})).values() | map(attribute='vcpus') | list) | default([1]) | max }}
-max_accepted_mem: {{ (((_pulsar_worker_facts | default({})).values() | map(attribute='mem_mb') | list) | default([2048]) | max) * 0.9 / 1024 | int }}
+# The largest worker (1 core / 2 GB if no worker answered); memory in whole GB, 90% of RAM
+max_accepted_cores: {{ (((_pulsar_worker_facts | default({})).values() | map(attribute='vcpus') | list) or [1]) | max }}
+max_accepted_mem: {{ ((((_pulsar_worker_facts | default({})).values() | map(attribute='mem_mb') | list) or [2048]) | max * 0.9 / 1024) | int }}
 min_accepted_gpus: {{ pulsar_min_gpus }}
 max_accepted_gpus: {{ pulsar_max_gpus }}
 # The Pulsar data directory on the shared (NFS) volume. Shown to the user;
@@ -23,5 +24,13 @@ max_accepted_gpus: {{ pulsar_max_gpus }}
 # lives here, so it is visible from every worker.
 shared_directory: {{ pulsar_shared_subdir }}
 
-# Not a form field
+# Not form fields
 pulsar_connected: {{ pulsar_connected_state }}
+# running, waiting_for_mq (RabbitMQ refuses the login: account not active yet)
+# or failed, and when it was checked (UTC). Set during the cluster build, then
+# kept current by the pulsar-watchdog timer (files/pulsar_watchdog.py).
+pulsar_service: {{ pulsar_service_state | default('not checked') }}
+{% if pulsar_service_message | default('') %}
+pulsar_service_message: {{ pulsar_service_message | to_json }}
+{% endif %}
+pulsar_service_checked: "{{ now(utc=True).strftime('%Y-%m-%dT%H:%M:%SZ') }}"

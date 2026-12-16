@@ -1,0 +1,33 @@
+---
+# Pulsar's queue consumers stop for good when RabbitMQ refuses the login,
+# which is normal on a new cluster: Galaxy's admins create the account after
+# the user submits the BYOC form. A timer runs files/pulsar_watchdog.py, which
+# restarts Pulsar until the login works and keeps pulsar_service in
+# byoc-connection.yml current for the information page.
+
+- name: Install the Pulsar watchdog
+  ansible.builtin.copy:
+    src: pulsar_watchdog.py
+    dest: /usr/local/sbin/pulsar-watchdog
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install the Pulsar watchdog service and timer
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - pulsar-watchdog.service
+    - pulsar-watchdog.timer
+  register: _pulsar_watchdog_units
+
+- name: Start the Pulsar watchdog timer
+  ansible.builtin.systemd:
+    name: pulsar-watchdog.timer
+    enabled: true
+    state: "{{ 'restarted' if _pulsar_watchdog_units.changed else 'started' }}"
+    daemon_reload: "{{ _pulsar_watchdog_units.changed }}"

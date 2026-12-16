@@ -11,9 +11,14 @@
 # and its distribution assert fails on Ubuntu 24.04 otherwise. Gather the real
 # release per worker (best-effort) so the correct suite (noble/jammy/...) is
 # used regardless of the worker's actual Ubuntu version.
-- name: Gather the distribution release for the CVMFS apt repo
+- name: Gather the distribution facts for the CVMFS apt repo
   ansible.builtin.setup:
-    filter: ansible_distribution_release
+    # release: APT suite; distribution + version: the role's check that the
+    # config repository is supported (Ubuntu >= 18.04)
+    filter:
+      - ansible_distribution_release
+      - ansible_distribution
+      - ansible_distribution_version
   delegate_to: "{{ item }}"
   loop: "{{ groups['workers'] | default([]) }}"
   ignore_errors: true
@@ -34,6 +39,24 @@
 - name: Mount the Galaxy CVMFS repositories
   ansible.builtin.include_role:
     name: galaxyproject.cvmfs
+  when: pulsar_cvmfs | bool
+
+# galaxyproject.cvmfs notifies "Reload autofs" after `cvmfs_config setup`;
+# run it now, not at the end of the play, so the check below sees the map.
+- name: Apply the CVMFS role's pending autofs reload
+  ansible.builtin.meta: flush_handlers
+
+# autofs mounts a repository on first access. A worker where that fails
+# ("Too many levels of symbolic links") runs every job without containers and
+# reference data, so mount each repository now and stop if it does not mount.
+- name: Check that the Galaxy CVMFS repositories mount
+  ansible.builtin.command:
+    argv: "{{ ['cvmfs_config', 'probe'] + pulsar_cvmfs_check_repositories }}"
+  register: _pulsar_cvmfs_probe
+  until: _pulsar_cvmfs_probe.rc == 0
+  retries: 3
+  delay: 10
+  changed_when: false
   when: pulsar_cvmfs | bool
 
 - name: Install Apptainer

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Pulsar watchdog every {{ pulsar_watchdog_interval }}
+
+[Timer]
+OnActiveSec={{ pulsar_watchdog_interval }}
+OnUnitActiveSec={{ pulsar_watchdog_interval }}
+
+[Install]
+WantedBy=timers.target

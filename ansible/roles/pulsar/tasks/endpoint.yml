@@ -1,0 +1,25 @@
+---
+# Install and configure the Pulsar endpoint with galaxyproject.pulsar.
+
+# The included role's own defaults win over this role's defaults for its
+# tasks, for every variable both define: pulsar_systemd: false,
+# pulsar_systemd_runner: paste, pulsar_optional_dependencies: [], and also
+# pulsar_user ({{ ansible_user_id }}, root on BiBiGrid) and the staging,
+# dependency and persistence dirs (under /opt/pulsar/files, local to the
+# master). Set the wrapper values as facts first: host facts outrank role
+# defaults. Every variable both roles define must be listed here.
+- name: Set wrapper vars for the included Pulsar endpoint role
+  ansible.builtin.set_fact:
+    pulsar_systemd: true
+    pulsar_systemd_runner: "{{ pulsar_systemd_runner }}"
+    pulsar_systemd_environment: "{{ pulsar_systemd_environment }}"
+    pulsar_optional_dependencies: "{{ pulsar_optional_dependencies }}"
+    pulsar_user: "{{ pulsar_user }}"
+    pulsar_staging_dir: "{{ pulsar_staging_dir }}"
+    pulsar_dependencies_dir: "{{ pulsar_dependencies_dir }}"
+    pulsar_persistence_dir: "{{ pulsar_persistence_dir }}"
+    pulsar_log_level: "{{ pulsar_log_level }}"
+
+- name: Install and configure the Pulsar endpoint
+  ansible.builtin.include_role:
+    name: galaxyproject.pulsar
