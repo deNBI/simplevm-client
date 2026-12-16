@@ -1,0 +1,67 @@
+---
+# Check that Pulsar stays up and record the result for byoc-connection.yml,
+# which the information page shows. A failure does not fail the play:
+# BiBiGrid would tear the cluster down, leaving nothing to debug.
+# First: does the process stay up (bad config, venv, dependencies, crash
+# loop)? Then the watchdog's view of the current run (files/pulsar_watchdog.py):
+# queue consumers stopped after RabbitMQ refused the login -> waiting_for_mq.
+# The watchdog timer (tasks/watchdog.yml) keeps the state current afterwards.
+# All checks only read, so they also run in check mode.
+
+- name: Check that the Pulsar service stays up
+  ansible.builtin.script:
+    cmd: >-
+      pulsar_service_stable.sh {{ pulsar_systemd_service_name }}.service
+      {{ pulsar_service_check_interval }}
+  register: _pulsar_service_check
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Ask the watchdog about the queue consumers of the current Pulsar run
+  ansible.builtin.script:
+    cmd: >-
+      pulsar_watchdog.py --report --unit {{ pulsar_systemd_service_name }}.service
+      --secrets {{ pulsar_secrets_file }} --window {{ pulsar_watchdog_interval }}
+    executable: python3
+  register: _pulsar_watchdog_report
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: _pulsar_service_check.rc == 0
+
+- name: Read the end of the Pulsar log
+  ansible.builtin.command:
+    argv: [journalctl, -u, "{{ pulsar_systemd_service_name }}.service", -n, "20", --no-pager, -o, cat]
+  register: _pulsar_journal
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  no_log: true
+  when: _pulsar_service_check.rc != 0
+
+# The log can contain the message queue URL; keep its password out of the
+# summary file and the play output.
+- name: Record the Pulsar service state
+  ansible.builtin.set_fact:
+    pulsar_service_state: "{{ _report.state if _pulsar_service_check.rc == 0 else 'failed' }}"
+    pulsar_service_message: >-
+      {{ _report.message if _pulsar_service_check.rc == 0
+         else ([_pulsar_service_check.stdout | trim, _pulsar_journal.stdout | default('')] | join(_newline))
+              | replace(_password or '********', '********') | trim }}
+  vars:
+    # A report that crashed or printed nothing must not fail the build
+    _report: >-
+      {{ (_pulsar_watchdog_report.stdout | default('', true) | trim | regex_search('^\{.*\}$'))
+         | default('{"state": "not checked", "message": ""}', true) | from_json }}
+    _newline: "\n"
+    # An empty password would make replace() insert the mask between characters
+    _password: "{{ pulsar_message_queue_url | urlsplit('password') | default('', true) }}"
+  no_log: true
+
+- name: Report a Pulsar that is not working yet
+  ansible.builtin.debug:
+    msg: >-
+      Pulsar is {{ pulsar_service_state }}; see pulsar_service_message in {{ pulsar_summary_file }}
+      or journalctl -u {{ pulsar_systemd_service_name }}
+  when: pulsar_service_state != 'running'
