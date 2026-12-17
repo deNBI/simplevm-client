@@ -295,24 +295,12 @@ class TestBibigridConnector(unittest.TestCase):
 
         self.assertEqual(result, ClusterMessage(cluster_id="123", message="started"))
 
-    def test_is_pulsar_cluster(self):
-        pulsar_master = ClusterInstance(image="pulsar-master", type="flavor", volumes=[])
-        non_pulsar_master = ClusterInstance(
-            image="master_image", type="flavor", volumes=[]
-        )
-        case_insensitive = ClusterInstance(image="MyPulsarImage", type="flavor", volumes=[])
-
-        self.assertTrue(self.connector._is_pulsar_cluster(pulsar_master))
-        self.assertFalse(self.connector._is_pulsar_cluster(non_pulsar_master))
-        self.assertTrue(self.connector._is_pulsar_cluster(case_insensitive))
-
     def test_build_user_roles_non_pulsar(self):
         # A non-pulsar cluster gets only the always-present metadata role.
-        master = ClusterInstance(image="master_image", type="flavor", volumes=[])
         roles = self.connector._build_user_roles(
-            master_instance=master,
             metadata_token="tok",
             metadata_endpoint="http://ep",
+            is_pulsar=False,
         )
         self.assertEqual(len(roles), 1)
         self.assertEqual(roles[0]["roles"], [{"name": "simplevm_metadata"}])
@@ -321,12 +309,11 @@ class TestBibigridConnector(unittest.TestCase):
     def test_build_user_roles_pulsar(self):
         # A pulsar cluster gets the metadata role plus the pulsar roles
         # (master + workers) = 3 entries.
-        master = ClusterInstance(image="pulsar-master", type="flavor", volumes=[])
         roles = self.connector._build_user_roles(
-            master_instance=master,
             metadata_token="tok",
             metadata_endpoint="http://ep",
             cluster_name="BoilingAnteaterCluster_100",
+            is_pulsar=True,
         )
         self.assertEqual(len(roles), 3)
         self.assertEqual(roles[0]["roles"], [{"name": "simplevm_metadata"}])
@@ -337,10 +324,16 @@ class TestBibigridConnector(unittest.TestCase):
 
     def test_extend_with_pulsar_roles_noop_for_non_pulsar(self):
         # The extend is a no-op (and mutates nothing) for a non-pulsar cluster.
-        master = ClusterInstance(image="master_image", type="flavor", volumes=[])
         user_roles = [{"hosts": ["master"], "roles": [{"name": "simplevm_metadata"}]}]
-        self.connector._extend_with_pulsar_roles(user_roles, master)
+        self.connector._extend_with_pulsar_roles(user_roles, is_pulsar=False)
         self.assertEqual(len(user_roles), 1)
+
+    def test_extend_with_pulsar_roles_adds_roles_for_pulsar(self):
+        user_roles = [{"hosts": ["master"], "roles": [{"name": "simplevm_metadata"}]}]
+        self.connector._extend_with_pulsar_roles(
+            user_roles, cluster_name="BoilingAnteaterCluster_100", is_pulsar=True
+        )
+        self.assertEqual(len(user_roles), 3)
 
     def test_build_pulsar_role_entries(self):
         pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(
@@ -379,7 +372,6 @@ class TestBibigridConnector(unittest.TestCase):
         self.assertEqual(len(pulsar_roles), 2)
         self.assertNotIn("-", pulsar_mq_user)
         self.assertTrue(3 <= len(pulsar_mq_user) <= 32)
-        import re
 
         self.assertRegex(pulsar_mq_user, r"^[a-z0-9_]+$")
 
@@ -413,7 +405,6 @@ class TestBibigridConnector(unittest.TestCase):
         url = pulsar_roles[0]["vars"]["pulsar_message_queue_url"]
         password = url.split("://", 1)[1].split("@", 1)[0].split(":", 1)[1]
         self.assertEqual(len(password), 64)
-        import re
 
         self.assertRegex(password, r"^[0-9a-f]+$")
 
@@ -438,18 +429,22 @@ class TestBibigridConnector(unittest.TestCase):
             self.assertTrue(user.endswith("_") is False)
             self.assertFalse(user.endswith("_boyc"))
             self.assertTrue(3 <= len(user) <= 32)
-            import re
 
             self.assertRegex(user, r"^[a-z0-9_]+$")
 
     def test_validate_pulsar_broker_accepts_valid(self):
         from simple_vm_client.bibigrid_connector.bibigrid_connector import (
             DEFAULT_PULSAR_BROKER,
+        )
+        from simple_vm_client.bibigrid_connector.bibigrid_connector import (
             validate_pulsar_broker as v,
         )
 
         self.assertEqual(v(DEFAULT_PULSAR_BROKER), DEFAULT_PULSAR_BROKER)
-        self.assertEqual(v("my-broker.example.org:5671//myvhost/"), "my-broker.example.org:5671//myvhost/")
+        self.assertEqual(
+            v("my-broker.example.org:5671//myvhost/"),
+            "my-broker.example.org:5671//myvhost/",
+        )
         self.assertEqual(v("10.0.0.5:5671//pulsar"), "10.0.0.5:5671//pulsar")
         # Empty vhost = the RabbitMQ default vhost '/'; allowed.
         self.assertEqual(v("mq.galaxyproject.eu:5671//"), "mq.galaxyproject.eu:5671//")

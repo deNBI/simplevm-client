@@ -6,8 +6,8 @@ Slurm workers.
 
 ## When it runs
 
-The client adds this role to BiBiGrid's `userRoles` when the master image name contains `pulsar`
-(`simple_vm_client/bibigrid_connector/bibigrid_connector.py`, `_is_pulsar_cluster`). It runs once for the master and
+The client adds this role to BiBiGrid's `userRoles` when the backend passes `is_pulsar=True` to `start_cluster`
+(`simple_vm_client/bibigrid_connector/bibigrid_connector.py`, `_extend_with_pulsar_roles`). It runs once for the master and
 once for the workers, with these variables:
 
 | Variable | Value |
