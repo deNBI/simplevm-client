@@ -695,6 +695,11 @@ class TestVirtualMachineHandler(unittest.TestCase):
             master_instance=master,
             worker_instances=worker_instances,
             metadata=CLUSTTER_METADATA,
+            metadata_endpoint=None,
+            metadata_token=None,
+            cluster_name=None,
+            pulsar_broker=None,
+            is_pulsar=False,
         )
 
     def test_terminate_cluster(self):

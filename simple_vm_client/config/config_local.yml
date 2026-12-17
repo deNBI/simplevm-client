@@ -93,7 +93,7 @@ metadata_server:
   port: 8000
 
 flavor_resource_exporter:
-  activated: True
+  activated: False
   # If flavor resource exporter is activated -- defaults to False
   endpoint_url: https://exporter.bi.denbi.de:9070
   # URL of the external endpoint that returns flavor resource data in JSON format

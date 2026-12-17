@@ -6,16 +6,15 @@
 #  options string: py
 #
 
-from thrift.Thrift import TType, TMessageType, TFrozenDict, TException, TApplicationException
-from thrift.protocol.TProtocol import TProtocolException
-from thrift.TRecursive import fix_spec
-from uuid import UUID
-
-import sys
 import logging
-from .ttypes import *
-from thrift.Thrift import TProcessor
+import sys
+
+from thrift.Thrift import TApplicationException, TMessageType, TProcessor, TType
 from thrift.transport import TTransport
+from thrift.TRecursive import fix_spec
+
+from .ttypes import *
+
 all_structs = []
 
 
@@ -24,13 +23,13 @@ class Iface(object):
     This VirtualMachiine service deploys methods for creating,deleting,stopping etc. VirtualMachines in Openstack.
 
     """
+
     def is_version(self, version):
         """
         Parameters:
          - version
 
         """
-        pass
 
     def get_client_version(self):
         """
@@ -38,14 +37,12 @@ class Iface(object):
         Returns Version of the client
 
         """
-        pass
 
     def get_gateway_ip(self):
         """
         Gets the gateway ip.
 
         """
-        pass
 
     def get_calculation_values(self):
         pass
@@ -60,7 +57,6 @@ class Iface(object):
          - public_key: The public key
 
         """
-        pass
 
     def get_vm_ports(self, openstack_id):
         """
@@ -71,7 +67,6 @@ class Iface(object):
          - openstack_id: Id of server
 
         """
-        pass
 
     def add_udp_security_group(self, server_id):
         """
@@ -81,7 +76,6 @@ class Iface(object):
          - server_id: OpenStack id of the server
 
         """
-        pass
 
     def add_research_environment_security_group(self, server_id, security_group_name):
         """
@@ -92,7 +86,6 @@ class Iface(object):
          - security_group_name
 
         """
-        pass
 
     def add_security_group_to_server(self, server_id, security_group_id):
         """
@@ -103,7 +96,6 @@ class Iface(object):
          - security_group_id
 
         """
-        pass
 
     def add_project_security_group_to_server(self, server_id, project_name, project_id):
         """
@@ -113,7 +105,6 @@ class Iface(object):
          - project_id
 
         """
-        pass
 
     def add_metadata_to_server(self, openstack_id, metadata):
         """
@@ -124,7 +115,6 @@ class Iface(object):
          - metadata
 
         """
-        pass
 
     def get_flavors(self):
         """
@@ -132,7 +122,6 @@ class Iface(object):
         Returns: List of flavor instances.
 
         """
-        pass
 
     def get_images(self):
         """
@@ -140,7 +129,6 @@ class Iface(object):
         Returns: List of Image instances.
 
         """
-        pass
 
     def get_public_images(self):
         """
@@ -148,7 +136,6 @@ class Iface(object):
         Returns: List of public Image instances.
 
         """
-        pass
 
     def get_private_images(self):
         """
@@ -156,7 +143,6 @@ class Iface(object):
         Returns: List of private Image instances.
 
         """
-        pass
 
     def get_image(self, openstack_id, ignore_not_active):
         """
@@ -168,7 +154,6 @@ class Iface(object):
          - ignore_not_active
 
         """
-        pass
 
     def get_volume(self, volume_id):
         """
@@ -176,7 +161,6 @@ class Iface(object):
          - volume_id
 
         """
-        pass
 
     def get_volumes_by_ids(self, volume_ids):
         """
@@ -184,7 +168,6 @@ class Iface(object):
          - volume_ids
 
         """
-        pass
 
     def resize_volume(self, volume_id, size):
         """
@@ -193,9 +176,10 @@ class Iface(object):
          - size
 
         """
-        pass
 
-    def open_port_range_for_vm_in_project(self, range_start, range_stop, openstack_id, ethertype, protocol):
+    def open_port_range_for_vm_in_project(
+        self, range_start, range_stop, openstack_id, ethertype, protocol
+    ):
         """
         Creates/Updates a security group for a vm with a specific port range for a project
 
@@ -207,7 +191,6 @@ class Iface(object):
          - protocol
 
         """
-        pass
 
     def delete_security_group_rule(self, openstack_id):
         """
@@ -215,7 +198,6 @@ class Iface(object):
          - openstack_id
 
         """
-        pass
 
     def remove_security_groups_from_server(self, openstack_id):
         """
@@ -223,7 +205,6 @@ class Iface(object):
          - openstack_id
 
         """
-        pass
 
     def delete_server(self, openstack_id):
         """
@@ -234,7 +215,6 @@ class Iface(object):
          - openstack_id: Id of the server.
 
         """
-        pass
 
     def rescue_server(self, openstack_id, admin_pass, image_ref):
         """
@@ -244,7 +224,6 @@ class Iface(object):
          - image_ref
 
         """
-        pass
 
     def unrescue_server(self, openstack_id):
         """
@@ -252,9 +231,25 @@ class Iface(object):
          - openstack_id: Id of the server.
 
         """
-        pass
 
-    def start_server(self, flavor_name, image_name, public_key, servername, metadata, volume_ids_path_new, volume_ids_path_attach, additional_owner_keys, additional_user_keys, research_environment, additional_security_group_ids, slurm_version, metadata_token, metadata_endpoint, additional_script):
+    def start_server(
+        self,
+        flavor_name,
+        image_name,
+        public_key,
+        servername,
+        metadata,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_owner_keys,
+        additional_user_keys,
+        research_environment,
+        additional_security_group_ids,
+        slurm_version,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
         """
         Parameters:
          - flavor_name: Name of the  Flavor to use.
@@ -274,7 +269,6 @@ class Iface(object):
          - additional_script
 
         """
-        pass
 
     def is_bibigrid_available(self):
         pass
@@ -285,7 +279,6 @@ class Iface(object):
         Returns true if the connection is still working, false otherwise.
 
         """
-        pass
 
     def get_health_status(self):
         pass
@@ -297,9 +290,23 @@ class Iface(object):
          - floating_ip
 
         """
-        pass
 
-    def start_server_with_custom_key(self, flavor_name, image_name, servername, metadata, research_environment, volume_ids_path_new, volume_ids_path_attach, additional_security_group_ids, additional_owner_keys, additional_user_keys, metadata_token, metadata_endpoint, additional_script):
+    def start_server_with_custom_key(
+        self,
+        flavor_name,
+        image_name,
+        servername,
+        metadata,
+        research_environment,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_security_group_ids,
+        additional_owner_keys,
+        additional_user_keys,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
         """
         Start a new server with custom key for ansible.
 
@@ -319,7 +326,6 @@ class Iface(object):
          - additional_script
 
         """
-        pass
 
     def exist_server(self, name):
         """
@@ -329,9 +335,17 @@ class Iface(object):
          - name
 
         """
-        pass
 
-    def create_and_deploy_playbook(self, public_key, openstack_id, conda_packages, research_environment_template, apt_packages, create_only_backend, base_url):
+    def create_and_deploy_playbook(
+        self,
+        public_key,
+        openstack_id,
+        conda_packages,
+        research_environment_template,
+        apt_packages,
+        create_only_backend,
+        base_url,
+    ):
         """
         Create and deploy an  ansible playbook
 
@@ -345,7 +359,6 @@ class Iface(object):
          - base_url
 
         """
-        pass
 
     def get_playbook_logs(self, openstack_id):
         """
@@ -355,14 +368,12 @@ class Iface(object):
          - openstack_id
 
         """
-        pass
 
     def has_forc(self):
         """
         Get boolean if client has backend url configured
 
         """
-        pass
 
     def get_forc_access_url(self):
         pass
@@ -378,14 +389,12 @@ class Iface(object):
          - upstream_url
 
         """
-        pass
 
     def get_backends(self):
         """
         Get all backends
 
         """
-        pass
 
     def get_backends_by_owner(self, owner):
         """
@@ -395,7 +404,6 @@ class Iface(object):
          - owner
 
         """
-        pass
 
     def get_backends_by_template(self, template):
         """
@@ -405,7 +413,6 @@ class Iface(object):
          - template
 
         """
-        pass
 
     def get_backend_by_id(self, id):
         """
@@ -415,7 +422,6 @@ class Iface(object):
          - id
 
         """
-        pass
 
     def set_metadata_server_data(self, ip, metadata):
         """
@@ -424,7 +430,6 @@ class Iface(object):
          - metadata
 
         """
-        pass
 
     def remove_metadata_server_data(self, ip):
         """
@@ -432,7 +437,6 @@ class Iface(object):
          - ip
 
         """
-        pass
 
     def is_metadata_server_healthy(self):
         pass
@@ -445,7 +449,6 @@ class Iface(object):
          - id
 
         """
-        pass
 
     def add_user_to_backend(self, backend_id, user_id):
         """
@@ -456,7 +459,6 @@ class Iface(object):
          - user_id
 
         """
-        pass
 
     def get_users_from_backend(self, backend_id):
         """
@@ -466,7 +468,6 @@ class Iface(object):
          - backend_id
 
         """
-        pass
 
     def delete_user_from_backend(self, backend_id, user_id):
         """
@@ -477,7 +478,6 @@ class Iface(object):
          - user_id
 
         """
-        pass
 
     def activate_auth_for_backend(self, backend_id):
         """
@@ -487,7 +487,6 @@ class Iface(object):
          - backend_id
 
         """
-        pass
 
     def deactivate_auth_for_backend(self, backend_id):
         """
@@ -497,7 +496,6 @@ class Iface(object):
          - backend_id
 
         """
-        pass
 
     def get_allowed_templates(self):
         pass
@@ -508,7 +506,6 @@ class Iface(object):
         Returns: List of server instances.
 
         """
-        pass
 
     def get_servers_by_ids(self, server_ids):
         """
@@ -519,7 +516,6 @@ class Iface(object):
          - server_ids
 
         """
-        pass
 
     def get_cluster_supported_ubuntu_os_versions(self):
         pass
@@ -533,7 +529,6 @@ class Iface(object):
          - bibigrid_id
 
         """
-        pass
 
     def get_security_group_id_by_name(self, name):
         """
@@ -541,9 +536,10 @@ class Iface(object):
          - name
 
         """
-        pass
 
-    def scale_up_cluster(self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx):
+    def scale_up_cluster(
+        self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx
+    ):
         """
         Parameters:
          - cluster_id
@@ -555,9 +551,19 @@ class Iface(object):
          - batch_idx
 
         """
-        pass
 
-    def add_cluster_machine(self, cluster_id, cluster_user, cluster_group_id, image_name, flavor_name, name, key_name, batch_idx, worker_idx):
+    def add_cluster_machine(
+        self,
+        cluster_id,
+        cluster_user,
+        cluster_group_id,
+        image_name,
+        flavor_name,
+        name,
+        key_name,
+        batch_idx,
+        worker_idx,
+    ):
         """
         Parameters:
          - cluster_id
@@ -571,7 +577,6 @@ class Iface(object):
          - worker_idx
 
         """
-        pass
 
     def get_cluster_info(self, cluster_id):
         """
@@ -579,7 +584,6 @@ class Iface(object):
          - cluster_id
 
         """
-        pass
 
     def get_cluster_log(self, cluster_id):
         """
@@ -587,7 +591,6 @@ class Iface(object):
          - cluster_id
 
         """
-        pass
 
     def get_cluster_state(self, cluster_id):
         """
@@ -595,7 +598,6 @@ class Iface(object):
          - cluster_id
 
         """
-        pass
 
     def get_keypair_public_key_by_name(self, key_name):
         """
@@ -603,7 +605,6 @@ class Iface(object):
          - key_name
 
         """
-        pass
 
     def delete_keypair(self, key_name):
         """
@@ -611,7 +612,6 @@ class Iface(object):
          - key_name
 
         """
-        pass
 
     def add_default_security_groups_to_server(self, openstack_id):
         """
@@ -619,7 +619,6 @@ class Iface(object):
          - openstack_id
 
         """
-        pass
 
     def get_server_console(self, openstack_id):
         """
@@ -627,7 +626,6 @@ class Iface(object):
          - openstack_id
 
         """
-        pass
 
     def get_server(self, openstack_id, no_connection):
         """
@@ -639,7 +637,6 @@ class Iface(object):
          - no_connection
 
         """
-        pass
 
     def get_server_by_unique_name(self, unique_name, no_connection):
         """
@@ -648,7 +645,6 @@ class Iface(object):
          - no_connection
 
         """
-        pass
 
     def stop_server(self, openstack_id):
         """
@@ -659,7 +655,6 @@ class Iface(object):
          - openstack_id: Id of the server.
 
         """
-        pass
 
     def create_snapshot(self, openstack_id, name, username, base_tags, description):
         """
@@ -675,7 +670,6 @@ class Iface(object):
          - description: Description of the new snapshot
 
         """
-        pass
 
     def get_limits(self):
         """
@@ -685,7 +679,6 @@ class Iface(object):
                  'totalInstancesUsed': totalInstancesUsed}
 
         """
-        pass
 
     def get_flavor_resources(self):
         """
@@ -693,9 +686,19 @@ class Iface(object):
         Returns: List of FlavorResource instances.
 
         """
-        pass
 
-    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
+    def start_cluster(
+        self,
+        public_keys,
+        master_instance,
+        worker_instances,
+        metadata,
+        metadata_token,
+        metadata_endpoint,
+        cluster_name,
+        pulsar_broker,
+        is_pulsar,
+    ):
         """
         Parameters:
          - public_keys
@@ -705,9 +708,10 @@ class Iface(object):
          - metadata_token
          - metadata_endpoint
          - cluster_name
+         - pulsar_broker
+         - is_pulsar
 
         """
-        pass
 
     def terminate_cluster(self, cluster_id):
         """
@@ -715,7 +719,6 @@ class Iface(object):
          - cluster_id
 
         """
-        pass
 
     def delete_image(self, image_id):
         """
@@ -726,7 +729,6 @@ class Iface(object):
          - image_id: Id of image
 
         """
-        pass
 
     def detach_volume(self, volume_id, server_id):
         """
@@ -737,7 +739,6 @@ class Iface(object):
          - server_id: Id of the server where the volume is attached
 
         """
-        pass
 
     def delete_volume(self, volume_id):
         """
@@ -747,7 +748,6 @@ class Iface(object):
          - volume_id
 
         """
-        pass
 
     def attach_volume_to_server(self, openstack_id, volume_id):
         """
@@ -759,7 +759,6 @@ class Iface(object):
          - volume_id: Id of volume
 
         """
-        pass
 
     def resume_server(self, openstack_id):
         """
@@ -769,7 +768,6 @@ class Iface(object):
          - openstack_id: Id of the server
 
         """
-        pass
 
     def create_volume(self, volume_name, volume_storage, metadata):
         """
@@ -781,7 +779,6 @@ class Iface(object):
          - metadata: Metadata for the new volume
 
         """
-        pass
 
     def create_volume_by_source_volume(self, volume_name, metadata, source_volume_id):
         """
@@ -793,7 +790,6 @@ class Iface(object):
          - source_volume_id: ID of source volume
 
         """
-        pass
 
     def create_volume_by_volume_snap(self, volume_name, metadata, volume_snap_id):
         """
@@ -805,7 +801,6 @@ class Iface(object):
          - volume_snap_id: ID of volume snapshot
 
         """
-        pass
 
     def create_volume_snapshot(self, volume_id, name, description):
         """
@@ -818,7 +813,6 @@ class Iface(object):
          - description: Description for the volume snapshot
 
         """
-        pass
 
     def get_volume_snapshot(self, name_or_id):
         """
@@ -829,7 +823,6 @@ class Iface(object):
          - name_or_id: Name or ID of volume snapshot
 
         """
-        pass
 
     def delete_volume_snapshot(self, snapshot_id):
         """
@@ -839,7 +832,6 @@ class Iface(object):
          - snapshot_id
 
         """
-        pass
 
     def reboot_hard_server(self, openstack_id):
         """
@@ -849,7 +841,6 @@ class Iface(object):
          - openstack_id: Id of the server
 
         """
-        pass
 
     def reboot_soft_server(self, openstack_id):
         """
@@ -859,7 +850,6 @@ class Iface(object):
          - openstack_id: Id of the server
 
         """
-        pass
 
 
 class Client(Iface):
@@ -867,6 +857,7 @@ class Client(Iface):
     This VirtualMachiine service deploys methods for creating,deleting,stopping etc. VirtualMachines in Openstack.
 
     """
+
     def __init__(self, iprot, oprot=None):
         self._iprot = self._oprot = iprot
         if oprot is not None:
@@ -883,7 +874,7 @@ class Client(Iface):
         return self.recv_is_version()
 
     def send_is_version(self, version):
-        self._oprot.writeMessageBegin('is_version', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("is_version", TMessageType.CALL, self._seqid)
         args = is_version_args()
         args.version = version
         args.write(self._oprot)
@@ -892,7 +883,7 @@ class Client(Iface):
 
     def recv_is_version(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -903,7 +894,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "is_version failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "is_version failed: unknown result"
+        )
 
     def get_client_version(self):
         """
@@ -915,7 +908,9 @@ class Client(Iface):
         return self.recv_get_client_version()
 
     def send_get_client_version(self):
-        self._oprot.writeMessageBegin('get_client_version', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_client_version", TMessageType.CALL, self._seqid
+        )
         args = get_client_version_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -923,7 +918,7 @@ class Client(Iface):
 
     def recv_get_client_version(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -934,7 +929,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_client_version failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_client_version failed: unknown result",
+        )
 
     def get_gateway_ip(self):
         """
@@ -945,7 +943,7 @@ class Client(Iface):
         return self.recv_get_gateway_ip()
 
     def send_get_gateway_ip(self):
-        self._oprot.writeMessageBegin('get_gateway_ip', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_gateway_ip", TMessageType.CALL, self._seqid)
         args = get_gateway_ip_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -953,7 +951,7 @@ class Client(Iface):
 
     def recv_get_gateway_ip(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -964,14 +962,19 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_gateway_ip failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_gateway_ip failed: unknown result",
+        )
 
     def get_calculation_values(self):
         self.send_get_calculation_values()
         return self.recv_get_calculation_values()
 
     def send_get_calculation_values(self):
-        self._oprot.writeMessageBegin('get_calculation_values', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_calculation_values", TMessageType.CALL, self._seqid
+        )
         args = get_calculation_values_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -979,7 +982,7 @@ class Client(Iface):
 
     def recv_get_calculation_values(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -990,7 +993,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_calculation_values failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_calculation_values failed: unknown result",
+        )
 
     def import_keypair(self, keyname, public_key):
         """
@@ -1006,7 +1012,7 @@ class Client(Iface):
         return self.recv_import_keypair()
 
     def send_import_keypair(self, keyname, public_key):
-        self._oprot.writeMessageBegin('import_keypair', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("import_keypair", TMessageType.CALL, self._seqid)
         args = import_keypair_args()
         args.keyname = keyname
         args.public_key = public_key
@@ -1016,7 +1022,7 @@ class Client(Iface):
 
     def recv_import_keypair(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1027,7 +1033,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "import_keypair failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "import_keypair failed: unknown result",
+        )
 
     def get_vm_ports(self, openstack_id):
         """
@@ -1042,7 +1051,7 @@ class Client(Iface):
         return self.recv_get_vm_ports()
 
     def send_get_vm_ports(self, openstack_id):
-        self._oprot.writeMessageBegin('get_vm_ports', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_vm_ports", TMessageType.CALL, self._seqid)
         args = get_vm_ports_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -1051,7 +1060,7 @@ class Client(Iface):
 
     def recv_get_vm_ports(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1064,7 +1073,9 @@ class Client(Iface):
             return result.success
         if result.s is not None:
             raise result.s
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_vm_ports failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_vm_ports failed: unknown result"
+        )
 
     def add_udp_security_group(self, server_id):
         """
@@ -1078,7 +1089,9 @@ class Client(Iface):
         self.recv_add_udp_security_group()
 
     def send_add_udp_security_group(self, server_id):
-        self._oprot.writeMessageBegin('add_udp_security_group', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "add_udp_security_group", TMessageType.CALL, self._seqid
+        )
         args = add_udp_security_group_args()
         args.server_id = server_id
         args.write(self._oprot)
@@ -1087,7 +1100,7 @@ class Client(Iface):
 
     def recv_add_udp_security_group(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1111,11 +1124,17 @@ class Client(Iface):
          - security_group_name
 
         """
-        self.send_add_research_environment_security_group(server_id, security_group_name)
+        self.send_add_research_environment_security_group(
+            server_id, security_group_name
+        )
         self.recv_add_research_environment_security_group()
 
-    def send_add_research_environment_security_group(self, server_id, security_group_name):
-        self._oprot.writeMessageBegin('add_research_environment_security_group', TMessageType.CALL, self._seqid)
+    def send_add_research_environment_security_group(
+        self, server_id, security_group_name
+    ):
+        self._oprot.writeMessageBegin(
+            "add_research_environment_security_group", TMessageType.CALL, self._seqid
+        )
         args = add_research_environment_security_group_args()
         args.server_id = server_id
         args.security_group_name = security_group_name
@@ -1125,7 +1144,7 @@ class Client(Iface):
 
     def recv_add_research_environment_security_group(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1153,7 +1172,9 @@ class Client(Iface):
         self.recv_add_security_group_to_server()
 
     def send_add_security_group_to_server(self, server_id, security_group_id):
-        self._oprot.writeMessageBegin('add_security_group_to_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "add_security_group_to_server", TMessageType.CALL, self._seqid
+        )
         args = add_security_group_to_server_args()
         args.server_id = server_id
         args.security_group_id = security_group_id
@@ -1163,7 +1184,7 @@ class Client(Iface):
 
     def recv_add_security_group_to_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1186,11 +1207,17 @@ class Client(Iface):
          - project_id
 
         """
-        self.send_add_project_security_group_to_server(server_id, project_name, project_id)
+        self.send_add_project_security_group_to_server(
+            server_id, project_name, project_id
+        )
         self.recv_add_project_security_group_to_server()
 
-    def send_add_project_security_group_to_server(self, server_id, project_name, project_id):
-        self._oprot.writeMessageBegin('add_project_security_group_to_server', TMessageType.CALL, self._seqid)
+    def send_add_project_security_group_to_server(
+        self, server_id, project_name, project_id
+    ):
+        self._oprot.writeMessageBegin(
+            "add_project_security_group_to_server", TMessageType.CALL, self._seqid
+        )
         args = add_project_security_group_to_server_args()
         args.server_id = server_id
         args.project_name = project_name
@@ -1201,7 +1228,7 @@ class Client(Iface):
 
     def recv_add_project_security_group_to_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1229,7 +1256,9 @@ class Client(Iface):
         self.recv_add_metadata_to_server()
 
     def send_add_metadata_to_server(self, openstack_id, metadata):
-        self._oprot.writeMessageBegin('add_metadata_to_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "add_metadata_to_server", TMessageType.CALL, self._seqid
+        )
         args = add_metadata_to_server_args()
         args.openstack_id = openstack_id
         args.metadata = metadata
@@ -1239,7 +1268,7 @@ class Client(Iface):
 
     def recv_add_metadata_to_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1264,7 +1293,7 @@ class Client(Iface):
         return self.recv_get_flavors()
 
     def send_get_flavors(self):
-        self._oprot.writeMessageBegin('get_flavors', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_flavors", TMessageType.CALL, self._seqid)
         args = get_flavors_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1272,7 +1301,7 @@ class Client(Iface):
 
     def recv_get_flavors(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1283,7 +1312,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_flavors failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_flavors failed: unknown result"
+        )
 
     def get_images(self):
         """
@@ -1295,7 +1326,7 @@ class Client(Iface):
         return self.recv_get_images()
 
     def send_get_images(self):
-        self._oprot.writeMessageBegin('get_images', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_images", TMessageType.CALL, self._seqid)
         args = get_images_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1303,7 +1334,7 @@ class Client(Iface):
 
     def recv_get_images(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1314,7 +1345,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_images failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_images failed: unknown result"
+        )
 
     def get_public_images(self):
         """
@@ -1326,7 +1359,9 @@ class Client(Iface):
         return self.recv_get_public_images()
 
     def send_get_public_images(self):
-        self._oprot.writeMessageBegin('get_public_images', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_public_images", TMessageType.CALL, self._seqid
+        )
         args = get_public_images_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1334,7 +1369,7 @@ class Client(Iface):
 
     def recv_get_public_images(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1345,7 +1380,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_public_images failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_public_images failed: unknown result",
+        )
 
     def get_private_images(self):
         """
@@ -1357,7 +1395,9 @@ class Client(Iface):
         return self.recv_get_private_images()
 
     def send_get_private_images(self):
-        self._oprot.writeMessageBegin('get_private_images', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_private_images", TMessageType.CALL, self._seqid
+        )
         args = get_private_images_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1365,7 +1405,7 @@ class Client(Iface):
 
     def recv_get_private_images(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1376,7 +1416,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_private_images failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_private_images failed: unknown result",
+        )
 
     def get_image(self, openstack_id, ignore_not_active):
         """
@@ -1392,7 +1435,7 @@ class Client(Iface):
         return self.recv_get_image()
 
     def send_get_image(self, openstack_id, ignore_not_active):
-        self._oprot.writeMessageBegin('get_image', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_image", TMessageType.CALL, self._seqid)
         args = get_image_args()
         args.openstack_id = openstack_id
         args.ignore_not_active = ignore_not_active
@@ -1402,7 +1445,7 @@ class Client(Iface):
 
     def recv_get_image(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1415,7 +1458,9 @@ class Client(Iface):
             return result.success
         if result.i is not None:
             raise result.i
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_image failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_image failed: unknown result"
+        )
 
     def get_volume(self, volume_id):
         """
@@ -1427,7 +1472,7 @@ class Client(Iface):
         return self.recv_get_volume()
 
     def send_get_volume(self, volume_id):
-        self._oprot.writeMessageBegin('get_volume', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_volume", TMessageType.CALL, self._seqid)
         args = get_volume_args()
         args.volume_id = volume_id
         args.write(self._oprot)
@@ -1436,7 +1481,7 @@ class Client(Iface):
 
     def recv_get_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1449,7 +1494,9 @@ class Client(Iface):
             return result.success
         if result.v is not None:
             raise result.v
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_volume failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_volume failed: unknown result"
+        )
 
     def get_volumes_by_ids(self, volume_ids):
         """
@@ -1461,7 +1508,9 @@ class Client(Iface):
         return self.recv_get_volumes_by_ids()
 
     def send_get_volumes_by_ids(self, volume_ids):
-        self._oprot.writeMessageBegin('get_volumes_by_ids', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_volumes_by_ids", TMessageType.CALL, self._seqid
+        )
         args = get_volumes_by_ids_args()
         args.volume_ids = volume_ids
         args.write(self._oprot)
@@ -1470,7 +1519,7 @@ class Client(Iface):
 
     def recv_get_volumes_by_ids(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1481,7 +1530,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_volumes_by_ids failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_volumes_by_ids failed: unknown result",
+        )
 
     def resize_volume(self, volume_id, size):
         """
@@ -1494,7 +1546,7 @@ class Client(Iface):
         self.recv_resize_volume()
 
     def send_resize_volume(self, volume_id, size):
-        self._oprot.writeMessageBegin('resize_volume', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("resize_volume", TMessageType.CALL, self._seqid)
         args = resize_volume_args()
         args.volume_id = volume_id
         args.size = size
@@ -1504,7 +1556,7 @@ class Client(Iface):
 
     def recv_resize_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1517,7 +1569,9 @@ class Client(Iface):
             raise result.v
         return
 
-    def open_port_range_for_vm_in_project(self, range_start, range_stop, openstack_id, ethertype, protocol):
+    def open_port_range_for_vm_in_project(
+        self, range_start, range_stop, openstack_id, ethertype, protocol
+    ):
         """
         Creates/Updates a security group for a vm with a specific port range for a project
 
@@ -1529,11 +1583,17 @@ class Client(Iface):
          - protocol
 
         """
-        self.send_open_port_range_for_vm_in_project(range_start, range_stop, openstack_id, ethertype, protocol)
+        self.send_open_port_range_for_vm_in_project(
+            range_start, range_stop, openstack_id, ethertype, protocol
+        )
         return self.recv_open_port_range_for_vm_in_project()
 
-    def send_open_port_range_for_vm_in_project(self, range_start, range_stop, openstack_id, ethertype, protocol):
-        self._oprot.writeMessageBegin('open_port_range_for_vm_in_project', TMessageType.CALL, self._seqid)
+    def send_open_port_range_for_vm_in_project(
+        self, range_start, range_stop, openstack_id, ethertype, protocol
+    ):
+        self._oprot.writeMessageBegin(
+            "open_port_range_for_vm_in_project", TMessageType.CALL, self._seqid
+        )
         args = open_port_range_for_vm_in_project_args()
         args.range_start = range_start
         args.range_stop = range_stop
@@ -1546,7 +1606,7 @@ class Client(Iface):
 
     def recv_open_port_range_for_vm_in_project(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1563,7 +1623,10 @@ class Client(Iface):
             raise result.v
         if result.o is not None:
             raise result.o
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "open_port_range_for_vm_in_project failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "open_port_range_for_vm_in_project failed: unknown result",
+        )
 
     def delete_security_group_rule(self, openstack_id):
         """
@@ -1575,7 +1638,9 @@ class Client(Iface):
         self.recv_delete_security_group_rule()
 
     def send_delete_security_group_rule(self, openstack_id):
-        self._oprot.writeMessageBegin('delete_security_group_rule', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "delete_security_group_rule", TMessageType.CALL, self._seqid
+        )
         args = delete_security_group_rule_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -1584,7 +1649,7 @@ class Client(Iface):
 
     def recv_delete_security_group_rule(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1609,7 +1674,9 @@ class Client(Iface):
         self.recv_remove_security_groups_from_server()
 
     def send_remove_security_groups_from_server(self, openstack_id):
-        self._oprot.writeMessageBegin('remove_security_groups_from_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "remove_security_groups_from_server", TMessageType.CALL, self._seqid
+        )
         args = remove_security_groups_from_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -1618,7 +1685,7 @@ class Client(Iface):
 
     def recv_remove_security_groups_from_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1646,7 +1713,7 @@ class Client(Iface):
         self.recv_delete_server()
 
     def send_delete_server(self, openstack_id):
-        self._oprot.writeMessageBegin('delete_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("delete_server", TMessageType.CALL, self._seqid)
         args = delete_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -1655,7 +1722,7 @@ class Client(Iface):
 
     def recv_delete_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1682,7 +1749,7 @@ class Client(Iface):
         self.recv_rescue_server()
 
     def send_rescue_server(self, openstack_id, admin_pass, image_ref):
-        self._oprot.writeMessageBegin('rescue_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("rescue_server", TMessageType.CALL, self._seqid)
         args = rescue_server_args()
         args.openstack_id = openstack_id
         args.admin_pass = admin_pass
@@ -1693,7 +1760,7 @@ class Client(Iface):
 
     def recv_rescue_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1718,7 +1785,7 @@ class Client(Iface):
         self.recv_unrescue_server()
 
     def send_unrescue_server(self, openstack_id):
-        self._oprot.writeMessageBegin('unrescue_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("unrescue_server", TMessageType.CALL, self._seqid)
         args = unrescue_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -1727,7 +1794,7 @@ class Client(Iface):
 
     def recv_unrescue_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1742,7 +1809,24 @@ class Client(Iface):
             raise result.c
         return
 
-    def start_server(self, flavor_name, image_name, public_key, servername, metadata, volume_ids_path_new, volume_ids_path_attach, additional_owner_keys, additional_user_keys, research_environment, additional_security_group_ids, slurm_version, metadata_token, metadata_endpoint, additional_script):
+    def start_server(
+        self,
+        flavor_name,
+        image_name,
+        public_key,
+        servername,
+        metadata,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_owner_keys,
+        additional_user_keys,
+        research_environment,
+        additional_security_group_ids,
+        slurm_version,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
         """
         Parameters:
          - flavor_name: Name of the  Flavor to use.
@@ -1762,11 +1846,44 @@ class Client(Iface):
          - additional_script
 
         """
-        self.send_start_server(flavor_name, image_name, public_key, servername, metadata, volume_ids_path_new, volume_ids_path_attach, additional_owner_keys, additional_user_keys, research_environment, additional_security_group_ids, slurm_version, metadata_token, metadata_endpoint, additional_script)
+        self.send_start_server(
+            flavor_name,
+            image_name,
+            public_key,
+            servername,
+            metadata,
+            volume_ids_path_new,
+            volume_ids_path_attach,
+            additional_owner_keys,
+            additional_user_keys,
+            research_environment,
+            additional_security_group_ids,
+            slurm_version,
+            metadata_token,
+            metadata_endpoint,
+            additional_script,
+        )
         return self.recv_start_server()
 
-    def send_start_server(self, flavor_name, image_name, public_key, servername, metadata, volume_ids_path_new, volume_ids_path_attach, additional_owner_keys, additional_user_keys, research_environment, additional_security_group_ids, slurm_version, metadata_token, metadata_endpoint, additional_script):
-        self._oprot.writeMessageBegin('start_server', TMessageType.CALL, self._seqid)
+    def send_start_server(
+        self,
+        flavor_name,
+        image_name,
+        public_key,
+        servername,
+        metadata,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_owner_keys,
+        additional_user_keys,
+        research_environment,
+        additional_security_group_ids,
+        slurm_version,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
+        self._oprot.writeMessageBegin("start_server", TMessageType.CALL, self._seqid)
         args = start_server_args()
         args.flavor_name = flavor_name
         args.image_name = image_name
@@ -1789,7 +1906,7 @@ class Client(Iface):
 
     def recv_start_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1810,14 +1927,18 @@ class Client(Iface):
             raise result.f
         if result.o is not None:
             raise result.o
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "start_server failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "start_server failed: unknown result"
+        )
 
     def is_bibigrid_available(self):
         self.send_is_bibigrid_available()
         return self.recv_is_bibigrid_available()
 
     def send_is_bibigrid_available(self):
-        self._oprot.writeMessageBegin('is_bibigrid_available', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "is_bibigrid_available", TMessageType.CALL, self._seqid
+        )
         args = is_bibigrid_available_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1825,7 +1946,7 @@ class Client(Iface):
 
     def recv_is_bibigrid_available(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1836,7 +1957,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "is_bibigrid_available failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "is_bibigrid_available failed: unknown result",
+        )
 
     def is_openstack_connection_available(self):
         """
@@ -1848,7 +1972,9 @@ class Client(Iface):
         return self.recv_is_openstack_connection_available()
 
     def send_is_openstack_connection_available(self):
-        self._oprot.writeMessageBegin('is_openstack_connection_available', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "is_openstack_connection_available", TMessageType.CALL, self._seqid
+        )
         args = is_openstack_connection_available_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1856,7 +1982,7 @@ class Client(Iface):
 
     def recv_is_openstack_connection_available(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1867,14 +1993,19 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "is_openstack_connection_available failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "is_openstack_connection_available failed: unknown result",
+        )
 
     def get_health_status(self):
         self.send_get_health_status()
         return self.recv_get_health_status()
 
     def send_get_health_status(self):
-        self._oprot.writeMessageBegin('get_health_status', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_health_status", TMessageType.CALL, self._seqid
+        )
         args = get_health_status_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -1882,7 +2013,7 @@ class Client(Iface):
 
     def recv_get_health_status(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1893,7 +2024,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_health_status failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_health_status failed: unknown result",
+        )
 
     def detach_ip_from_server(self, server_id, floating_ip):
         """
@@ -1906,7 +2040,9 @@ class Client(Iface):
         self.recv_detach_ip_from_server()
 
     def send_detach_ip_from_server(self, server_id, floating_ip):
-        self._oprot.writeMessageBegin('detach_ip_from_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "detach_ip_from_server", TMessageType.CALL, self._seqid
+        )
         args = detach_ip_from_server_args()
         args.server_id = server_id
         args.floating_ip = floating_ip
@@ -1916,7 +2052,7 @@ class Client(Iface):
 
     def recv_detach_ip_from_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1929,7 +2065,22 @@ class Client(Iface):
             raise result.s
         return
 
-    def start_server_with_custom_key(self, flavor_name, image_name, servername, metadata, research_environment, volume_ids_path_new, volume_ids_path_attach, additional_security_group_ids, additional_owner_keys, additional_user_keys, metadata_token, metadata_endpoint, additional_script):
+    def start_server_with_custom_key(
+        self,
+        flavor_name,
+        image_name,
+        servername,
+        metadata,
+        research_environment,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_security_group_ids,
+        additional_owner_keys,
+        additional_user_keys,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
         """
         Start a new server with custom key for ansible.
 
@@ -1949,11 +2100,42 @@ class Client(Iface):
          - additional_script
 
         """
-        self.send_start_server_with_custom_key(flavor_name, image_name, servername, metadata, research_environment, volume_ids_path_new, volume_ids_path_attach, additional_security_group_ids, additional_owner_keys, additional_user_keys, metadata_token, metadata_endpoint, additional_script)
+        self.send_start_server_with_custom_key(
+            flavor_name,
+            image_name,
+            servername,
+            metadata,
+            research_environment,
+            volume_ids_path_new,
+            volume_ids_path_attach,
+            additional_security_group_ids,
+            additional_owner_keys,
+            additional_user_keys,
+            metadata_token,
+            metadata_endpoint,
+            additional_script,
+        )
         return self.recv_start_server_with_custom_key()
 
-    def send_start_server_with_custom_key(self, flavor_name, image_name, servername, metadata, research_environment, volume_ids_path_new, volume_ids_path_attach, additional_security_group_ids, additional_owner_keys, additional_user_keys, metadata_token, metadata_endpoint, additional_script):
-        self._oprot.writeMessageBegin('start_server_with_custom_key', TMessageType.CALL, self._seqid)
+    def send_start_server_with_custom_key(
+        self,
+        flavor_name,
+        image_name,
+        servername,
+        metadata,
+        research_environment,
+        volume_ids_path_new,
+        volume_ids_path_attach,
+        additional_security_group_ids,
+        additional_owner_keys,
+        additional_user_keys,
+        metadata_token,
+        metadata_endpoint,
+        additional_script,
+    ):
+        self._oprot.writeMessageBegin(
+            "start_server_with_custom_key", TMessageType.CALL, self._seqid
+        )
         args = start_server_with_custom_key_args()
         args.flavor_name = flavor_name
         args.image_name = image_name
@@ -1974,7 +2156,7 @@ class Client(Iface):
 
     def recv_start_server_with_custom_key(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -1995,7 +2177,10 @@ class Client(Iface):
             raise result.f
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "start_server_with_custom_key failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "start_server_with_custom_key failed: unknown result",
+        )
 
     def exist_server(self, name):
         """
@@ -2009,7 +2194,7 @@ class Client(Iface):
         return self.recv_exist_server()
 
     def send_exist_server(self, name):
-        self._oprot.writeMessageBegin('exist_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("exist_server", TMessageType.CALL, self._seqid)
         args = exist_server_args()
         args.name = name
         args.write(self._oprot)
@@ -2018,7 +2203,7 @@ class Client(Iface):
 
     def recv_exist_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2029,9 +2214,20 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "exist_server failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "exist_server failed: unknown result"
+        )
 
-    def create_and_deploy_playbook(self, public_key, openstack_id, conda_packages, research_environment_template, apt_packages, create_only_backend, base_url):
+    def create_and_deploy_playbook(
+        self,
+        public_key,
+        openstack_id,
+        conda_packages,
+        research_environment_template,
+        apt_packages,
+        create_only_backend,
+        base_url,
+    ):
         """
         Create and deploy an  ansible playbook
 
@@ -2045,11 +2241,30 @@ class Client(Iface):
          - base_url
 
         """
-        self.send_create_and_deploy_playbook(public_key, openstack_id, conda_packages, research_environment_template, apt_packages, create_only_backend, base_url)
+        self.send_create_and_deploy_playbook(
+            public_key,
+            openstack_id,
+            conda_packages,
+            research_environment_template,
+            apt_packages,
+            create_only_backend,
+            base_url,
+        )
         return self.recv_create_and_deploy_playbook()
 
-    def send_create_and_deploy_playbook(self, public_key, openstack_id, conda_packages, research_environment_template, apt_packages, create_only_backend, base_url):
-        self._oprot.writeMessageBegin('create_and_deploy_playbook', TMessageType.CALL, self._seqid)
+    def send_create_and_deploy_playbook(
+        self,
+        public_key,
+        openstack_id,
+        conda_packages,
+        research_environment_template,
+        apt_packages,
+        create_only_backend,
+        base_url,
+    ):
+        self._oprot.writeMessageBegin(
+            "create_and_deploy_playbook", TMessageType.CALL, self._seqid
+        )
         args = create_and_deploy_playbook_args()
         args.public_key = public_key
         args.openstack_id = openstack_id
@@ -2064,7 +2279,7 @@ class Client(Iface):
 
     def recv_create_and_deploy_playbook(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2077,7 +2292,10 @@ class Client(Iface):
             return result.success
         if result.s is not None:
             raise result.s
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_and_deploy_playbook failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_and_deploy_playbook failed: unknown result",
+        )
 
     def get_playbook_logs(self, openstack_id):
         """
@@ -2091,7 +2309,9 @@ class Client(Iface):
         return self.recv_get_playbook_logs()
 
     def send_get_playbook_logs(self, openstack_id):
-        self._oprot.writeMessageBegin('get_playbook_logs', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_playbook_logs", TMessageType.CALL, self._seqid
+        )
         args = get_playbook_logs_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -2100,7 +2320,7 @@ class Client(Iface):
 
     def recv_get_playbook_logs(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2113,7 +2333,10 @@ class Client(Iface):
             return result.success
         if result.p is not None:
             raise result.p
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_playbook_logs failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_playbook_logs failed: unknown result",
+        )
 
     def has_forc(self):
         """
@@ -2124,7 +2347,7 @@ class Client(Iface):
         return self.recv_has_forc()
 
     def send_has_forc(self):
-        self._oprot.writeMessageBegin('has_forc', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("has_forc", TMessageType.CALL, self._seqid)
         args = has_forc_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2132,7 +2355,7 @@ class Client(Iface):
 
     def recv_has_forc(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2143,14 +2366,18 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "has_forc failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "has_forc failed: unknown result"
+        )
 
     def get_forc_access_url(self):
         self.send_get_forc_access_url()
         return self.recv_get_forc_access_url()
 
     def send_get_forc_access_url(self):
-        self._oprot.writeMessageBegin('get_forc_access_url', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_forc_access_url", TMessageType.CALL, self._seqid
+        )
         args = get_forc_access_url_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2158,7 +2385,7 @@ class Client(Iface):
 
     def recv_get_forc_access_url(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2169,7 +2396,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_forc_access_url failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_forc_access_url failed: unknown result",
+        )
 
     def create_backend(self, owner, user_path, template, upstream_url):
         """
@@ -2186,7 +2416,7 @@ class Client(Iface):
         return self.recv_create_backend()
 
     def send_create_backend(self, owner, user_path, template, upstream_url):
-        self._oprot.writeMessageBegin('create_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("create_backend", TMessageType.CALL, self._seqid)
         args = create_backend_args()
         args.owner = owner
         args.user_path = user_path
@@ -2198,7 +2428,7 @@ class Client(Iface):
 
     def recv_create_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2213,7 +2443,10 @@ class Client(Iface):
             raise result.e
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_backend failed: unknown result",
+        )
 
     def get_backends(self):
         """
@@ -2224,7 +2457,7 @@ class Client(Iface):
         return self.recv_get_backends()
 
     def send_get_backends(self):
-        self._oprot.writeMessageBegin('get_backends', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_backends", TMessageType.CALL, self._seqid)
         args = get_backends_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2232,7 +2465,7 @@ class Client(Iface):
 
     def recv_get_backends(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2245,7 +2478,9 @@ class Client(Iface):
             return result.success
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_backends failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_backends failed: unknown result"
+        )
 
     def get_backends_by_owner(self, owner):
         """
@@ -2259,7 +2494,9 @@ class Client(Iface):
         return self.recv_get_backends_by_owner()
 
     def send_get_backends_by_owner(self, owner):
-        self._oprot.writeMessageBegin('get_backends_by_owner', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_backends_by_owner", TMessageType.CALL, self._seqid
+        )
         args = get_backends_by_owner_args()
         args.owner = owner
         args.write(self._oprot)
@@ -2268,7 +2505,7 @@ class Client(Iface):
 
     def recv_get_backends_by_owner(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2281,7 +2518,10 @@ class Client(Iface):
             return result.success
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_backends_by_owner failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_backends_by_owner failed: unknown result",
+        )
 
     def get_backends_by_template(self, template):
         """
@@ -2295,7 +2535,9 @@ class Client(Iface):
         return self.recv_get_backends_by_template()
 
     def send_get_backends_by_template(self, template):
-        self._oprot.writeMessageBegin('get_backends_by_template', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_backends_by_template", TMessageType.CALL, self._seqid
+        )
         args = get_backends_by_template_args()
         args.template = template
         args.write(self._oprot)
@@ -2304,7 +2546,7 @@ class Client(Iface):
 
     def recv_get_backends_by_template(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2317,7 +2559,10 @@ class Client(Iface):
             return result.success
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_backends_by_template failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_backends_by_template failed: unknown result",
+        )
 
     def get_backend_by_id(self, id):
         """
@@ -2331,7 +2576,9 @@ class Client(Iface):
         return self.recv_get_backend_by_id()
 
     def send_get_backend_by_id(self, id):
-        self._oprot.writeMessageBegin('get_backend_by_id', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_backend_by_id", TMessageType.CALL, self._seqid
+        )
         args = get_backend_by_id_args()
         args.id = id
         args.write(self._oprot)
@@ -2340,7 +2587,7 @@ class Client(Iface):
 
     def recv_get_backend_by_id(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2355,7 +2602,10 @@ class Client(Iface):
             raise result.b
         if result.d is not None:
             raise result.d
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_backend_by_id failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_backend_by_id failed: unknown result",
+        )
 
     def set_metadata_server_data(self, ip, metadata):
         """
@@ -2368,7 +2618,9 @@ class Client(Iface):
         self.recv_set_metadata_server_data()
 
     def send_set_metadata_server_data(self, ip, metadata):
-        self._oprot.writeMessageBegin('set_metadata_server_data', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "set_metadata_server_data", TMessageType.CALL, self._seqid
+        )
         args = set_metadata_server_data_args()
         args.ip = ip
         args.metadata = metadata
@@ -2378,7 +2630,7 @@ class Client(Iface):
 
     def recv_set_metadata_server_data(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2403,7 +2655,9 @@ class Client(Iface):
         self.recv_remove_metadata_server_data()
 
     def send_remove_metadata_server_data(self, ip):
-        self._oprot.writeMessageBegin('remove_metadata_server_data', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "remove_metadata_server_data", TMessageType.CALL, self._seqid
+        )
         args = remove_metadata_server_data_args()
         args.ip = ip
         args.write(self._oprot)
@@ -2412,7 +2666,7 @@ class Client(Iface):
 
     def recv_remove_metadata_server_data(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2432,7 +2686,9 @@ class Client(Iface):
         return self.recv_is_metadata_server_healthy()
 
     def send_is_metadata_server_healthy(self):
-        self._oprot.writeMessageBegin('is_metadata_server_healthy', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "is_metadata_server_healthy", TMessageType.CALL, self._seqid
+        )
         args = is_metadata_server_healthy_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2440,7 +2696,7 @@ class Client(Iface):
 
     def recv_is_metadata_server_healthy(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2455,7 +2711,10 @@ class Client(Iface):
             raise result.m
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "is_metadata_server_healthy failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "is_metadata_server_healthy failed: unknown result",
+        )
 
     def delete_backend(self, id):
         """
@@ -2469,7 +2728,7 @@ class Client(Iface):
         self.recv_delete_backend()
 
     def send_delete_backend(self, id):
-        self._oprot.writeMessageBegin('delete_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("delete_backend", TMessageType.CALL, self._seqid)
         args = delete_backend_args()
         args.id = id
         args.write(self._oprot)
@@ -2478,7 +2737,7 @@ class Client(Iface):
 
     def recv_delete_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2504,7 +2763,9 @@ class Client(Iface):
         return self.recv_add_user_to_backend()
 
     def send_add_user_to_backend(self, backend_id, user_id):
-        self._oprot.writeMessageBegin('add_user_to_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "add_user_to_backend", TMessageType.CALL, self._seqid
+        )
         args = add_user_to_backend_args()
         args.backend_id = backend_id
         args.user_id = user_id
@@ -2514,7 +2775,7 @@ class Client(Iface):
 
     def recv_add_user_to_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2527,7 +2788,10 @@ class Client(Iface):
             return result.success
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "add_user_to_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "add_user_to_backend failed: unknown result",
+        )
 
     def get_users_from_backend(self, backend_id):
         """
@@ -2541,7 +2805,9 @@ class Client(Iface):
         return self.recv_get_users_from_backend()
 
     def send_get_users_from_backend(self, backend_id):
-        self._oprot.writeMessageBegin('get_users_from_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_users_from_backend", TMessageType.CALL, self._seqid
+        )
         args = get_users_from_backend_args()
         args.backend_id = backend_id
         args.write(self._oprot)
@@ -2550,7 +2816,7 @@ class Client(Iface):
 
     def recv_get_users_from_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2563,7 +2829,10 @@ class Client(Iface):
             return result.success
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_users_from_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_users_from_backend failed: unknown result",
+        )
 
     def delete_user_from_backend(self, backend_id, user_id):
         """
@@ -2578,7 +2847,9 @@ class Client(Iface):
         return self.recv_delete_user_from_backend()
 
     def send_delete_user_from_backend(self, backend_id, user_id):
-        self._oprot.writeMessageBegin('delete_user_from_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "delete_user_from_backend", TMessageType.CALL, self._seqid
+        )
         args = delete_user_from_backend_args()
         args.backend_id = backend_id
         args.user_id = user_id
@@ -2588,7 +2859,7 @@ class Client(Iface):
 
     def recv_delete_user_from_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2601,7 +2872,10 @@ class Client(Iface):
             return result.success
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "delete_user_from_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "delete_user_from_backend failed: unknown result",
+        )
 
     def activate_auth_for_backend(self, backend_id):
         """
@@ -2615,7 +2889,9 @@ class Client(Iface):
         return self.recv_activate_auth_for_backend()
 
     def send_activate_auth_for_backend(self, backend_id):
-        self._oprot.writeMessageBegin('activate_auth_for_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "activate_auth_for_backend", TMessageType.CALL, self._seqid
+        )
         args = activate_auth_for_backend_args()
         args.backend_id = backend_id
         args.write(self._oprot)
@@ -2624,7 +2900,7 @@ class Client(Iface):
 
     def recv_activate_auth_for_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2637,7 +2913,10 @@ class Client(Iface):
             return result.success
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "activate_auth_for_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "activate_auth_for_backend failed: unknown result",
+        )
 
     def deactivate_auth_for_backend(self, backend_id):
         """
@@ -2651,7 +2930,9 @@ class Client(Iface):
         return self.recv_deactivate_auth_for_backend()
 
     def send_deactivate_auth_for_backend(self, backend_id):
-        self._oprot.writeMessageBegin('deactivate_auth_for_backend', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "deactivate_auth_for_backend", TMessageType.CALL, self._seqid
+        )
         args = deactivate_auth_for_backend_args()
         args.backend_id = backend_id
         args.write(self._oprot)
@@ -2660,7 +2941,7 @@ class Client(Iface):
 
     def recv_deactivate_auth_for_backend(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2673,14 +2954,19 @@ class Client(Iface):
             return result.success
         if result.b is not None:
             raise result.b
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "deactivate_auth_for_backend failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "deactivate_auth_for_backend failed: unknown result",
+        )
 
     def get_allowed_templates(self):
         self.send_get_allowed_templates()
         return self.recv_get_allowed_templates()
 
     def send_get_allowed_templates(self):
-        self._oprot.writeMessageBegin('get_allowed_templates', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_allowed_templates", TMessageType.CALL, self._seqid
+        )
         args = get_allowed_templates_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2688,7 +2974,7 @@ class Client(Iface):
 
     def recv_get_allowed_templates(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2699,7 +2985,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_allowed_templates failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_allowed_templates failed: unknown result",
+        )
 
     def get_servers(self):
         """
@@ -2711,7 +3000,7 @@ class Client(Iface):
         return self.recv_get_servers()
 
     def send_get_servers(self):
-        self._oprot.writeMessageBegin('get_servers', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_servers", TMessageType.CALL, self._seqid)
         args = get_servers_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2719,7 +3008,7 @@ class Client(Iface):
 
     def recv_get_servers(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2730,7 +3019,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_servers failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_servers failed: unknown result"
+        )
 
     def get_servers_by_ids(self, server_ids):
         """
@@ -2745,7 +3036,9 @@ class Client(Iface):
         return self.recv_get_servers_by_ids()
 
     def send_get_servers_by_ids(self, server_ids):
-        self._oprot.writeMessageBegin('get_servers_by_ids', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_servers_by_ids", TMessageType.CALL, self._seqid
+        )
         args = get_servers_by_ids_args()
         args.server_ids = server_ids
         args.write(self._oprot)
@@ -2754,7 +3047,7 @@ class Client(Iface):
 
     def recv_get_servers_by_ids(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2765,14 +3058,19 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_servers_by_ids failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_servers_by_ids failed: unknown result",
+        )
 
     def get_cluster_supported_ubuntu_os_versions(self):
         self.send_get_cluster_supported_ubuntu_os_versions()
         return self.recv_get_cluster_supported_ubuntu_os_versions()
 
     def send_get_cluster_supported_ubuntu_os_versions(self):
-        self._oprot.writeMessageBegin('get_cluster_supported_ubuntu_os_versions', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_cluster_supported_ubuntu_os_versions", TMessageType.CALL, self._seqid
+        )
         args = get_cluster_supported_ubuntu_os_versions_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -2780,7 +3078,7 @@ class Client(Iface):
 
     def recv_get_cluster_supported_ubuntu_os_versions(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2791,7 +3089,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_cluster_supported_ubuntu_os_versions failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_cluster_supported_ubuntu_os_versions failed: unknown result",
+        )
 
     def get_servers_by_bibigrid_id(self, bibigrid_id):
         """
@@ -2806,7 +3107,9 @@ class Client(Iface):
         return self.recv_get_servers_by_bibigrid_id()
 
     def send_get_servers_by_bibigrid_id(self, bibigrid_id):
-        self._oprot.writeMessageBegin('get_servers_by_bibigrid_id', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_servers_by_bibigrid_id", TMessageType.CALL, self._seqid
+        )
         args = get_servers_by_bibigrid_id_args()
         args.bibigrid_id = bibigrid_id
         args.write(self._oprot)
@@ -2815,7 +3118,7 @@ class Client(Iface):
 
     def recv_get_servers_by_bibigrid_id(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2826,7 +3129,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_servers_by_bibigrid_id failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_servers_by_bibigrid_id failed: unknown result",
+        )
 
     def get_security_group_id_by_name(self, name):
         """
@@ -2838,7 +3144,9 @@ class Client(Iface):
         return self.recv_get_security_group_id_by_name()
 
     def send_get_security_group_id_by_name(self, name):
-        self._oprot.writeMessageBegin('get_security_group_id_by_name', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_security_group_id_by_name", TMessageType.CALL, self._seqid
+        )
         args = get_security_group_id_by_name_args()
         args.name = name
         args.write(self._oprot)
@@ -2847,7 +3155,7 @@ class Client(Iface):
 
     def recv_get_security_group_id_by_name(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2860,9 +3168,14 @@ class Client(Iface):
             return result.success
         if result.s is not None:
             raise result.s
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_security_group_id_by_name failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_security_group_id_by_name failed: unknown result",
+        )
 
-    def scale_up_cluster(self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx):
+    def scale_up_cluster(
+        self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx
+    ):
         """
         Parameters:
          - cluster_id
@@ -2874,11 +3187,17 @@ class Client(Iface):
          - batch_idx
 
         """
-        self.send_scale_up_cluster(cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx)
+        self.send_scale_up_cluster(
+            cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx
+        )
         return self.recv_scale_up_cluster()
 
-    def send_scale_up_cluster(self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx):
-        self._oprot.writeMessageBegin('scale_up_cluster', TMessageType.CALL, self._seqid)
+    def send_scale_up_cluster(
+        self, cluster_id, image_name, flavor_name, count, names, start_idx, batch_idx
+    ):
+        self._oprot.writeMessageBegin(
+            "scale_up_cluster", TMessageType.CALL, self._seqid
+        )
         args = scale_up_cluster_args()
         args.cluster_id = cluster_id
         args.image_name = image_name
@@ -2893,7 +3212,7 @@ class Client(Iface):
 
     def recv_scale_up_cluster(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2904,9 +3223,23 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "scale_up_cluster failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "scale_up_cluster failed: unknown result",
+        )
 
-    def add_cluster_machine(self, cluster_id, cluster_user, cluster_group_id, image_name, flavor_name, name, key_name, batch_idx, worker_idx):
+    def add_cluster_machine(
+        self,
+        cluster_id,
+        cluster_user,
+        cluster_group_id,
+        image_name,
+        flavor_name,
+        name,
+        key_name,
+        batch_idx,
+        worker_idx,
+    ):
         """
         Parameters:
          - cluster_id
@@ -2920,11 +3253,34 @@ class Client(Iface):
          - worker_idx
 
         """
-        self.send_add_cluster_machine(cluster_id, cluster_user, cluster_group_id, image_name, flavor_name, name, key_name, batch_idx, worker_idx)
+        self.send_add_cluster_machine(
+            cluster_id,
+            cluster_user,
+            cluster_group_id,
+            image_name,
+            flavor_name,
+            name,
+            key_name,
+            batch_idx,
+            worker_idx,
+        )
         return self.recv_add_cluster_machine()
 
-    def send_add_cluster_machine(self, cluster_id, cluster_user, cluster_group_id, image_name, flavor_name, name, key_name, batch_idx, worker_idx):
-        self._oprot.writeMessageBegin('add_cluster_machine', TMessageType.CALL, self._seqid)
+    def send_add_cluster_machine(
+        self,
+        cluster_id,
+        cluster_user,
+        cluster_group_id,
+        image_name,
+        flavor_name,
+        name,
+        key_name,
+        batch_idx,
+        worker_idx,
+    ):
+        self._oprot.writeMessageBegin(
+            "add_cluster_machine", TMessageType.CALL, self._seqid
+        )
         args = add_cluster_machine_args()
         args.cluster_id = cluster_id
         args.cluster_user = cluster_user
@@ -2941,7 +3297,7 @@ class Client(Iface):
 
     def recv_add_cluster_machine(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2952,7 +3308,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "add_cluster_machine failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "add_cluster_machine failed: unknown result",
+        )
 
     def get_cluster_info(self, cluster_id):
         """
@@ -2964,7 +3323,9 @@ class Client(Iface):
         return self.recv_get_cluster_info()
 
     def send_get_cluster_info(self, cluster_id):
-        self._oprot.writeMessageBegin('get_cluster_info', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_cluster_info", TMessageType.CALL, self._seqid
+        )
         args = get_cluster_info_args()
         args.cluster_id = cluster_id
         args.write(self._oprot)
@@ -2973,7 +3334,7 @@ class Client(Iface):
 
     def recv_get_cluster_info(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -2986,7 +3347,10 @@ class Client(Iface):
             return result.success
         if result.c is not None:
             raise result.c
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_cluster_info failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_cluster_info failed: unknown result",
+        )
 
     def get_cluster_log(self, cluster_id):
         """
@@ -2998,7 +3362,7 @@ class Client(Iface):
         return self.recv_get_cluster_log()
 
     def send_get_cluster_log(self, cluster_id):
-        self._oprot.writeMessageBegin('get_cluster_log', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_cluster_log", TMessageType.CALL, self._seqid)
         args = get_cluster_log_args()
         args.cluster_id = cluster_id
         args.write(self._oprot)
@@ -3007,7 +3371,7 @@ class Client(Iface):
 
     def recv_get_cluster_log(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3020,7 +3384,10 @@ class Client(Iface):
             return result.success
         if result.c is not None:
             raise result.c
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_cluster_log failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_cluster_log failed: unknown result",
+        )
 
     def get_cluster_state(self, cluster_id):
         """
@@ -3032,7 +3399,9 @@ class Client(Iface):
         return self.recv_get_cluster_state()
 
     def send_get_cluster_state(self, cluster_id):
-        self._oprot.writeMessageBegin('get_cluster_state', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_cluster_state", TMessageType.CALL, self._seqid
+        )
         args = get_cluster_state_args()
         args.cluster_id = cluster_id
         args.write(self._oprot)
@@ -3041,7 +3410,7 @@ class Client(Iface):
 
     def recv_get_cluster_state(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3054,7 +3423,10 @@ class Client(Iface):
             return result.success
         if result.c is not None:
             raise result.c
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_cluster_state failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_cluster_state failed: unknown result",
+        )
 
     def get_keypair_public_key_by_name(self, key_name):
         """
@@ -3066,7 +3438,9 @@ class Client(Iface):
         return self.recv_get_keypair_public_key_by_name()
 
     def send_get_keypair_public_key_by_name(self, key_name):
-        self._oprot.writeMessageBegin('get_keypair_public_key_by_name', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_keypair_public_key_by_name", TMessageType.CALL, self._seqid
+        )
         args = get_keypair_public_key_by_name_args()
         args.key_name = key_name
         args.write(self._oprot)
@@ -3075,7 +3449,7 @@ class Client(Iface):
 
     def recv_get_keypair_public_key_by_name(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3086,7 +3460,10 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_keypair_public_key_by_name failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_keypair_public_key_by_name failed: unknown result",
+        )
 
     def delete_keypair(self, key_name):
         """
@@ -3098,7 +3475,7 @@ class Client(Iface):
         self.recv_delete_keypair()
 
     def send_delete_keypair(self, key_name):
-        self._oprot.writeMessageBegin('delete_keypair', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("delete_keypair", TMessageType.CALL, self._seqid)
         args = delete_keypair_args()
         args.key_name = key_name
         args.write(self._oprot)
@@ -3107,7 +3484,7 @@ class Client(Iface):
 
     def recv_delete_keypair(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3128,7 +3505,9 @@ class Client(Iface):
         self.recv_add_default_security_groups_to_server()
 
     def send_add_default_security_groups_to_server(self, openstack_id):
-        self._oprot.writeMessageBegin('add_default_security_groups_to_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "add_default_security_groups_to_server", TMessageType.CALL, self._seqid
+        )
         args = add_default_security_groups_to_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3137,7 +3516,7 @@ class Client(Iface):
 
     def recv_add_default_security_groups_to_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3160,7 +3539,9 @@ class Client(Iface):
         return self.recv_get_server_console()
 
     def send_get_server_console(self, openstack_id):
-        self._oprot.writeMessageBegin('get_server_console', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_server_console", TMessageType.CALL, self._seqid
+        )
         args = get_server_console_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3169,7 +3550,7 @@ class Client(Iface):
 
     def recv_get_server_console(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3182,7 +3563,10 @@ class Client(Iface):
             return result.success
         if result.e is not None:
             raise result.e
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_server_console failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_server_console failed: unknown result",
+        )
 
     def get_server(self, openstack_id, no_connection):
         """
@@ -3198,7 +3582,7 @@ class Client(Iface):
         return self.recv_get_server()
 
     def send_get_server(self, openstack_id, no_connection):
-        self._oprot.writeMessageBegin('get_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_server", TMessageType.CALL, self._seqid)
         args = get_server_args()
         args.openstack_id = openstack_id
         args.no_connection = no_connection
@@ -3208,7 +3592,7 @@ class Client(Iface):
 
     def recv_get_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3221,7 +3605,9 @@ class Client(Iface):
             return result.success
         if result.e is not None:
             raise result.e
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_server failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_server failed: unknown result"
+        )
 
     def get_server_by_unique_name(self, unique_name, no_connection):
         """
@@ -3234,7 +3620,9 @@ class Client(Iface):
         return self.recv_get_server_by_unique_name()
 
     def send_get_server_by_unique_name(self, unique_name, no_connection):
-        self._oprot.writeMessageBegin('get_server_by_unique_name', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_server_by_unique_name", TMessageType.CALL, self._seqid
+        )
         args = get_server_by_unique_name_args()
         args.unique_name = unique_name
         args.no_connection = no_connection
@@ -3244,7 +3632,7 @@ class Client(Iface):
 
     def recv_get_server_by_unique_name(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3257,7 +3645,10 @@ class Client(Iface):
             return result.success
         if result.e is not None:
             raise result.e
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_server_by_unique_name failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_server_by_unique_name failed: unknown result",
+        )
 
     def stop_server(self, openstack_id):
         """
@@ -3272,7 +3663,7 @@ class Client(Iface):
         self.recv_stop_server()
 
     def send_stop_server(self, openstack_id):
-        self._oprot.writeMessageBegin('stop_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("stop_server", TMessageType.CALL, self._seqid)
         args = stop_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3281,7 +3672,7 @@ class Client(Iface):
 
     def recv_stop_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3313,8 +3704,10 @@ class Client(Iface):
         self.send_create_snapshot(openstack_id, name, username, base_tags, description)
         return self.recv_create_snapshot()
 
-    def send_create_snapshot(self, openstack_id, name, username, base_tags, description):
-        self._oprot.writeMessageBegin('create_snapshot', TMessageType.CALL, self._seqid)
+    def send_create_snapshot(
+        self, openstack_id, name, username, base_tags, description
+    ):
+        self._oprot.writeMessageBegin("create_snapshot", TMessageType.CALL, self._seqid)
         args = create_snapshot_args()
         args.openstack_id = openstack_id
         args.name = name
@@ -3327,7 +3720,7 @@ class Client(Iface):
 
     def recv_create_snapshot(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3342,7 +3735,10 @@ class Client(Iface):
             raise result.e
         if result.c is not None:
             raise result.c
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_snapshot failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_snapshot failed: unknown result",
+        )
 
     def get_limits(self):
         """
@@ -3356,7 +3752,7 @@ class Client(Iface):
         return self.recv_get_limits()
 
     def send_get_limits(self):
-        self._oprot.writeMessageBegin('get_limits', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("get_limits", TMessageType.CALL, self._seqid)
         args = get_limits_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -3364,7 +3760,7 @@ class Client(Iface):
 
     def recv_get_limits(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3375,7 +3771,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_limits failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "get_limits failed: unknown result"
+        )
 
     def get_flavor_resources(self):
         """
@@ -3387,7 +3785,9 @@ class Client(Iface):
         return self.recv_get_flavor_resources()
 
     def send_get_flavor_resources(self):
-        self._oprot.writeMessageBegin('get_flavor_resources', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_flavor_resources", TMessageType.CALL, self._seqid
+        )
         args = get_flavor_resources_args()
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
@@ -3395,7 +3795,7 @@ class Client(Iface):
 
     def recv_get_flavor_resources(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3406,9 +3806,23 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_flavor_resources failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_flavor_resources failed: unknown result",
+        )
 
-    def start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
+    def start_cluster(
+        self,
+        public_keys,
+        master_instance,
+        worker_instances,
+        metadata,
+        metadata_token,
+        metadata_endpoint,
+        cluster_name,
+        pulsar_broker,
+        is_pulsar,
+    ):
         """
         Parameters:
          - public_keys
@@ -3418,13 +3832,36 @@ class Client(Iface):
          - metadata_token
          - metadata_endpoint
          - cluster_name
+         - pulsar_broker
+         - is_pulsar
 
         """
-        self.send_start_cluster(public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name)
+        self.send_start_cluster(
+            public_keys,
+            master_instance,
+            worker_instances,
+            metadata,
+            metadata_token,
+            metadata_endpoint,
+            cluster_name,
+            pulsar_broker,
+            is_pulsar,
+        )
         return self.recv_start_cluster()
 
-    def send_start_cluster(self, public_keys, master_instance, worker_instances, metadata, metadata_token, metadata_endpoint, cluster_name):
-        self._oprot.writeMessageBegin('start_cluster', TMessageType.CALL, self._seqid)
+    def send_start_cluster(
+        self,
+        public_keys,
+        master_instance,
+        worker_instances,
+        metadata,
+        metadata_token,
+        metadata_endpoint,
+        cluster_name,
+        pulsar_broker,
+        is_pulsar,
+    ):
+        self._oprot.writeMessageBegin("start_cluster", TMessageType.CALL, self._seqid)
         args = start_cluster_args()
         args.public_keys = public_keys
         args.master_instance = master_instance
@@ -3433,13 +3870,15 @@ class Client(Iface):
         args.metadata_token = metadata_token
         args.metadata_endpoint = metadata_endpoint
         args.cluster_name = cluster_name
+        args.pulsar_broker = pulsar_broker
+        args.is_pulsar = is_pulsar
         args.write(self._oprot)
         self._oprot.writeMessageEnd()
         self._oprot.trans.flush()
 
     def recv_start_cluster(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3450,7 +3889,9 @@ class Client(Iface):
         iprot.readMessageEnd()
         if result.success is not None:
             return result.success
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "start_cluster failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "start_cluster failed: unknown result"
+        )
 
     def terminate_cluster(self, cluster_id):
         """
@@ -3462,7 +3903,9 @@ class Client(Iface):
         self.recv_terminate_cluster()
 
     def send_terminate_cluster(self, cluster_id):
-        self._oprot.writeMessageBegin('terminate_cluster', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "terminate_cluster", TMessageType.CALL, self._seqid
+        )
         args = terminate_cluster_args()
         args.cluster_id = cluster_id
         args.write(self._oprot)
@@ -3471,7 +3914,7 @@ class Client(Iface):
 
     def recv_terminate_cluster(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3497,7 +3940,7 @@ class Client(Iface):
         self.recv_delete_image()
 
     def send_delete_image(self, image_id):
-        self._oprot.writeMessageBegin('delete_image', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("delete_image", TMessageType.CALL, self._seqid)
         args = delete_image_args()
         args.image_id = image_id
         args.write(self._oprot)
@@ -3506,7 +3949,7 @@ class Client(Iface):
 
     def recv_delete_image(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3532,7 +3975,7 @@ class Client(Iface):
         self.recv_detach_volume()
 
     def send_detach_volume(self, volume_id, server_id):
-        self._oprot.writeMessageBegin('detach_volume', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("detach_volume", TMessageType.CALL, self._seqid)
         args = detach_volume_args()
         args.volume_id = volume_id
         args.server_id = server_id
@@ -3542,7 +3985,7 @@ class Client(Iface):
 
     def recv_detach_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3571,7 +4014,7 @@ class Client(Iface):
         self.recv_delete_volume()
 
     def send_delete_volume(self, volume_id):
-        self._oprot.writeMessageBegin('delete_volume', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("delete_volume", TMessageType.CALL, self._seqid)
         args = delete_volume_args()
         args.volume_id = volume_id
         args.write(self._oprot)
@@ -3580,7 +4023,7 @@ class Client(Iface):
 
     def recv_delete_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3609,7 +4052,9 @@ class Client(Iface):
         return self.recv_attach_volume_to_server()
 
     def send_attach_volume_to_server(self, openstack_id, volume_id):
-        self._oprot.writeMessageBegin('attach_volume_to_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "attach_volume_to_server", TMessageType.CALL, self._seqid
+        )
         args = attach_volume_to_server_args()
         args.openstack_id = openstack_id
         args.volume_id = volume_id
@@ -3619,7 +4064,7 @@ class Client(Iface):
 
     def recv_attach_volume_to_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3634,7 +4079,10 @@ class Client(Iface):
             raise result.e
         if result.c is not None:
             raise result.c
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "attach_volume_to_server failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "attach_volume_to_server failed: unknown result",
+        )
 
     def resume_server(self, openstack_id):
         """
@@ -3648,7 +4096,7 @@ class Client(Iface):
         self.recv_resume_server()
 
     def send_resume_server(self, openstack_id):
-        self._oprot.writeMessageBegin('resume_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("resume_server", TMessageType.CALL, self._seqid)
         args = resume_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3657,7 +4105,7 @@ class Client(Iface):
 
     def recv_resume_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3686,7 +4134,7 @@ class Client(Iface):
         return self.recv_create_volume()
 
     def send_create_volume(self, volume_name, volume_storage, metadata):
-        self._oprot.writeMessageBegin('create_volume', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin("create_volume", TMessageType.CALL, self._seqid)
         args = create_volume_args()
         args.volume_name = volume_name
         args.volume_storage = volume_storage
@@ -3697,7 +4145,7 @@ class Client(Iface):
 
     def recv_create_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3712,7 +4160,9 @@ class Client(Iface):
             raise result.r
         if result.n is not None:
             raise result.n
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_volume failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT, "create_volume failed: unknown result"
+        )
 
     def create_volume_by_source_volume(self, volume_name, metadata, source_volume_id):
         """
@@ -3724,11 +4174,17 @@ class Client(Iface):
          - source_volume_id: ID of source volume
 
         """
-        self.send_create_volume_by_source_volume(volume_name, metadata, source_volume_id)
+        self.send_create_volume_by_source_volume(
+            volume_name, metadata, source_volume_id
+        )
         return self.recv_create_volume_by_source_volume()
 
-    def send_create_volume_by_source_volume(self, volume_name, metadata, source_volume_id):
-        self._oprot.writeMessageBegin('create_volume_by_source_volume', TMessageType.CALL, self._seqid)
+    def send_create_volume_by_source_volume(
+        self, volume_name, metadata, source_volume_id
+    ):
+        self._oprot.writeMessageBegin(
+            "create_volume_by_source_volume", TMessageType.CALL, self._seqid
+        )
         args = create_volume_by_source_volume_args()
         args.volume_name = volume_name
         args.metadata = metadata
@@ -3739,7 +4195,7 @@ class Client(Iface):
 
     def recv_create_volume_by_source_volume(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3754,7 +4210,10 @@ class Client(Iface):
             raise result.r
         if result.n is not None:
             raise result.n
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_volume_by_source_volume failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_volume_by_source_volume failed: unknown result",
+        )
 
     def create_volume_by_volume_snap(self, volume_name, metadata, volume_snap_id):
         """
@@ -3770,7 +4229,9 @@ class Client(Iface):
         return self.recv_create_volume_by_volume_snap()
 
     def send_create_volume_by_volume_snap(self, volume_name, metadata, volume_snap_id):
-        self._oprot.writeMessageBegin('create_volume_by_volume_snap', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "create_volume_by_volume_snap", TMessageType.CALL, self._seqid
+        )
         args = create_volume_by_volume_snap_args()
         args.volume_name = volume_name
         args.metadata = metadata
@@ -3781,7 +4242,7 @@ class Client(Iface):
 
     def recv_create_volume_by_volume_snap(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3796,7 +4257,10 @@ class Client(Iface):
             raise result.r
         if result.n is not None:
             raise result.n
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_volume_by_volume_snap failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_volume_by_volume_snap failed: unknown result",
+        )
 
     def create_volume_snapshot(self, volume_id, name, description):
         """
@@ -3813,7 +4277,9 @@ class Client(Iface):
         return self.recv_create_volume_snapshot()
 
     def send_create_volume_snapshot(self, volume_id, name, description):
-        self._oprot.writeMessageBegin('create_volume_snapshot', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "create_volume_snapshot", TMessageType.CALL, self._seqid
+        )
         args = create_volume_snapshot_args()
         args.volume_id = volume_id
         args.name = name
@@ -3824,7 +4290,7 @@ class Client(Iface):
 
     def recv_create_volume_snapshot(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3839,7 +4305,10 @@ class Client(Iface):
             raise result.e
         if result.r is not None:
             raise result.r
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "create_volume_snapshot failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "create_volume_snapshot failed: unknown result",
+        )
 
     def get_volume_snapshot(self, name_or_id):
         """
@@ -3854,7 +4323,9 @@ class Client(Iface):
         return self.recv_get_volume_snapshot()
 
     def send_get_volume_snapshot(self, name_or_id):
-        self._oprot.writeMessageBegin('get_volume_snapshot', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "get_volume_snapshot", TMessageType.CALL, self._seqid
+        )
         args = get_volume_snapshot_args()
         args.name_or_id = name_or_id
         args.write(self._oprot)
@@ -3863,7 +4334,7 @@ class Client(Iface):
 
     def recv_get_volume_snapshot(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3876,7 +4347,10 @@ class Client(Iface):
             return result.success
         if result.r is not None:
             raise result.r
-        raise TApplicationException(TApplicationException.MISSING_RESULT, "get_volume_snapshot failed: unknown result")
+        raise TApplicationException(
+            TApplicationException.MISSING_RESULT,
+            "get_volume_snapshot failed: unknown result",
+        )
 
     def delete_volume_snapshot(self, snapshot_id):
         """
@@ -3890,7 +4364,9 @@ class Client(Iface):
         self.recv_delete_volume_snapshot()
 
     def send_delete_volume_snapshot(self, snapshot_id):
-        self._oprot.writeMessageBegin('delete_volume_snapshot', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "delete_volume_snapshot", TMessageType.CALL, self._seqid
+        )
         args = delete_volume_snapshot_args()
         args.snapshot_id = snapshot_id
         args.write(self._oprot)
@@ -3899,7 +4375,7 @@ class Client(Iface):
 
     def recv_delete_volume_snapshot(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3926,7 +4402,9 @@ class Client(Iface):
         self.recv_reboot_hard_server()
 
     def send_reboot_hard_server(self, openstack_id):
-        self._oprot.writeMessageBegin('reboot_hard_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "reboot_hard_server", TMessageType.CALL, self._seqid
+        )
         args = reboot_hard_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3935,7 +4413,7 @@ class Client(Iface):
 
     def recv_reboot_hard_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3962,7 +4440,9 @@ class Client(Iface):
         self.recv_reboot_soft_server()
 
     def send_reboot_soft_server(self, openstack_id):
-        self._oprot.writeMessageBegin('reboot_soft_server', TMessageType.CALL, self._seqid)
+        self._oprot.writeMessageBegin(
+            "reboot_soft_server", TMessageType.CALL, self._seqid
+        )
         args = reboot_soft_server_args()
         args.openstack_id = openstack_id
         args.write(self._oprot)
@@ -3971,7 +4451,7 @@ class Client(Iface):
 
     def recv_reboot_soft_server(self):
         iprot = self._iprot
-        (fname, mtype, rseqid) = iprot.readMessageBegin()
+        fname, mtype, rseqid = iprot.readMessageBegin()
         if mtype == TMessageType.EXCEPTION:
             x = TApplicationException()
             x.read(iprot)
@@ -3994,14 +4474,26 @@ class Processor(Iface, TProcessor):
         self._processMap["is_version"] = Processor.process_is_version
         self._processMap["get_client_version"] = Processor.process_get_client_version
         self._processMap["get_gateway_ip"] = Processor.process_get_gateway_ip
-        self._processMap["get_calculation_values"] = Processor.process_get_calculation_values
+        self._processMap["get_calculation_values"] = (
+            Processor.process_get_calculation_values
+        )
         self._processMap["import_keypair"] = Processor.process_import_keypair
         self._processMap["get_vm_ports"] = Processor.process_get_vm_ports
-        self._processMap["add_udp_security_group"] = Processor.process_add_udp_security_group
-        self._processMap["add_research_environment_security_group"] = Processor.process_add_research_environment_security_group
-        self._processMap["add_security_group_to_server"] = Processor.process_add_security_group_to_server
-        self._processMap["add_project_security_group_to_server"] = Processor.process_add_project_security_group_to_server
-        self._processMap["add_metadata_to_server"] = Processor.process_add_metadata_to_server
+        self._processMap["add_udp_security_group"] = (
+            Processor.process_add_udp_security_group
+        )
+        self._processMap["add_research_environment_security_group"] = (
+            Processor.process_add_research_environment_security_group
+        )
+        self._processMap["add_security_group_to_server"] = (
+            Processor.process_add_security_group_to_server
+        )
+        self._processMap["add_project_security_group_to_server"] = (
+            Processor.process_add_project_security_group_to_server
+        )
+        self._processMap["add_metadata_to_server"] = (
+            Processor.process_add_metadata_to_server
+        )
         self._processMap["get_flavors"] = Processor.process_get_flavors
         self._processMap["get_images"] = Processor.process_get_images
         self._processMap["get_public_images"] = Processor.process_get_public_images
@@ -4010,71 +4502,131 @@ class Processor(Iface, TProcessor):
         self._processMap["get_volume"] = Processor.process_get_volume
         self._processMap["get_volumes_by_ids"] = Processor.process_get_volumes_by_ids
         self._processMap["resize_volume"] = Processor.process_resize_volume
-        self._processMap["open_port_range_for_vm_in_project"] = Processor.process_open_port_range_for_vm_in_project
-        self._processMap["delete_security_group_rule"] = Processor.process_delete_security_group_rule
-        self._processMap["remove_security_groups_from_server"] = Processor.process_remove_security_groups_from_server
+        self._processMap["open_port_range_for_vm_in_project"] = (
+            Processor.process_open_port_range_for_vm_in_project
+        )
+        self._processMap["delete_security_group_rule"] = (
+            Processor.process_delete_security_group_rule
+        )
+        self._processMap["remove_security_groups_from_server"] = (
+            Processor.process_remove_security_groups_from_server
+        )
         self._processMap["delete_server"] = Processor.process_delete_server
         self._processMap["rescue_server"] = Processor.process_rescue_server
         self._processMap["unrescue_server"] = Processor.process_unrescue_server
         self._processMap["start_server"] = Processor.process_start_server
-        self._processMap["is_bibigrid_available"] = Processor.process_is_bibigrid_available
-        self._processMap["is_openstack_connection_available"] = Processor.process_is_openstack_connection_available
+        self._processMap["is_bibigrid_available"] = (
+            Processor.process_is_bibigrid_available
+        )
+        self._processMap["is_openstack_connection_available"] = (
+            Processor.process_is_openstack_connection_available
+        )
         self._processMap["get_health_status"] = Processor.process_get_health_status
-        self._processMap["detach_ip_from_server"] = Processor.process_detach_ip_from_server
-        self._processMap["start_server_with_custom_key"] = Processor.process_start_server_with_custom_key
+        self._processMap["detach_ip_from_server"] = (
+            Processor.process_detach_ip_from_server
+        )
+        self._processMap["start_server_with_custom_key"] = (
+            Processor.process_start_server_with_custom_key
+        )
         self._processMap["exist_server"] = Processor.process_exist_server
-        self._processMap["create_and_deploy_playbook"] = Processor.process_create_and_deploy_playbook
+        self._processMap["create_and_deploy_playbook"] = (
+            Processor.process_create_and_deploy_playbook
+        )
         self._processMap["get_playbook_logs"] = Processor.process_get_playbook_logs
         self._processMap["has_forc"] = Processor.process_has_forc
         self._processMap["get_forc_access_url"] = Processor.process_get_forc_access_url
         self._processMap["create_backend"] = Processor.process_create_backend
         self._processMap["get_backends"] = Processor.process_get_backends
-        self._processMap["get_backends_by_owner"] = Processor.process_get_backends_by_owner
-        self._processMap["get_backends_by_template"] = Processor.process_get_backends_by_template
+        self._processMap["get_backends_by_owner"] = (
+            Processor.process_get_backends_by_owner
+        )
+        self._processMap["get_backends_by_template"] = (
+            Processor.process_get_backends_by_template
+        )
         self._processMap["get_backend_by_id"] = Processor.process_get_backend_by_id
-        self._processMap["set_metadata_server_data"] = Processor.process_set_metadata_server_data
-        self._processMap["remove_metadata_server_data"] = Processor.process_remove_metadata_server_data
-        self._processMap["is_metadata_server_healthy"] = Processor.process_is_metadata_server_healthy
+        self._processMap["set_metadata_server_data"] = (
+            Processor.process_set_metadata_server_data
+        )
+        self._processMap["remove_metadata_server_data"] = (
+            Processor.process_remove_metadata_server_data
+        )
+        self._processMap["is_metadata_server_healthy"] = (
+            Processor.process_is_metadata_server_healthy
+        )
         self._processMap["delete_backend"] = Processor.process_delete_backend
         self._processMap["add_user_to_backend"] = Processor.process_add_user_to_backend
-        self._processMap["get_users_from_backend"] = Processor.process_get_users_from_backend
-        self._processMap["delete_user_from_backend"] = Processor.process_delete_user_from_backend
-        self._processMap["activate_auth_for_backend"] = Processor.process_activate_auth_for_backend
-        self._processMap["deactivate_auth_for_backend"] = Processor.process_deactivate_auth_for_backend
-        self._processMap["get_allowed_templates"] = Processor.process_get_allowed_templates
+        self._processMap["get_users_from_backend"] = (
+            Processor.process_get_users_from_backend
+        )
+        self._processMap["delete_user_from_backend"] = (
+            Processor.process_delete_user_from_backend
+        )
+        self._processMap["activate_auth_for_backend"] = (
+            Processor.process_activate_auth_for_backend
+        )
+        self._processMap["deactivate_auth_for_backend"] = (
+            Processor.process_deactivate_auth_for_backend
+        )
+        self._processMap["get_allowed_templates"] = (
+            Processor.process_get_allowed_templates
+        )
         self._processMap["get_servers"] = Processor.process_get_servers
         self._processMap["get_servers_by_ids"] = Processor.process_get_servers_by_ids
-        self._processMap["get_cluster_supported_ubuntu_os_versions"] = Processor.process_get_cluster_supported_ubuntu_os_versions
-        self._processMap["get_servers_by_bibigrid_id"] = Processor.process_get_servers_by_bibigrid_id
-        self._processMap["get_security_group_id_by_name"] = Processor.process_get_security_group_id_by_name
+        self._processMap["get_cluster_supported_ubuntu_os_versions"] = (
+            Processor.process_get_cluster_supported_ubuntu_os_versions
+        )
+        self._processMap["get_servers_by_bibigrid_id"] = (
+            Processor.process_get_servers_by_bibigrid_id
+        )
+        self._processMap["get_security_group_id_by_name"] = (
+            Processor.process_get_security_group_id_by_name
+        )
         self._processMap["scale_up_cluster"] = Processor.process_scale_up_cluster
         self._processMap["add_cluster_machine"] = Processor.process_add_cluster_machine
         self._processMap["get_cluster_info"] = Processor.process_get_cluster_info
         self._processMap["get_cluster_log"] = Processor.process_get_cluster_log
         self._processMap["get_cluster_state"] = Processor.process_get_cluster_state
-        self._processMap["get_keypair_public_key_by_name"] = Processor.process_get_keypair_public_key_by_name
+        self._processMap["get_keypair_public_key_by_name"] = (
+            Processor.process_get_keypair_public_key_by_name
+        )
         self._processMap["delete_keypair"] = Processor.process_delete_keypair
-        self._processMap["add_default_security_groups_to_server"] = Processor.process_add_default_security_groups_to_server
+        self._processMap["add_default_security_groups_to_server"] = (
+            Processor.process_add_default_security_groups_to_server
+        )
         self._processMap["get_server_console"] = Processor.process_get_server_console
         self._processMap["get_server"] = Processor.process_get_server
-        self._processMap["get_server_by_unique_name"] = Processor.process_get_server_by_unique_name
+        self._processMap["get_server_by_unique_name"] = (
+            Processor.process_get_server_by_unique_name
+        )
         self._processMap["stop_server"] = Processor.process_stop_server
         self._processMap["create_snapshot"] = Processor.process_create_snapshot
         self._processMap["get_limits"] = Processor.process_get_limits
-        self._processMap["get_flavor_resources"] = Processor.process_get_flavor_resources
+        self._processMap["get_flavor_resources"] = (
+            Processor.process_get_flavor_resources
+        )
         self._processMap["start_cluster"] = Processor.process_start_cluster
         self._processMap["terminate_cluster"] = Processor.process_terminate_cluster
         self._processMap["delete_image"] = Processor.process_delete_image
         self._processMap["detach_volume"] = Processor.process_detach_volume
         self._processMap["delete_volume"] = Processor.process_delete_volume
-        self._processMap["attach_volume_to_server"] = Processor.process_attach_volume_to_server
+        self._processMap["attach_volume_to_server"] = (
+            Processor.process_attach_volume_to_server
+        )
         self._processMap["resume_server"] = Processor.process_resume_server
         self._processMap["create_volume"] = Processor.process_create_volume
-        self._processMap["create_volume_by_source_volume"] = Processor.process_create_volume_by_source_volume
-        self._processMap["create_volume_by_volume_snap"] = Processor.process_create_volume_by_volume_snap
-        self._processMap["create_volume_snapshot"] = Processor.process_create_volume_snapshot
+        self._processMap["create_volume_by_source_volume"] = (
+            Processor.process_create_volume_by_source_volume
+        )
+        self._processMap["create_volume_by_volume_snap"] = (
+            Processor.process_create_volume_by_volume_snap
+        )
+        self._processMap["create_volume_snapshot"] = (
+            Processor.process_create_volume_snapshot
+        )
         self._processMap["get_volume_snapshot"] = Processor.process_get_volume_snapshot
-        self._processMap["delete_volume_snapshot"] = Processor.process_delete_volume_snapshot
+        self._processMap["delete_volume_snapshot"] = (
+            Processor.process_delete_volume_snapshot
+        )
         self._processMap["reboot_hard_server"] = Processor.process_reboot_hard_server
         self._processMap["reboot_soft_server"] = Processor.process_reboot_soft_server
         self._on_message_begin = None
@@ -4083,13 +4635,15 @@ class Processor(Iface, TProcessor):
         self._on_message_begin = func
 
     def process(self, iprot, oprot):
-        (name, type, seqid) = iprot.readMessageBegin()
+        name, type, seqid = iprot.readMessageBegin()
         if self._on_message_begin:
             self._on_message_begin(name, type, seqid)
         if name not in self._processMap:
             iprot.skip(TType.STRUCT)
             iprot.readMessageEnd()
-            x = TApplicationException(TApplicationException.UNKNOWN_METHOD, 'Unknown function %s' % (name))
+            x = TApplicationException(
+                TApplicationException.UNKNOWN_METHOD, "Unknown function %s" % (name)
+            )
             oprot.writeMessageBegin(name, TMessageType.EXCEPTION, seqid)
             x.write(oprot)
             oprot.writeMessageEnd()
@@ -4110,13 +4664,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("is_version", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4133,13 +4689,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_client_version", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4156,13 +4714,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_gateway_ip", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4179,13 +4739,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_calculation_values", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4202,13 +4764,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("import_keypair", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4228,13 +4792,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_vm_ports", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4257,13 +4823,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_udp_security_group", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4275,7 +4843,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = add_research_environment_security_group_result()
         try:
-            self._handler.add_research_environment_security_group(args.server_id, args.security_group_name)
+            self._handler.add_research_environment_security_group(
+                args.server_id, args.security_group_name
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4286,14 +4856,18 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
-        oprot.writeMessageBegin("add_research_environment_security_group", msg_type, seqid)
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
+        oprot.writeMessageBegin(
+            "add_research_environment_security_group", msg_type, seqid
+        )
         result.write(oprot)
         oprot.writeMessageEnd()
         oprot.trans.flush()
@@ -4304,7 +4878,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = add_security_group_to_server_result()
         try:
-            self._handler.add_security_group_to_server(args.server_id, args.security_group_id)
+            self._handler.add_security_group_to_server(
+                args.server_id, args.security_group_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4315,13 +4891,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_security_group_to_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4333,7 +4911,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = add_project_security_group_to_server_result()
         try:
-            self._handler.add_project_security_group_to_server(args.server_id, args.project_name, args.project_id)
+            self._handler.add_project_security_group_to_server(
+                args.server_id, args.project_name, args.project_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4344,13 +4924,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_project_security_group_to_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4373,13 +4955,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_metadata_to_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4396,13 +4980,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_flavors", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4419,13 +5005,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_images", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4442,13 +5030,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_public_images", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4465,13 +5055,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_private_images", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4483,7 +5075,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = get_image_result()
         try:
-            result.success = self._handler.get_image(args.openstack_id, args.ignore_not_active)
+            result.success = self._handler.get_image(
+                args.openstack_id, args.ignore_not_active
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4491,13 +5085,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.i = i
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_image", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4517,13 +5113,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.v = v
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4540,13 +5138,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_volumes_by_ids", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4566,13 +5166,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.v = v
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("resize_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4584,7 +5186,13 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = open_port_range_for_vm_in_project_result()
         try:
-            result.success = self._handler.open_port_range_for_vm_in_project(args.range_start, args.range_stop, args.openstack_id, args.ethertype, args.protocol)
+            result.success = self._handler.open_port_range_for_vm_in_project(
+                args.range_start,
+                args.range_stop,
+                args.openstack_id,
+                args.ethertype,
+                args.protocol,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4598,13 +5206,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.o = o
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("open_port_range_for_vm_in_project", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4627,13 +5237,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.f = f
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_security_group_rule", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4656,13 +5268,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.f = f
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("remove_security_groups_from_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4685,13 +5299,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4703,7 +5319,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = rescue_server_result()
         try:
-            self._handler.rescue_server(args.openstack_id, args.admin_pass, args.image_ref)
+            self._handler.rescue_server(
+                args.openstack_id, args.admin_pass, args.image_ref
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4714,13 +5332,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("rescue_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4743,13 +5363,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("unrescue_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4761,7 +5383,23 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = start_server_result()
         try:
-            result.success = self._handler.start_server(args.flavor_name, args.image_name, args.public_key, args.servername, args.metadata, args.volume_ids_path_new, args.volume_ids_path_attach, args.additional_owner_keys, args.additional_user_keys, args.research_environment, args.additional_security_group_ids, args.slurm_version, args.metadata_token, args.metadata_endpoint, args.additional_script)
+            result.success = self._handler.start_server(
+                args.flavor_name,
+                args.image_name,
+                args.public_key,
+                args.servername,
+                args.metadata,
+                args.volume_ids_path_new,
+                args.volume_ids_path_attach,
+                args.additional_owner_keys,
+                args.additional_user_keys,
+                args.research_environment,
+                args.additional_security_group_ids,
+                args.slurm_version,
+                args.metadata_token,
+                args.metadata_endpoint,
+                args.additional_script,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4781,13 +5419,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.o = o
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("start_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4804,13 +5444,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("is_bibigrid_available", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4827,13 +5469,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("is_openstack_connection_available", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4850,13 +5494,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_health_status", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4876,13 +5522,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("detach_ip_from_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4894,7 +5542,21 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = start_server_with_custom_key_result()
         try:
-            result.success = self._handler.start_server_with_custom_key(args.flavor_name, args.image_name, args.servername, args.metadata, args.research_environment, args.volume_ids_path_new, args.volume_ids_path_attach, args.additional_security_group_ids, args.additional_owner_keys, args.additional_user_keys, args.metadata_token, args.metadata_endpoint, args.additional_script)
+            result.success = self._handler.start_server_with_custom_key(
+                args.flavor_name,
+                args.image_name,
+                args.servername,
+                args.metadata,
+                args.research_environment,
+                args.volume_ids_path_new,
+                args.volume_ids_path_attach,
+                args.additional_security_group_ids,
+                args.additional_owner_keys,
+                args.additional_user_keys,
+                args.metadata_token,
+                args.metadata_endpoint,
+                args.additional_script,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4914,13 +5576,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("start_server_with_custom_key", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4937,13 +5601,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("exist_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4955,7 +5621,15 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_and_deploy_playbook_result()
         try:
-            result.success = self._handler.create_and_deploy_playbook(args.public_key, args.openstack_id, args.conda_packages, args.research_environment_template, args.apt_packages, args.create_only_backend, args.base_url)
+            result.success = self._handler.create_and_deploy_playbook(
+                args.public_key,
+                args.openstack_id,
+                args.conda_packages,
+                args.research_environment_template,
+                args.apt_packages,
+                args.create_only_backend,
+                args.base_url,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -4963,13 +5637,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_and_deploy_playbook", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -4989,13 +5665,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.p = p
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_playbook_logs", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5012,13 +5690,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("has_forc", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5035,13 +5715,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_forc_access_url", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5053,7 +5735,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_backend_result()
         try:
-            result.success = self._handler.create_backend(args.owner, args.user_path, args.template, args.upstream_url)
+            result.success = self._handler.create_backend(
+                args.owner, args.user_path, args.template, args.upstream_url
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5064,13 +5748,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5090,13 +5776,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_backends", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5116,13 +5804,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_backends_by_owner", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5142,13 +5832,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_backends_by_template", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5171,13 +5863,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.d = d
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_backend_by_id", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5200,13 +5894,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("set_metadata_server_data", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5229,13 +5925,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("remove_metadata_server_data", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5258,13 +5956,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("is_metadata_server_healthy", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5284,13 +5984,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5302,7 +6004,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = add_user_to_backend_result()
         try:
-            result.success = self._handler.add_user_to_backend(args.backend_id, args.user_id)
+            result.success = self._handler.add_user_to_backend(
+                args.backend_id, args.user_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5310,13 +6014,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_user_to_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5336,13 +6042,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_users_from_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5354,7 +6062,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = delete_user_from_backend_result()
         try:
-            result.success = self._handler.delete_user_from_backend(args.backend_id, args.user_id)
+            result.success = self._handler.delete_user_from_backend(
+                args.backend_id, args.user_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5362,13 +6072,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_user_from_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5388,13 +6100,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("activate_auth_for_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5414,13 +6128,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.b = b
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("deactivate_auth_for_backend", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5437,13 +6153,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_allowed_templates", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5460,13 +6178,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_servers", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5483,13 +6203,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_servers_by_ids", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5506,14 +6228,18 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
-        oprot.writeMessageBegin("get_cluster_supported_ubuntu_os_versions", msg_type, seqid)
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
+        oprot.writeMessageBegin(
+            "get_cluster_supported_ubuntu_os_versions", msg_type, seqid
+        )
         result.write(oprot)
         oprot.writeMessageEnd()
         oprot.trans.flush()
@@ -5529,13 +6255,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_servers_by_bibigrid_id", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5555,13 +6283,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.s = s
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_security_group_id_by_name", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5573,18 +6303,28 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = scale_up_cluster_result()
         try:
-            result.success = self._handler.scale_up_cluster(args.cluster_id, args.image_name, args.flavor_name, args.count, args.names, args.start_idx, args.batch_idx)
+            result.success = self._handler.scale_up_cluster(
+                args.cluster_id,
+                args.image_name,
+                args.flavor_name,
+                args.count,
+                args.names,
+                args.start_idx,
+                args.batch_idx,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("scale_up_cluster", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5596,18 +6336,30 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = add_cluster_machine_result()
         try:
-            result.success = self._handler.add_cluster_machine(args.cluster_id, args.cluster_user, args.cluster_group_id, args.image_name, args.flavor_name, args.name, args.key_name, args.batch_idx, args.worker_idx)
+            result.success = self._handler.add_cluster_machine(
+                args.cluster_id,
+                args.cluster_user,
+                args.cluster_group_id,
+                args.image_name,
+                args.flavor_name,
+                args.name,
+                args.key_name,
+                args.batch_idx,
+                args.worker_idx,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("add_cluster_machine", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5627,13 +6379,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_cluster_info", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5653,13 +6407,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_cluster_log", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5679,13 +6435,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_cluster_state", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5702,13 +6460,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_keypair_public_key_by_name", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5725,13 +6485,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_keypair", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5751,14 +6513,18 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
-        oprot.writeMessageBegin("add_default_security_groups_to_server", msg_type, seqid)
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
+        oprot.writeMessageBegin(
+            "add_default_security_groups_to_server", msg_type, seqid
+        )
         result.write(oprot)
         oprot.writeMessageEnd()
         oprot.trans.flush()
@@ -5777,13 +6543,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_server_console", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5795,7 +6563,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = get_server_result()
         try:
-            result.success = self._handler.get_server(args.openstack_id, args.no_connection)
+            result.success = self._handler.get_server(
+                args.openstack_id, args.no_connection
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5803,13 +6573,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5821,7 +6593,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = get_server_by_unique_name_result()
         try:
-            result.success = self._handler.get_server_by_unique_name(args.unique_name, args.no_connection)
+            result.success = self._handler.get_server_by_unique_name(
+                args.unique_name, args.no_connection
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5829,13 +6603,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_server_by_unique_name", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5858,13 +6634,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("stop_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5876,7 +6654,13 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_snapshot_result()
         try:
-            result.success = self._handler.create_snapshot(args.openstack_id, args.name, args.username, args.base_tags, args.description)
+            result.success = self._handler.create_snapshot(
+                args.openstack_id,
+                args.name,
+                args.username,
+                args.base_tags,
+                args.description,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -5887,13 +6671,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_snapshot", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5910,13 +6696,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_limits", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5933,13 +6721,15 @@ class Processor(Iface, TProcessor):
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_flavor_resources", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5951,18 +6741,30 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = start_cluster_result()
         try:
-            result.success = self._handler.start_cluster(args.public_keys, args.master_instance, args.worker_instances, args.metadata, args.metadata_token, args.metadata_endpoint, args.cluster_name)
+            result.success = self._handler.start_cluster(
+                args.public_keys,
+                args.master_instance,
+                args.worker_instances,
+                args.metadata,
+                args.metadata_token,
+                args.metadata_endpoint,
+                args.cluster_name,
+                args.pulsar_broker,
+                args.is_pulsar,
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("start_cluster", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -5982,13 +6784,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("terminate_cluster", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6008,13 +6812,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_image", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6040,13 +6846,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.v = v
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("detach_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6069,13 +6877,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.v = v
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6087,7 +6897,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = attach_volume_to_server_result()
         try:
-            result.success = self._handler.attach_volume_to_server(args.openstack_id, args.volume_id)
+            result.success = self._handler.attach_volume_to_server(
+                args.openstack_id, args.volume_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -6098,13 +6910,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("attach_volume_to_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6127,13 +6941,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("resume_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6145,7 +6961,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_volume_result()
         try:
-            result.success = self._handler.create_volume(args.volume_name, args.volume_storage, args.metadata)
+            result.success = self._handler.create_volume(
+                args.volume_name, args.volume_storage, args.metadata
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -6156,13 +6974,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.n = n
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6174,7 +6994,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_volume_by_source_volume_result()
         try:
-            result.success = self._handler.create_volume_by_source_volume(args.volume_name, args.metadata, args.source_volume_id)
+            result.success = self._handler.create_volume_by_source_volume(
+                args.volume_name, args.metadata, args.source_volume_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -6185,13 +7007,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.n = n
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_volume_by_source_volume", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6203,7 +7027,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_volume_by_volume_snap_result()
         try:
-            result.success = self._handler.create_volume_by_volume_snap(args.volume_name, args.metadata, args.volume_snap_id)
+            result.success = self._handler.create_volume_by_volume_snap(
+                args.volume_name, args.metadata, args.volume_snap_id
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -6214,13 +7040,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.n = n
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_volume_by_volume_snap", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6232,7 +7060,9 @@ class Processor(Iface, TProcessor):
         iprot.readMessageEnd()
         result = create_volume_snapshot_result()
         try:
-            result.success = self._handler.create_volume_snapshot(args.volume_id, args.name, args.description)
+            result.success = self._handler.create_volume_snapshot(
+                args.volume_id, args.name, args.description
+            )
             msg_type = TMessageType.REPLY
         except TTransport.TTransportException:
             raise
@@ -6243,13 +7073,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.r = r
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("create_volume_snapshot", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6269,13 +7101,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.r = r
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("get_volume_snapshot", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6298,13 +7132,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.e = e
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("delete_volume_snapshot", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6327,13 +7163,15 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("reboot_hard_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
@@ -6356,17 +7194,20 @@ class Processor(Iface, TProcessor):
             msg_type = TMessageType.REPLY
             result.c = c
         except TApplicationException as ex:
-            logging.exception('TApplication exception in handler')
+            logging.exception("TApplication exception in handler")
             msg_type = TMessageType.EXCEPTION
             result = ex
         except Exception:
-            logging.exception('Unexpected exception in handler')
+            logging.exception("Unexpected exception in handler")
             msg_type = TMessageType.EXCEPTION
-            result = TApplicationException(TApplicationException.INTERNAL_ERROR, 'Internal error')
+            result = TApplicationException(
+                TApplicationException.INTERNAL_ERROR, "Internal error"
+            )
         oprot.writeMessageBegin("reboot_soft_server", msg_type, seqid)
         result.write(oprot)
         oprot.writeMessageEnd()
         oprot.trans.flush()
+
 
 # HELPER FUNCTIONS AND STRUCTURES
 
@@ -6377,19 +7218,26 @@ class is_version_args(object):
      - version
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, version = None,):
+    def __init__(
+        self,
+        version=None,
+    ):
         self.version = version
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -6405,11 +7253,13 @@ class is_version_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_version_args')
+        oprot.writeStructBegin("is_version_args")
         if self.version is not None:
-            oprot.writeFieldBegin('version', TType.DOUBLE, 1)
+            oprot.writeFieldBegin("version", TType.DOUBLE, 1)
             oprot.writeDouble(self.version)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -6419,19 +7269,26 @@ class is_version_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_version_args)
 is_version_args.thrift_spec = (
     None,  # 0
-    (1, TType.DOUBLE, 'version', None, None, ),  # 1
+    (
+        1,
+        TType.DOUBLE,
+        "version",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -6441,19 +7298,26 @@ class is_version_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -6469,11 +7333,13 @@ class is_version_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_version_result')
+        oprot.writeStructBegin("is_version_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -6483,32 +7349,42 @@ class is_version_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_version_result)
 is_version_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
 )
 
 
 class get_client_version_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -6519,9 +7395,11 @@ class get_client_version_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_client_version_args')
+        oprot.writeStructBegin("get_client_version_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -6529,18 +7407,18 @@ class get_client_version_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_client_version_args)
-get_client_version_args.thrift_spec = (
-)
+get_client_version_args.thrift_spec = ()
 
 
 class get_client_version_result(object):
@@ -6549,24 +7427,35 @@ class get_client_version_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -6577,12 +7466,18 @@ class get_client_version_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_client_version_result')
+        oprot.writeStructBegin("get_client_version_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -6591,32 +7486,42 @@ class get_client_version_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_client_version_result)
 get_client_version_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
 )
 
 
 class get_gateway_ip_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -6627,9 +7532,11 @@ class get_gateway_ip_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_gateway_ip_args')
+        oprot.writeStructBegin("get_gateway_ip_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -6637,18 +7544,18 @@ class get_gateway_ip_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_gateway_ip_args)
-get_gateway_ip_args.thrift_spec = (
-)
+get_gateway_ip_args.thrift_spec = ()
 
 
 class get_gateway_ip_result(object):
@@ -6657,28 +7564,43 @@ class get_gateway_ip_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype75, _vtype76, _size74) = iprot.readMapBegin()
+                    _ktype75, _vtype76, _size74 = iprot.readMapBegin()
                     for _i78 in range(_size74):
-                        _key79 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val80 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key79 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val80 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key79] = _val80
                     iprot.readMapEnd()
                 else:
@@ -6691,15 +7613,21 @@ class get_gateway_ip_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_gateway_ip_result')
+        oprot.writeStructBegin("get_gateway_ip_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter81, viter82 in self.success.items():
-                oprot.writeString(kiter81.encode('utf-8') if sys.version_info[0] == 2 else kiter81)
-                oprot.writeString(viter82.encode('utf-8') if sys.version_info[0] == 2 else viter82)
+                oprot.writeString(
+                    kiter81.encode("utf-8") if sys.version_info[0] == 2 else kiter81
+                )
+                oprot.writeString(
+                    viter82.encode("utf-8") if sys.version_info[0] == 2 else viter82
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -6709,32 +7637,42 @@ class get_gateway_ip_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_gateway_ip_result)
 get_gateway_ip_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
 )
 
 
 class get_calculation_values_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -6745,9 +7683,11 @@ class get_calculation_values_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_calculation_values_args')
+        oprot.writeStructBegin("get_calculation_values_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -6755,18 +7695,18 @@ class get_calculation_values_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_calculation_values_args)
-get_calculation_values_args.thrift_spec = (
-)
+get_calculation_values_args.thrift_spec = ()
 
 
 class get_calculation_values_result(object):
@@ -6775,28 +7715,43 @@ class get_calculation_values_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype84, _vtype85, _size83) = iprot.readMapBegin()
+                    _ktype84, _vtype85, _size83 = iprot.readMapBegin()
                     for _i87 in range(_size83):
-                        _key88 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val89 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key88 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val89 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key88] = _val89
                     iprot.readMapEnd()
                 else:
@@ -6809,15 +7764,21 @@ class get_calculation_values_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_calculation_values_result')
+        oprot.writeStructBegin("get_calculation_values_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter90, viter91 in self.success.items():
-                oprot.writeString(kiter90.encode('utf-8') if sys.version_info[0] == 2 else kiter90)
-                oprot.writeString(viter91.encode('utf-8') if sys.version_info[0] == 2 else viter91)
+                oprot.writeString(
+                    kiter90.encode("utf-8") if sys.version_info[0] == 2 else kiter90
+                )
+                oprot.writeString(
+                    viter91.encode("utf-8") if sys.version_info[0] == 2 else viter91
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -6827,18 +7788,25 @@ class get_calculation_values_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_calculation_values_result)
 get_calculation_values_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
 )
 
 
@@ -6849,30 +7817,46 @@ class import_keypair_args(object):
      - public_key: The public key
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, keyname = None, public_key = None,):
+    def __init__(
+        self,
+        keyname=None,
+        public_key=None,
+    ):
         self.keyname = keyname
         self.public_key = public_key
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.keyname = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.keyname = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.public_key = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.public_key = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -6883,16 +7867,26 @@ class import_keypair_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('import_keypair_args')
+        oprot.writeStructBegin("import_keypair_args")
         if self.keyname is not None:
-            oprot.writeFieldBegin('keyname', TType.STRING, 1)
-            oprot.writeString(self.keyname.encode('utf-8') if sys.version_info[0] == 2 else self.keyname)
+            oprot.writeFieldBegin("keyname", TType.STRING, 1)
+            oprot.writeString(
+                self.keyname.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.keyname
+            )
             oprot.writeFieldEnd()
         if self.public_key is not None:
-            oprot.writeFieldBegin('public_key', TType.STRING, 2)
-            oprot.writeString(self.public_key.encode('utf-8') if sys.version_info[0] == 2 else self.public_key)
+            oprot.writeFieldBegin("public_key", TType.STRING, 2)
+            oprot.writeString(
+                self.public_key.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.public_key
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -6901,20 +7895,33 @@ class import_keypair_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(import_keypair_args)
 import_keypair_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'keyname', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'public_key', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "keyname",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "public_key",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -6924,24 +7931,35 @@ class import_keypair_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -6952,12 +7970,18 @@ class import_keypair_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('import_keypair_result')
+        oprot.writeStructBegin("import_keypair_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -6966,18 +7990,25 @@ class import_keypair_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(import_keypair_result)
 import_keypair_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
 )
 
 
@@ -6987,24 +8018,35 @@ class get_vm_ports_args(object):
      - openstack_id: Id of server
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -7015,12 +8057,18 @@ class get_vm_ports_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_vm_ports_args')
+        oprot.writeStructBegin("get_vm_ports_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -7029,19 +8077,26 @@ class get_vm_ports_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_vm_ports_args)
 get_vm_ports_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -7052,29 +8107,45 @@ class get_vm_ports_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, s = None,):
+    def __init__(
+        self,
+        success=None,
+        s=None,
+    ):
         self.success = success
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype93, _vtype94, _size92) = iprot.readMapBegin()
+                    _ktype93, _vtype94, _size92 = iprot.readMapBegin()
                     for _i96 in range(_size92):
-                        _key97 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val98 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key97 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val98 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key97] = _val98
                     iprot.readMapEnd()
                 else:
@@ -7092,19 +8163,25 @@ class get_vm_ports_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_vm_ports_result')
+        oprot.writeStructBegin("get_vm_ports_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter99, viter100 in self.success.items():
-                oprot.writeString(kiter99.encode('utf-8') if sys.version_info[0] == 2 else kiter99)
-                oprot.writeString(viter100.encode('utf-8') if sys.version_info[0] == 2 else viter100)
+                oprot.writeString(
+                    kiter99.encode("utf-8") if sys.version_info[0] == 2 else kiter99
+                )
+                oprot.writeString(
+                    viter100.encode("utf-8") if sys.version_info[0] == 2 else viter100
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 1)
+            oprot.writeFieldBegin("s", TType.STRUCT, 1)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7114,19 +8191,32 @@ class get_vm_ports_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_vm_ports_result)
 get_vm_ports_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
-    (1, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -7136,24 +8226,35 @@ class add_udp_security_group_args(object):
      - server_id: OpenStack id of the server
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_id = None,):
+    def __init__(
+        self,
+        server_id=None,
+    ):
         self.server_id = server_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -7164,12 +8265,18 @@ class add_udp_security_group_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_udp_security_group_args')
+        oprot.writeStructBegin("add_udp_security_group_args")
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 1)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 1)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -7178,19 +8285,26 @@ class add_udp_security_group_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_udp_security_group_args)
 add_udp_security_group_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'server_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -7201,20 +8315,28 @@ class add_udp_security_group_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, r = None, s = None,):
+    def __init__(
+        self,
+        r=None,
+        s=None,
+    ):
         self.r = r
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -7235,15 +8357,17 @@ class add_udp_security_group_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_udp_security_group_result')
+        oprot.writeStructBegin("add_udp_security_group_result")
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 2)
+            oprot.writeFieldBegin("s", TType.STRUCT, 2)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7253,20 +8377,33 @@ class add_udp_security_group_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_udp_security_group_result)
 add_udp_security_group_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 1
-    (2, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -7277,30 +8414,46 @@ class add_research_environment_security_group_args(object):
      - security_group_name
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_id = None, security_group_name = None,):
+    def __init__(
+        self,
+        server_id=None,
+        security_group_name=None,
+    ):
         self.server_id = server_id
         self.security_group_name = security_group_name
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.security_group_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.security_group_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -7311,16 +8464,26 @@ class add_research_environment_security_group_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_research_environment_security_group_args')
+        oprot.writeStructBegin("add_research_environment_security_group_args")
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 1)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 1)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         if self.security_group_name is not None:
-            oprot.writeFieldBegin('security_group_name', TType.STRING, 2)
-            oprot.writeString(self.security_group_name.encode('utf-8') if sys.version_info[0] == 2 else self.security_group_name)
+            oprot.writeFieldBegin("security_group_name", TType.STRING, 2)
+            oprot.writeString(
+                self.security_group_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.security_group_name
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -7329,20 +8492,33 @@ class add_research_environment_security_group_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_research_environment_security_group_args)
 add_research_environment_security_group_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'server_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'security_group_name', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "security_group_name",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -7353,20 +8529,28 @@ class add_research_environment_security_group_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, r = None, s = None,):
+    def __init__(
+        self,
+        r=None,
+        s=None,
+    ):
         self.r = r
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -7387,15 +8571,17 @@ class add_research_environment_security_group_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_research_environment_security_group_result')
+        oprot.writeStructBegin("add_research_environment_security_group_result")
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 2)
+            oprot.writeFieldBegin("s", TType.STRUCT, 2)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7405,20 +8591,33 @@ class add_research_environment_security_group_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_research_environment_security_group_result)
 add_research_environment_security_group_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'r', [SecurityGroupNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [SecurityGroupNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -7429,30 +8628,46 @@ class add_security_group_to_server_args(object):
      - security_group_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_id = None, security_group_id = None,):
+    def __init__(
+        self,
+        server_id=None,
+        security_group_id=None,
+    ):
         self.server_id = server_id
         self.security_group_id = security_group_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.security_group_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.security_group_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -7463,16 +8678,26 @@ class add_security_group_to_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_security_group_to_server_args')
+        oprot.writeStructBegin("add_security_group_to_server_args")
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 1)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 1)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         if self.security_group_id is not None:
-            oprot.writeFieldBegin('security_group_id', TType.STRING, 2)
-            oprot.writeString(self.security_group_id.encode('utf-8') if sys.version_info[0] == 2 else self.security_group_id)
+            oprot.writeFieldBegin("security_group_id", TType.STRING, 2)
+            oprot.writeString(
+                self.security_group_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.security_group_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -7481,20 +8706,33 @@ class add_security_group_to_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_security_group_to_server_args)
 add_security_group_to_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'server_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'security_group_id', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "security_group_id",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -7505,20 +8743,28 @@ class add_security_group_to_server_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, r = None, s = None,):
+    def __init__(
+        self,
+        r=None,
+        s=None,
+    ):
         self.r = r
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -7539,15 +8785,17 @@ class add_security_group_to_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_security_group_to_server_result')
+        oprot.writeStructBegin("add_security_group_to_server_result")
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 2)
+            oprot.writeFieldBegin("s", TType.STRUCT, 2)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7557,20 +8805,33 @@ class add_security_group_to_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_security_group_to_server_result)
 add_security_group_to_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'r', [SecurityGroupNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [SecurityGroupNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -7582,36 +8843,57 @@ class add_project_security_group_to_server_args(object):
      - project_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_id = None, project_name = None, project_id = None,):
+    def __init__(
+        self,
+        server_id=None,
+        project_name=None,
+        project_id=None,
+    ):
         self.server_id = server_id
         self.project_name = project_name
         self.project_id = project_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.project_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.project_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.project_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.project_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -7622,20 +8904,34 @@ class add_project_security_group_to_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_project_security_group_to_server_args')
+        oprot.writeStructBegin("add_project_security_group_to_server_args")
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 1)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 1)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         if self.project_name is not None:
-            oprot.writeFieldBegin('project_name', TType.STRING, 2)
-            oprot.writeString(self.project_name.encode('utf-8') if sys.version_info[0] == 2 else self.project_name)
+            oprot.writeFieldBegin("project_name", TType.STRING, 2)
+            oprot.writeString(
+                self.project_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.project_name
+            )
             oprot.writeFieldEnd()
         if self.project_id is not None:
-            oprot.writeFieldBegin('project_id', TType.STRING, 3)
-            oprot.writeString(self.project_id.encode('utf-8') if sys.version_info[0] == 2 else self.project_id)
+            oprot.writeFieldBegin("project_id", TType.STRING, 3)
+            oprot.writeString(
+                self.project_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.project_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -7644,21 +8940,40 @@ class add_project_security_group_to_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_project_security_group_to_server_args)
 add_project_security_group_to_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'server_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'project_name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'project_id', 'UTF8', None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "project_name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "project_id",
+        "UTF8",
+        None,
+    ),  # 3
 )
 
 
@@ -7669,20 +8984,28 @@ class add_project_security_group_to_server_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, r = None, s = None,):
+    def __init__(
+        self,
+        r=None,
+        s=None,
+    ):
         self.r = r
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -7703,15 +9026,17 @@ class add_project_security_group_to_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_project_security_group_to_server_result')
+        oprot.writeStructBegin("add_project_security_group_to_server_result")
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 2)
+            oprot.writeFieldBegin("s", TType.STRUCT, 2)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7721,20 +9046,33 @@ class add_project_security_group_to_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_project_security_group_to_server_result)
 add_project_security_group_to_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'r', [SecurityGroupNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [SecurityGroupNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -7745,34 +9083,54 @@ class add_metadata_to_server_args(object):
      - metadata
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, metadata = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        metadata=None,
+    ):
         self.openstack_id = openstack_id
         self.metadata = metadata
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype102, _vtype103, _size101) = iprot.readMapBegin()
+                    _ktype102, _vtype103, _size101 = iprot.readMapBegin()
                     for _i105 in range(_size101):
-                        _key106 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val107 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key106 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val107 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key106] = _val107
                     iprot.readMapEnd()
                 else:
@@ -7785,19 +9143,29 @@ class add_metadata_to_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_metadata_to_server_args')
+        oprot.writeStructBegin("add_metadata_to_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 2)
+            oprot.writeFieldBegin("metadata", TType.MAP, 2)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter108, viter109 in self.metadata.items():
-                oprot.writeString(kiter108.encode('utf-8') if sys.version_info[0] == 2 else kiter108)
-                oprot.writeString(viter109.encode('utf-8') if sys.version_info[0] == 2 else viter109)
+                oprot.writeString(
+                    kiter108.encode("utf-8") if sys.version_info[0] == 2 else kiter108
+                )
+                oprot.writeString(
+                    viter109.encode("utf-8") if sys.version_info[0] == 2 else viter109
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7807,20 +9175,33 @@ class add_metadata_to_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_metadata_to_server_args)
 add_metadata_to_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 2
 )
 
 
@@ -7831,20 +9212,28 @@ class add_metadata_to_server_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, r = None, s = None,):
+    def __init__(
+        self,
+        r=None,
+        s=None,
+    ):
         self.r = r
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -7865,15 +9254,17 @@ class add_metadata_to_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_metadata_to_server_result')
+        oprot.writeStructBegin("add_metadata_to_server_result")
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 2)
+            oprot.writeFieldBegin("s", TType.STRUCT, 2)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -7883,34 +9274,50 @@ class add_metadata_to_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_metadata_to_server_result)
 add_metadata_to_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 1
-    (2, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
 class get_flavors_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -7921,9 +9328,11 @@ class get_flavors_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_flavors_args')
+        oprot.writeStructBegin("get_flavors_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -7931,18 +9340,18 @@ class get_flavors_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_flavors_args)
-get_flavors_args.thrift_spec = (
-)
+get_flavors_args.thrift_spec = ()
 
 
 class get_flavors_result(object):
@@ -7951,25 +9360,32 @@ class get_flavors_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype113, _size110) = iprot.readListBegin()
+                    _etype113, _size110 = iprot.readListBegin()
                     for _i114 in range(_size110):
                         _elem115 = Flavor()
                         _elem115.read(iprot)
@@ -7985,11 +9401,13 @@ class get_flavors_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_flavors_result')
+        oprot.writeStructBegin("get_flavors_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter116 in self.success:
                 iter116.write(oprot)
@@ -8002,32 +9420,42 @@ class get_flavors_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_flavors_result)
 get_flavors_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Flavor, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Flavor, None], False),
+        None,
+    ),  # 0
 )
 
 
 class get_images_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -8038,9 +9466,11 @@ class get_images_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_images_args')
+        oprot.writeStructBegin("get_images_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -8048,18 +9478,18 @@ class get_images_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_images_args)
-get_images_args.thrift_spec = (
-)
+get_images_args.thrift_spec = ()
 
 
 class get_images_result(object):
@@ -8068,25 +9498,32 @@ class get_images_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype120, _size117) = iprot.readListBegin()
+                    _etype120, _size117 = iprot.readListBegin()
                     for _i121 in range(_size117):
                         _elem122 = Image()
                         _elem122.read(iprot)
@@ -8102,11 +9539,13 @@ class get_images_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_images_result')
+        oprot.writeStructBegin("get_images_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter123 in self.success:
                 iter123.write(oprot)
@@ -8119,32 +9558,42 @@ class get_images_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_images_result)
 get_images_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Image, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Image, None], False),
+        None,
+    ),  # 0
 )
 
 
 class get_public_images_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -8155,9 +9604,11 @@ class get_public_images_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_public_images_args')
+        oprot.writeStructBegin("get_public_images_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -8165,18 +9616,18 @@ class get_public_images_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_public_images_args)
-get_public_images_args.thrift_spec = (
-)
+get_public_images_args.thrift_spec = ()
 
 
 class get_public_images_result(object):
@@ -8185,25 +9636,32 @@ class get_public_images_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype127, _size124) = iprot.readListBegin()
+                    _etype127, _size124 = iprot.readListBegin()
                     for _i128 in range(_size124):
                         _elem129 = Image()
                         _elem129.read(iprot)
@@ -8219,11 +9677,13 @@ class get_public_images_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_public_images_result')
+        oprot.writeStructBegin("get_public_images_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter130 in self.success:
                 iter130.write(oprot)
@@ -8236,32 +9696,42 @@ class get_public_images_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_public_images_result)
 get_public_images_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Image, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Image, None], False),
+        None,
+    ),  # 0
 )
 
 
 class get_private_images_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -8272,9 +9742,11 @@ class get_private_images_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_private_images_args')
+        oprot.writeStructBegin("get_private_images_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -8282,18 +9754,18 @@ class get_private_images_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_private_images_args)
-get_private_images_args.thrift_spec = (
-)
+get_private_images_args.thrift_spec = ()
 
 
 class get_private_images_result(object):
@@ -8302,25 +9774,32 @@ class get_private_images_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype134, _size131) = iprot.readListBegin()
+                    _etype134, _size131 = iprot.readListBegin()
                     for _i135 in range(_size131):
                         _elem136 = Image()
                         _elem136.read(iprot)
@@ -8336,11 +9815,13 @@ class get_private_images_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_private_images_result')
+        oprot.writeStructBegin("get_private_images_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter137 in self.success:
                 iter137.write(oprot)
@@ -8353,18 +9834,25 @@ class get_private_images_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_private_images_result)
 get_private_images_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Image, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Image, None], False),
+        None,
+    ),  # 0
 )
 
 
@@ -8375,25 +9863,37 @@ class get_image_args(object):
      - ignore_not_active
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, ignore_not_active = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        ignore_not_active=None,
+    ):
         self.openstack_id = openstack_id
         self.ignore_not_active = ignore_not_active
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -8409,15 +9909,21 @@ class get_image_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_image_args')
+        oprot.writeStructBegin("get_image_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.ignore_not_active is not None:
-            oprot.writeFieldBegin('ignore_not_active', TType.BOOL, 2)
+            oprot.writeFieldBegin("ignore_not_active", TType.BOOL, 2)
             oprot.writeBool(self.ignore_not_active)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8427,20 +9933,33 @@ class get_image_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_image_args)
 get_image_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.BOOL, 'ignore_not_active', None, None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.BOOL,
+        "ignore_not_active",
+        None,
+        None,
+    ),  # 2
 )
 
 
@@ -8451,20 +9970,28 @@ class get_image_result(object):
      - i
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, i = None,):
+    def __init__(
+        self,
+        success=None,
+        i=None,
+    ):
         self.success = success
         self.i = i
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -8486,15 +10013,17 @@ class get_image_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_image_result')
+        oprot.writeStructBegin("get_image_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.i is not None:
-            oprot.writeFieldBegin('i', TType.STRUCT, 1)
+            oprot.writeFieldBegin("i", TType.STRUCT, 1)
             self.i.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8504,19 +10033,32 @@ class get_image_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_image_result)
 get_image_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Image, None], None, ),  # 0
-    (1, TType.STRUCT, 'i', [ImageNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Image, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "i",
+        [ImageNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -8526,24 +10068,35 @@ class get_volume_args(object):
      - volume_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_id = None,):
+    def __init__(
+        self,
+        volume_id=None,
+    ):
         self.volume_id = volume_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -8554,12 +10107,18 @@ class get_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volume_args')
+        oprot.writeStructBegin("get_volume_args")
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 1)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -8568,19 +10127,26 @@ class get_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volume_args)
 get_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -8591,20 +10157,28 @@ class get_volume_result(object):
      - v
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, v = None,):
+    def __init__(
+        self,
+        success=None,
+        v=None,
+    ):
         self.success = success
         self.v = v
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -8626,15 +10200,17 @@ class get_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volume_result')
+        oprot.writeStructBegin("get_volume_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.v is not None:
-            oprot.writeFieldBegin('v', TType.STRUCT, 1)
+            oprot.writeFieldBegin("v", TType.STRUCT, 1)
             self.v.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8644,19 +10220,32 @@ class get_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volume_result)
 get_volume_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Volume, None], None, ),  # 0
-    (1, TType.STRUCT, 'v', [VolumeNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Volume, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "v",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -8666,27 +10255,38 @@ class get_volumes_by_ids_args(object):
      - volume_ids
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_ids = None,):
+    def __init__(
+        self,
+        volume_ids=None,
+    ):
         self.volume_ids = volume_ids
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.LIST:
                     self.volume_ids = []
-                    (_etype141, _size138) = iprot.readListBegin()
+                    _etype141, _size138 = iprot.readListBegin()
                     for _i142 in range(_size138):
-                        _elem143 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem143 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.volume_ids.append(_elem143)
                     iprot.readListEnd()
                 else:
@@ -8699,14 +10299,18 @@ class get_volumes_by_ids_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volumes_by_ids_args')
+        oprot.writeStructBegin("get_volumes_by_ids_args")
         if self.volume_ids is not None:
-            oprot.writeFieldBegin('volume_ids', TType.LIST, 1)
+            oprot.writeFieldBegin("volume_ids", TType.LIST, 1)
             oprot.writeListBegin(TType.STRING, len(self.volume_ids))
             for iter144 in self.volume_ids:
-                oprot.writeString(iter144.encode('utf-8') if sys.version_info[0] == 2 else iter144)
+                oprot.writeString(
+                    iter144.encode("utf-8") if sys.version_info[0] == 2 else iter144
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8716,19 +10320,26 @@ class get_volumes_by_ids_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volumes_by_ids_args)
 get_volumes_by_ids_args.thrift_spec = (
     None,  # 0
-    (1, TType.LIST, 'volume_ids', (TType.STRING, 'UTF8', False), None, ),  # 1
+    (
+        1,
+        TType.LIST,
+        "volume_ids",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 1
 )
 
 
@@ -8738,25 +10349,32 @@ class get_volumes_by_ids_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype148, _size145) = iprot.readListBegin()
+                    _etype148, _size145 = iprot.readListBegin()
                     for _i149 in range(_size145):
                         _elem150 = Volume()
                         _elem150.read(iprot)
@@ -8772,11 +10390,13 @@ class get_volumes_by_ids_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volumes_by_ids_result')
+        oprot.writeStructBegin("get_volumes_by_ids_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter151 in self.success:
                 iter151.write(oprot)
@@ -8789,18 +10409,25 @@ class get_volumes_by_ids_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volumes_by_ids_result)
 get_volumes_by_ids_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Volume, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Volume, None], False),
+        None,
+    ),  # 0
 )
 
 
@@ -8811,25 +10438,37 @@ class resize_volume_args(object):
      - size
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_id = None, size = None,):
+    def __init__(
+        self,
+        volume_id=None,
+        size=None,
+    ):
         self.volume_id = volume_id
         self.size = size
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -8845,15 +10484,21 @@ class resize_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('resize_volume_args')
+        oprot.writeStructBegin("resize_volume_args")
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 1)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         if self.size is not None:
-            oprot.writeFieldBegin('size', TType.I32, 2)
+            oprot.writeFieldBegin("size", TType.I32, 2)
             oprot.writeI32(self.size)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8863,20 +10508,33 @@ class resize_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(resize_volume_args)
 resize_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_id', 'UTF8', None, ),  # 1
-    (2, TType.I32, 'size', None, None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.I32,
+        "size",
+        None,
+        None,
+    ),  # 2
 )
 
 
@@ -8886,19 +10544,26 @@ class resize_volume_result(object):
      - v
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, v = None,):
+    def __init__(
+        self,
+        v=None,
+    ):
         self.v = v
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -8914,11 +10579,13 @@ class resize_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('resize_volume_result')
+        oprot.writeStructBegin("resize_volume_result")
         if self.v is not None:
-            oprot.writeFieldBegin('v', TType.STRUCT, 1)
+            oprot.writeFieldBegin("v", TType.STRUCT, 1)
             self.v.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -8928,19 +10595,26 @@ class resize_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(resize_volume_result)
 resize_volume_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'v', [VolumeNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "v",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -8954,10 +10628,17 @@ class open_port_range_for_vm_in_project_args(object):
      - protocol
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, range_start = None, range_stop = None, openstack_id = None, ethertype = "IPv4", protocol = "TCP",):
+    def __init__(
+        self,
+        range_start=None,
+        range_stop=None,
+        openstack_id=None,
+        ethertype="IPv4",
+        protocol="TCP",
+    ):
         self.range_start = range_start
         self.range_stop = range_stop
         self.openstack_id = openstack_id
@@ -8965,12 +10646,16 @@ class open_port_range_for_vm_in_project_args(object):
         self.protocol = protocol
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -8985,17 +10670,29 @@ class open_port_range_for_vm_in_project_args(object):
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.ethertype = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.ethertype = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.protocol = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.protocol = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9006,28 +10703,42 @@ class open_port_range_for_vm_in_project_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('open_port_range_for_vm_in_project_args')
+        oprot.writeStructBegin("open_port_range_for_vm_in_project_args")
         if self.range_start is not None:
-            oprot.writeFieldBegin('range_start', TType.I32, 1)
+            oprot.writeFieldBegin("range_start", TType.I32, 1)
             oprot.writeI32(self.range_start)
             oprot.writeFieldEnd()
         if self.range_stop is not None:
-            oprot.writeFieldBegin('range_stop', TType.I32, 2)
+            oprot.writeFieldBegin("range_stop", TType.I32, 2)
             oprot.writeI32(self.range_stop)
             oprot.writeFieldEnd()
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 3)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 3)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.ethertype is not None:
-            oprot.writeFieldBegin('ethertype', TType.STRING, 4)
-            oprot.writeString(self.ethertype.encode('utf-8') if sys.version_info[0] == 2 else self.ethertype)
+            oprot.writeFieldBegin("ethertype", TType.STRING, 4)
+            oprot.writeString(
+                self.ethertype.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.ethertype
+            )
             oprot.writeFieldEnd()
         if self.protocol is not None:
-            oprot.writeFieldBegin('protocol', TType.STRING, 5)
-            oprot.writeString(self.protocol.encode('utf-8') if sys.version_info[0] == 2 else self.protocol)
+            oprot.writeFieldBegin("protocol", TType.STRING, 5)
+            oprot.writeString(
+                self.protocol.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.protocol
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9036,23 +10747,54 @@ class open_port_range_for_vm_in_project_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(open_port_range_for_vm_in_project_args)
 open_port_range_for_vm_in_project_args.thrift_spec = (
     None,  # 0
-    (1, TType.I32, 'range_start', None, None, ),  # 1
-    (2, TType.I32, 'range_stop', None, None, ),  # 2
-    (3, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 3
-    (4, TType.STRING, 'ethertype', 'UTF8', "IPv4", ),  # 4
-    (5, TType.STRING, 'protocol', 'UTF8', "TCP", ),  # 5
+    (
+        1,
+        TType.I32,
+        "range_start",
+        None,
+        None,
+    ),  # 1
+    (
+        2,
+        TType.I32,
+        "range_stop",
+        None,
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRING,
+        "ethertype",
+        "UTF8",
+        "IPv4",
+    ),  # 4
+    (
+        5,
+        TType.STRING,
+        "protocol",
+        "UTF8",
+        "TCP",
+    ),  # 5
 )
 
 
@@ -9065,27 +10807,41 @@ class open_port_range_for_vm_in_project_result(object):
      - o
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, v = None, o = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        v=None,
+        o=None,
+    ):
         self.success = success
         self.e = e
         self.v = v
         self.o = o
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -9111,23 +10867,29 @@ class open_port_range_for_vm_in_project_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('open_port_range_for_vm_in_project_result')
+        oprot.writeStructBegin("open_port_range_for_vm_in_project_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.v is not None:
-            oprot.writeFieldBegin('v', TType.STRUCT, 2)
+            oprot.writeFieldBegin("v", TType.STRUCT, 2)
             self.v.write(oprot)
             oprot.writeFieldEnd()
         if self.o is not None:
-            oprot.writeFieldBegin('o', TType.STRUCT, 3)
+            oprot.writeFieldBegin("o", TType.STRUCT, 3)
             self.o.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9137,21 +10899,46 @@ class open_port_range_for_vm_in_project_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(open_port_range_for_vm_in_project_result)
 open_port_range_for_vm_in_project_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'v', [DefaultException, None], None, ),  # 2
-    (3, TType.STRUCT, 'o', [OpenStackConflictException, None], None, ),  # 3
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "v",
+        [DefaultException, None],
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRUCT,
+        "o",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 3
 )
 
 
@@ -9161,24 +10948,35 @@ class delete_security_group_rule_args(object):
      - openstack_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9189,12 +10987,18 @@ class delete_security_group_rule_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_security_group_rule_args')
+        oprot.writeStructBegin("delete_security_group_rule_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9203,19 +11007,26 @@ class delete_security_group_rule_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_security_group_rule_args)
 delete_security_group_rule_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -9226,20 +11037,28 @@ class delete_security_group_rule_result(object):
      - f
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, f = None,):
+    def __init__(
+        self,
+        e=None,
+        f=None,
+    ):
         self.e = e
         self.f = f
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -9260,15 +11079,17 @@ class delete_security_group_rule_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_security_group_rule_result')
+        oprot.writeStructBegin("delete_security_group_rule_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.f is not None:
-            oprot.writeFieldBegin('f', TType.STRUCT, 2)
+            oprot.writeFieldBegin("f", TType.STRUCT, 2)
             self.f.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9278,20 +11099,33 @@ class delete_security_group_rule_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_security_group_rule_result)
 delete_security_group_rule_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [SecurityGroupRuleNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'f', [DefaultException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [SecurityGroupRuleNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "f",
+        [DefaultException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -9301,24 +11135,35 @@ class remove_security_groups_from_server_args(object):
      - openstack_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9329,12 +11174,18 @@ class remove_security_groups_from_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('remove_security_groups_from_server_args')
+        oprot.writeStructBegin("remove_security_groups_from_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9343,19 +11194,26 @@ class remove_security_groups_from_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(remove_security_groups_from_server_args)
 remove_security_groups_from_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -9366,20 +11224,28 @@ class remove_security_groups_from_server_result(object):
      - f
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, f = None,):
+    def __init__(
+        self,
+        e=None,
+        f=None,
+    ):
         self.e = e
         self.f = f
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -9400,15 +11266,17 @@ class remove_security_groups_from_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('remove_security_groups_from_server_result')
+        oprot.writeStructBegin("remove_security_groups_from_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.f is not None:
-            oprot.writeFieldBegin('f', TType.STRUCT, 2)
+            oprot.writeFieldBegin("f", TType.STRUCT, 2)
             self.f.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9418,20 +11286,33 @@ class remove_security_groups_from_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(remove_security_groups_from_server_result)
 remove_security_groups_from_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [SecurityGroupRuleNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'f', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [SecurityGroupRuleNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "f",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -9441,24 +11322,35 @@ class delete_server_args(object):
      - openstack_id: Id of the server.
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9469,12 +11361,18 @@ class delete_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_server_args')
+        oprot.writeStructBegin("delete_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9483,19 +11381,26 @@ class delete_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_server_args)
 delete_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -9506,20 +11411,28 @@ class delete_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -9540,15 +11453,17 @@ class delete_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_server_result')
+        oprot.writeStructBegin("delete_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9558,20 +11473,33 @@ class delete_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_server_result)
 delete_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -9583,36 +11511,57 @@ class rescue_server_args(object):
      - image_ref
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, admin_pass = None, image_ref = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        admin_pass=None,
+        image_ref=None,
+    ):
         self.openstack_id = openstack_id
         self.admin_pass = admin_pass
         self.image_ref = image_ref
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.admin_pass = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.admin_pass = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.image_ref = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_ref = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9623,20 +11572,34 @@ class rescue_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('rescue_server_args')
+        oprot.writeStructBegin("rescue_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.admin_pass is not None:
-            oprot.writeFieldBegin('admin_pass', TType.STRING, 2)
-            oprot.writeString(self.admin_pass.encode('utf-8') if sys.version_info[0] == 2 else self.admin_pass)
+            oprot.writeFieldBegin("admin_pass", TType.STRING, 2)
+            oprot.writeString(
+                self.admin_pass.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.admin_pass
+            )
             oprot.writeFieldEnd()
         if self.image_ref is not None:
-            oprot.writeFieldBegin('image_ref', TType.STRING, 3)
-            oprot.writeString(self.image_ref.encode('utf-8') if sys.version_info[0] == 2 else self.image_ref)
+            oprot.writeFieldBegin("image_ref", TType.STRING, 3)
+            oprot.writeString(
+                self.image_ref.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_ref
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9645,21 +11608,40 @@ class rescue_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(rescue_server_args)
 rescue_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'admin_pass', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'image_ref', 'UTF8', None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "admin_pass",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "image_ref",
+        "UTF8",
+        None,
+    ),  # 3
 )
 
 
@@ -9670,20 +11652,28 @@ class rescue_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -9704,15 +11694,17 @@ class rescue_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('rescue_server_result')
+        oprot.writeStructBegin("rescue_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9722,20 +11714,33 @@ class rescue_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(rescue_server_result)
 rescue_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -9745,24 +11750,35 @@ class unrescue_server_args(object):
      - openstack_id: Id of the server.
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -9773,12 +11789,18 @@ class unrescue_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('unrescue_server_args')
+        oprot.writeStructBegin("unrescue_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -9787,19 +11809,26 @@ class unrescue_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(unrescue_server_args)
 unrescue_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -9810,20 +11839,28 @@ class unrescue_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -9844,15 +11881,17 @@ class unrescue_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('unrescue_server_result')
+        oprot.writeStructBegin("unrescue_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -9862,20 +11901,33 @@ class unrescue_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(unrescue_server_result)
 unrescue_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -9899,10 +11951,27 @@ class start_server_args(object):
      - additional_script
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, flavor_name = None, image_name = None, public_key = None, servername = None, metadata = None, volume_ids_path_new = None, volume_ids_path_attach = None, additional_owner_keys = None, additional_user_keys = None, research_environment = None, additional_security_group_ids = None, slurm_version = None, metadata_token = None, metadata_endpoint = None, additional_script = None,):
+    def __init__(
+        self,
+        flavor_name=None,
+        image_name=None,
+        public_key=None,
+        servername=None,
+        metadata=None,
+        volume_ids_path_new=None,
+        volume_ids_path_attach=None,
+        additional_owner_keys=None,
+        additional_user_keys=None,
+        research_environment=None,
+        additional_security_group_ids=None,
+        slurm_version=None,
+        metadata_token=None,
+        metadata_endpoint=None,
+        additional_script=None,
+    ):
         self.flavor_name = flavor_name
         self.image_name = image_name
         self.public_key = public_key
@@ -9920,41 +11989,69 @@ class start_server_args(object):
         self.additional_script = additional_script
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.flavor_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.flavor_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.image_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.public_key = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.public_key = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.servername = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.servername = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype153, _vtype154, _size152) = iprot.readMapBegin()
+                    _ktype153, _vtype154, _size152 = iprot.readMapBegin()
                     for _i156 in range(_size152):
-                        _key157 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val158 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key157 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val158 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key157] = _val158
                     iprot.readMapEnd()
                 else:
@@ -9962,13 +12059,21 @@ class start_server_args(object):
             elif fid == 7:
                 if ftype == TType.LIST:
                     self.volume_ids_path_new = []
-                    (_etype162, _size159) = iprot.readListBegin()
+                    _etype162, _size159 = iprot.readListBegin()
                     for _i163 in range(_size159):
                         _elem164 = {}
-                        (_ktype166, _vtype167, _size165) = iprot.readMapBegin()
+                        _ktype166, _vtype167, _size165 = iprot.readMapBegin()
                         for _i169 in range(_size165):
-                            _key170 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                            _val171 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                            _key170 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
+                            _val171 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
                             _elem164[_key170] = _val171
                         iprot.readMapEnd()
                         self.volume_ids_path_new.append(_elem164)
@@ -9978,13 +12083,21 @@ class start_server_args(object):
             elif fid == 8:
                 if ftype == TType.LIST:
                     self.volume_ids_path_attach = []
-                    (_etype175, _size172) = iprot.readListBegin()
+                    _etype175, _size172 = iprot.readListBegin()
                     for _i176 in range(_size172):
                         _elem177 = {}
-                        (_ktype179, _vtype180, _size178) = iprot.readMapBegin()
+                        _ktype179, _vtype180, _size178 = iprot.readMapBegin()
                         for _i182 in range(_size178):
-                            _key183 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                            _val184 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                            _key183 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
+                            _val184 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
                             _elem177[_key183] = _val184
                         iprot.readMapEnd()
                         self.volume_ids_path_attach.append(_elem177)
@@ -9994,9 +12107,13 @@ class start_server_args(object):
             elif fid == 9:
                 if ftype == TType.LIST:
                     self.additional_owner_keys = []
-                    (_etype188, _size185) = iprot.readListBegin()
+                    _etype188, _size185 = iprot.readListBegin()
                     for _i189 in range(_size185):
-                        _elem190 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem190 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_owner_keys.append(_elem190)
                     iprot.readListEnd()
                 else:
@@ -10004,46 +12121,74 @@ class start_server_args(object):
             elif fid == 10:
                 if ftype == TType.LIST:
                     self.additional_user_keys = []
-                    (_etype194, _size191) = iprot.readListBegin()
+                    _etype194, _size191 = iprot.readListBegin()
                     for _i195 in range(_size191):
-                        _elem196 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem196 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_user_keys.append(_elem196)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 11:
                 if ftype == TType.STRING:
-                    self.research_environment = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.research_environment = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 12:
                 if ftype == TType.LIST:
                     self.additional_security_group_ids = []
-                    (_etype200, _size197) = iprot.readListBegin()
+                    _etype200, _size197 = iprot.readListBegin()
                     for _i201 in range(_size197):
-                        _elem202 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem202 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_security_group_ids.append(_elem202)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 13:
                 if ftype == TType.STRING:
-                    self.slurm_version = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.slurm_version = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 14:
                 if ftype == TType.STRING:
-                    self.metadata_token = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_token = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 15:
                 if ftype == TType.STRING:
-                    self.metadata_endpoint = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 16:
                 if ftype == TType.STRING:
-                    self.additional_script = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.additional_script = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -10054,95 +12199,159 @@ class start_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_server_args')
+        oprot.writeStructBegin("start_server_args")
         if self.flavor_name is not None:
-            oprot.writeFieldBegin('flavor_name', TType.STRING, 1)
-            oprot.writeString(self.flavor_name.encode('utf-8') if sys.version_info[0] == 2 else self.flavor_name)
+            oprot.writeFieldBegin("flavor_name", TType.STRING, 1)
+            oprot.writeString(
+                self.flavor_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.flavor_name
+            )
             oprot.writeFieldEnd()
         if self.image_name is not None:
-            oprot.writeFieldBegin('image_name', TType.STRING, 2)
-            oprot.writeString(self.image_name.encode('utf-8') if sys.version_info[0] == 2 else self.image_name)
+            oprot.writeFieldBegin("image_name", TType.STRING, 2)
+            oprot.writeString(
+                self.image_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_name
+            )
             oprot.writeFieldEnd()
         if self.public_key is not None:
-            oprot.writeFieldBegin('public_key', TType.STRING, 3)
-            oprot.writeString(self.public_key.encode('utf-8') if sys.version_info[0] == 2 else self.public_key)
+            oprot.writeFieldBegin("public_key", TType.STRING, 3)
+            oprot.writeString(
+                self.public_key.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.public_key
+            )
             oprot.writeFieldEnd()
         if self.servername is not None:
-            oprot.writeFieldBegin('servername', TType.STRING, 4)
-            oprot.writeString(self.servername.encode('utf-8') if sys.version_info[0] == 2 else self.servername)
+            oprot.writeFieldBegin("servername", TType.STRING, 4)
+            oprot.writeString(
+                self.servername.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.servername
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 5)
+            oprot.writeFieldBegin("metadata", TType.MAP, 5)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter203, viter204 in self.metadata.items():
-                oprot.writeString(kiter203.encode('utf-8') if sys.version_info[0] == 2 else kiter203)
-                oprot.writeString(viter204.encode('utf-8') if sys.version_info[0] == 2 else viter204)
+                oprot.writeString(
+                    kiter203.encode("utf-8") if sys.version_info[0] == 2 else kiter203
+                )
+                oprot.writeString(
+                    viter204.encode("utf-8") if sys.version_info[0] == 2 else viter204
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.volume_ids_path_new is not None:
-            oprot.writeFieldBegin('volume_ids_path_new', TType.LIST, 7)
+            oprot.writeFieldBegin("volume_ids_path_new", TType.LIST, 7)
             oprot.writeListBegin(TType.MAP, len(self.volume_ids_path_new))
             for iter205 in self.volume_ids_path_new:
                 oprot.writeMapBegin(TType.STRING, TType.STRING, len(iter205))
                 for kiter206, viter207 in iter205.items():
-                    oprot.writeString(kiter206.encode('utf-8') if sys.version_info[0] == 2 else kiter206)
-                    oprot.writeString(viter207.encode('utf-8') if sys.version_info[0] == 2 else viter207)
+                    oprot.writeString(
+                        kiter206.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else kiter206
+                    )
+                    oprot.writeString(
+                        viter207.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else viter207
+                    )
                 oprot.writeMapEnd()
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.volume_ids_path_attach is not None:
-            oprot.writeFieldBegin('volume_ids_path_attach', TType.LIST, 8)
+            oprot.writeFieldBegin("volume_ids_path_attach", TType.LIST, 8)
             oprot.writeListBegin(TType.MAP, len(self.volume_ids_path_attach))
             for iter208 in self.volume_ids_path_attach:
                 oprot.writeMapBegin(TType.STRING, TType.STRING, len(iter208))
                 for kiter209, viter210 in iter208.items():
-                    oprot.writeString(kiter209.encode('utf-8') if sys.version_info[0] == 2 else kiter209)
-                    oprot.writeString(viter210.encode('utf-8') if sys.version_info[0] == 2 else viter210)
+                    oprot.writeString(
+                        kiter209.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else kiter209
+                    )
+                    oprot.writeString(
+                        viter210.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else viter210
+                    )
                 oprot.writeMapEnd()
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.additional_owner_keys is not None:
-            oprot.writeFieldBegin('additional_owner_keys', TType.LIST, 9)
+            oprot.writeFieldBegin("additional_owner_keys", TType.LIST, 9)
             oprot.writeListBegin(TType.STRING, len(self.additional_owner_keys))
             for iter211 in self.additional_owner_keys:
-                oprot.writeString(iter211.encode('utf-8') if sys.version_info[0] == 2 else iter211)
+                oprot.writeString(
+                    iter211.encode("utf-8") if sys.version_info[0] == 2 else iter211
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.additional_user_keys is not None:
-            oprot.writeFieldBegin('additional_user_keys', TType.LIST, 10)
+            oprot.writeFieldBegin("additional_user_keys", TType.LIST, 10)
             oprot.writeListBegin(TType.STRING, len(self.additional_user_keys))
             for iter212 in self.additional_user_keys:
-                oprot.writeString(iter212.encode('utf-8') if sys.version_info[0] == 2 else iter212)
+                oprot.writeString(
+                    iter212.encode("utf-8") if sys.version_info[0] == 2 else iter212
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.research_environment is not None:
-            oprot.writeFieldBegin('research_environment', TType.STRING, 11)
-            oprot.writeString(self.research_environment.encode('utf-8') if sys.version_info[0] == 2 else self.research_environment)
+            oprot.writeFieldBegin("research_environment", TType.STRING, 11)
+            oprot.writeString(
+                self.research_environment.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.research_environment
+            )
             oprot.writeFieldEnd()
         if self.additional_security_group_ids is not None:
-            oprot.writeFieldBegin('additional_security_group_ids', TType.LIST, 12)
+            oprot.writeFieldBegin("additional_security_group_ids", TType.LIST, 12)
             oprot.writeListBegin(TType.STRING, len(self.additional_security_group_ids))
             for iter213 in self.additional_security_group_ids:
-                oprot.writeString(iter213.encode('utf-8') if sys.version_info[0] == 2 else iter213)
+                oprot.writeString(
+                    iter213.encode("utf-8") if sys.version_info[0] == 2 else iter213
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.slurm_version is not None:
-            oprot.writeFieldBegin('slurm_version', TType.STRING, 13)
-            oprot.writeString(self.slurm_version.encode('utf-8') if sys.version_info[0] == 2 else self.slurm_version)
+            oprot.writeFieldBegin("slurm_version", TType.STRING, 13)
+            oprot.writeString(
+                self.slurm_version.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.slurm_version
+            )
             oprot.writeFieldEnd()
         if self.metadata_token is not None:
-            oprot.writeFieldBegin('metadata_token', TType.STRING, 14)
-            oprot.writeString(self.metadata_token.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_token)
+            oprot.writeFieldBegin("metadata_token", TType.STRING, 14)
+            oprot.writeString(
+                self.metadata_token.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_token
+            )
             oprot.writeFieldEnd()
         if self.metadata_endpoint is not None:
-            oprot.writeFieldBegin('metadata_endpoint', TType.STRING, 15)
-            oprot.writeString(self.metadata_endpoint.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_endpoint)
+            oprot.writeFieldBegin("metadata_endpoint", TType.STRING, 15)
+            oprot.writeString(
+                self.metadata_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_endpoint
+            )
             oprot.writeFieldEnd()
         if self.additional_script is not None:
-            oprot.writeFieldBegin('additional_script', TType.STRING, 16)
-            oprot.writeString(self.additional_script.encode('utf-8') if sys.version_info[0] == 2 else self.additional_script)
+            oprot.writeFieldBegin("additional_script", TType.STRING, 16)
+            oprot.writeString(
+                self.additional_script.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.additional_script
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -10151,34 +12360,125 @@ class start_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_server_args)
 start_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'flavor_name', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'image_name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'public_key', 'UTF8', None, ),  # 3
-    (4, TType.STRING, 'servername', 'UTF8', None, ),  # 4
-    (5, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 5
+    (
+        1,
+        TType.STRING,
+        "flavor_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "image_name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "public_key",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRING,
+        "servername",
+        "UTF8",
+        None,
+    ),  # 4
+    (
+        5,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 5
     None,  # 6
-    (7, TType.LIST, 'volume_ids_path_new', (TType.MAP, (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), False), None, ),  # 7
-    (8, TType.LIST, 'volume_ids_path_attach', (TType.MAP, (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), False), None, ),  # 8
-    (9, TType.LIST, 'additional_owner_keys', (TType.STRING, 'UTF8', False), None, ),  # 9
-    (10, TType.LIST, 'additional_user_keys', (TType.STRING, 'UTF8', False), None, ),  # 10
-    (11, TType.STRING, 'research_environment', 'UTF8', None, ),  # 11
-    (12, TType.LIST, 'additional_security_group_ids', (TType.STRING, 'UTF8', False), None, ),  # 12
-    (13, TType.STRING, 'slurm_version', 'UTF8', None, ),  # 13
-    (14, TType.STRING, 'metadata_token', 'UTF8', None, ),  # 14
-    (15, TType.STRING, 'metadata_endpoint', 'UTF8', None, ),  # 15
-    (16, TType.STRING, 'additional_script', 'UTF8', None, ),  # 16
+    (
+        7,
+        TType.LIST,
+        "volume_ids_path_new",
+        (TType.MAP, (TType.STRING, "UTF8", TType.STRING, "UTF8", False), False),
+        None,
+    ),  # 7
+    (
+        8,
+        TType.LIST,
+        "volume_ids_path_attach",
+        (TType.MAP, (TType.STRING, "UTF8", TType.STRING, "UTF8", False), False),
+        None,
+    ),  # 8
+    (
+        9,
+        TType.LIST,
+        "additional_owner_keys",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 9
+    (
+        10,
+        TType.LIST,
+        "additional_user_keys",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 10
+    (
+        11,
+        TType.STRING,
+        "research_environment",
+        "UTF8",
+        None,
+    ),  # 11
+    (
+        12,
+        TType.LIST,
+        "additional_security_group_ids",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 12
+    (
+        13,
+        TType.STRING,
+        "slurm_version",
+        "UTF8",
+        None,
+    ),  # 13
+    (
+        14,
+        TType.STRING,
+        "metadata_token",
+        "UTF8",
+        None,
+    ),  # 14
+    (
+        15,
+        TType.STRING,
+        "metadata_endpoint",
+        "UTF8",
+        None,
+    ),  # 15
+    (
+        16,
+        TType.STRING,
+        "additional_script",
+        "UTF8",
+        None,
+    ),  # 16
 )
 
 
@@ -10193,10 +12493,18 @@ class start_server_result(object):
      - o
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, r = None, i = None, f = None, o = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        r=None,
+        i=None,
+        f=None,
+        o=None,
+    ):
         self.success = success
         self.e = e
         self.r = r
@@ -10205,17 +12513,25 @@ class start_server_result(object):
         self.o = o
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -10251,31 +12567,37 @@ class start_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_server_result')
+        oprot.writeStructBegin("start_server_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 2)
+            oprot.writeFieldBegin("r", TType.STRUCT, 2)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.i is not None:
-            oprot.writeFieldBegin('i', TType.STRUCT, 5)
+            oprot.writeFieldBegin("i", TType.STRUCT, 5)
             self.i.write(oprot)
             oprot.writeFieldEnd()
         if self.f is not None:
-            oprot.writeFieldBegin('f', TType.STRUCT, 6)
+            oprot.writeFieldBegin("f", TType.STRUCT, 6)
             self.f.write(oprot)
             oprot.writeFieldEnd()
         if self.o is not None:
-            oprot.writeFieldBegin('o', TType.STRUCT, 7)
+            oprot.writeFieldBegin("o", TType.STRUCT, 7)
             self.o.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -10285,39 +12607,79 @@ class start_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_server_result)
 start_server_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [NameAlreadyUsedException, None], None, ),  # 1
-    (2, TType.STRUCT, 'r', [ResourceNotAvailableException, None], None, ),  # 2
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [NameAlreadyUsedException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "r",
+        [ResourceNotAvailableException, None],
+        None,
+    ),  # 2
     None,  # 3
     None,  # 4
-    (5, TType.STRUCT, 'i', [ImageNotFoundException, None], None, ),  # 5
-    (6, TType.STRUCT, 'f', [FlavorNotFoundException, None], None, ),  # 6
-    (7, TType.STRUCT, 'o', [DefaultException, None], None, ),  # 7
+    (
+        5,
+        TType.STRUCT,
+        "i",
+        [ImageNotFoundException, None],
+        None,
+    ),  # 5
+    (
+        6,
+        TType.STRUCT,
+        "f",
+        [FlavorNotFoundException, None],
+        None,
+    ),  # 6
+    (
+        7,
+        TType.STRUCT,
+        "o",
+        [DefaultException, None],
+        None,
+    ),  # 7
 )
 
 
 class is_bibigrid_available_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -10328,9 +12690,11 @@ class is_bibigrid_available_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_bibigrid_available_args')
+        oprot.writeStructBegin("is_bibigrid_available_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -10338,18 +12702,18 @@ class is_bibigrid_available_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_bibigrid_available_args)
-is_bibigrid_available_args.thrift_spec = (
-)
+is_bibigrid_available_args.thrift_spec = ()
 
 
 class is_bibigrid_available_result(object):
@@ -10358,19 +12722,26 @@ class is_bibigrid_available_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -10386,11 +12757,13 @@ class is_bibigrid_available_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_bibigrid_available_result')
+        oprot.writeStructBegin("is_bibigrid_available_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -10400,32 +12773,42 @@ class is_bibigrid_available_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_bibigrid_available_result)
 is_bibigrid_available_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
 )
 
 
 class is_openstack_connection_available_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -10436,9 +12819,11 @@ class is_openstack_connection_available_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_openstack_connection_available_args')
+        oprot.writeStructBegin("is_openstack_connection_available_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -10446,18 +12831,18 @@ class is_openstack_connection_available_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_openstack_connection_available_args)
-is_openstack_connection_available_args.thrift_spec = (
-)
+is_openstack_connection_available_args.thrift_spec = ()
 
 
 class is_openstack_connection_available_result(object):
@@ -10466,19 +12851,26 @@ class is_openstack_connection_available_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -10494,11 +12886,13 @@ class is_openstack_connection_available_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_openstack_connection_available_result')
+        oprot.writeStructBegin("is_openstack_connection_available_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -10508,32 +12902,42 @@ class is_openstack_connection_available_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_openstack_connection_available_result)
 is_openstack_connection_available_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
 )
 
 
 class get_health_status_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -10544,9 +12948,11 @@ class get_health_status_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_health_status_args')
+        oprot.writeStructBegin("get_health_status_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -10554,18 +12960,18 @@ class get_health_status_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_health_status_args)
-get_health_status_args.thrift_spec = (
-)
+get_health_status_args.thrift_spec = ()
 
 
 class get_health_status_result(object):
@@ -10574,19 +12980,26 @@ class get_health_status_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -10603,11 +13016,13 @@ class get_health_status_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_health_status_result')
+        oprot.writeStructBegin("get_health_status_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -10617,18 +13032,25 @@ class get_health_status_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_health_status_result)
 get_health_status_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [SystemHealth, None], None, ),  # 0
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [SystemHealth, None],
+        None,
+    ),  # 0
 )
 
 
@@ -10639,30 +13061,46 @@ class detach_ip_from_server_args(object):
      - floating_ip
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_id = None, floating_ip = None,):
+    def __init__(
+        self,
+        server_id=None,
+        floating_ip=None,
+    ):
         self.server_id = server_id
         self.floating_ip = floating_ip
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.floating_ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.floating_ip = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -10673,16 +13111,26 @@ class detach_ip_from_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('detach_ip_from_server_args')
+        oprot.writeStructBegin("detach_ip_from_server_args")
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 1)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 1)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         if self.floating_ip is not None:
-            oprot.writeFieldBegin('floating_ip', TType.STRING, 2)
-            oprot.writeString(self.floating_ip.encode('utf-8') if sys.version_info[0] == 2 else self.floating_ip)
+            oprot.writeFieldBegin("floating_ip", TType.STRING, 2)
+            oprot.writeString(
+                self.floating_ip.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.floating_ip
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -10691,20 +13139,33 @@ class detach_ip_from_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(detach_ip_from_server_args)
 detach_ip_from_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'server_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'floating_ip', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "floating_ip",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -10714,19 +13175,26 @@ class detach_ip_from_server_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, s = None,):
+    def __init__(
+        self,
+        s=None,
+    ):
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -10742,11 +13210,13 @@ class detach_ip_from_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('detach_ip_from_server_result')
+        oprot.writeStructBegin("detach_ip_from_server_result")
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 1)
+            oprot.writeFieldBegin("s", TType.STRUCT, 1)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -10756,19 +13226,26 @@ class detach_ip_from_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(detach_ip_from_server_result)
 detach_ip_from_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -10790,10 +13267,25 @@ class start_server_with_custom_key_args(object):
      - additional_script
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, flavor_name = None, image_name = None, servername = None, metadata = None, research_environment = None, volume_ids_path_new = None, volume_ids_path_attach = None, additional_security_group_ids = None, additional_owner_keys = None, additional_user_keys = None, metadata_token = None, metadata_endpoint = None, additional_script = None,):
+    def __init__(
+        self,
+        flavor_name=None,
+        image_name=None,
+        servername=None,
+        metadata=None,
+        research_environment=None,
+        volume_ids_path_new=None,
+        volume_ids_path_attach=None,
+        additional_security_group_ids=None,
+        additional_owner_keys=None,
+        additional_user_keys=None,
+        metadata_token=None,
+        metadata_endpoint=None,
+        additional_script=None,
+    ):
         self.flavor_name = flavor_name
         self.image_name = image_name
         self.servername = servername
@@ -10809,55 +13301,91 @@ class start_server_with_custom_key_args(object):
         self.additional_script = additional_script
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.flavor_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.flavor_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.image_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.servername = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.servername = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype215, _vtype216, _size214) = iprot.readMapBegin()
+                    _ktype215, _vtype216, _size214 = iprot.readMapBegin()
                     for _i218 in range(_size214):
-                        _key219 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val220 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key219 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val220 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key219] = _val220
                     iprot.readMapEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.research_environment = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.research_environment = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.LIST:
                     self.volume_ids_path_new = []
-                    (_etype224, _size221) = iprot.readListBegin()
+                    _etype224, _size221 = iprot.readListBegin()
                     for _i225 in range(_size221):
                         _elem226 = {}
-                        (_ktype228, _vtype229, _size227) = iprot.readMapBegin()
+                        _ktype228, _vtype229, _size227 = iprot.readMapBegin()
                         for _i231 in range(_size227):
-                            _key232 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                            _val233 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                            _key232 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
+                            _val233 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
                             _elem226[_key232] = _val233
                         iprot.readMapEnd()
                         self.volume_ids_path_new.append(_elem226)
@@ -10867,13 +13395,21 @@ class start_server_with_custom_key_args(object):
             elif fid == 8:
                 if ftype == TType.LIST:
                     self.volume_ids_path_attach = []
-                    (_etype237, _size234) = iprot.readListBegin()
+                    _etype237, _size234 = iprot.readListBegin()
                     for _i238 in range(_size234):
                         _elem239 = {}
-                        (_ktype241, _vtype242, _size240) = iprot.readMapBegin()
+                        _ktype241, _vtype242, _size240 = iprot.readMapBegin()
                         for _i244 in range(_size240):
-                            _key245 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                            _val246 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                            _key245 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
+                            _val246 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
                             _elem239[_key245] = _val246
                         iprot.readMapEnd()
                         self.volume_ids_path_attach.append(_elem239)
@@ -10883,9 +13419,13 @@ class start_server_with_custom_key_args(object):
             elif fid == 9:
                 if ftype == TType.LIST:
                     self.additional_security_group_ids = []
-                    (_etype250, _size247) = iprot.readListBegin()
+                    _etype250, _size247 = iprot.readListBegin()
                     for _i251 in range(_size247):
-                        _elem252 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem252 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_security_group_ids.append(_elem252)
                     iprot.readListEnd()
                 else:
@@ -10893,9 +13433,13 @@ class start_server_with_custom_key_args(object):
             elif fid == 10:
                 if ftype == TType.LIST:
                     self.additional_owner_keys = []
-                    (_etype256, _size253) = iprot.readListBegin()
+                    _etype256, _size253 = iprot.readListBegin()
                     for _i257 in range(_size253):
-                        _elem258 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem258 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_owner_keys.append(_elem258)
                     iprot.readListEnd()
                 else:
@@ -10903,26 +13447,42 @@ class start_server_with_custom_key_args(object):
             elif fid == 11:
                 if ftype == TType.LIST:
                     self.additional_user_keys = []
-                    (_etype262, _size259) = iprot.readListBegin()
+                    _etype262, _size259 = iprot.readListBegin()
                     for _i263 in range(_size259):
-                        _elem264 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem264 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.additional_user_keys.append(_elem264)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 12:
                 if ftype == TType.STRING:
-                    self.metadata_token = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_token = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 13:
                 if ftype == TType.STRING:
-                    self.metadata_endpoint = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 14:
                 if ftype == TType.STRING:
-                    self.additional_script = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.additional_script = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -10933,87 +13493,143 @@ class start_server_with_custom_key_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_server_with_custom_key_args')
+        oprot.writeStructBegin("start_server_with_custom_key_args")
         if self.flavor_name is not None:
-            oprot.writeFieldBegin('flavor_name', TType.STRING, 1)
-            oprot.writeString(self.flavor_name.encode('utf-8') if sys.version_info[0] == 2 else self.flavor_name)
+            oprot.writeFieldBegin("flavor_name", TType.STRING, 1)
+            oprot.writeString(
+                self.flavor_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.flavor_name
+            )
             oprot.writeFieldEnd()
         if self.image_name is not None:
-            oprot.writeFieldBegin('image_name', TType.STRING, 2)
-            oprot.writeString(self.image_name.encode('utf-8') if sys.version_info[0] == 2 else self.image_name)
+            oprot.writeFieldBegin("image_name", TType.STRING, 2)
+            oprot.writeString(
+                self.image_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_name
+            )
             oprot.writeFieldEnd()
         if self.servername is not None:
-            oprot.writeFieldBegin('servername', TType.STRING, 3)
-            oprot.writeString(self.servername.encode('utf-8') if sys.version_info[0] == 2 else self.servername)
+            oprot.writeFieldBegin("servername", TType.STRING, 3)
+            oprot.writeString(
+                self.servername.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.servername
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 4)
+            oprot.writeFieldBegin("metadata", TType.MAP, 4)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter265, viter266 in self.metadata.items():
-                oprot.writeString(kiter265.encode('utf-8') if sys.version_info[0] == 2 else kiter265)
-                oprot.writeString(viter266.encode('utf-8') if sys.version_info[0] == 2 else viter266)
+                oprot.writeString(
+                    kiter265.encode("utf-8") if sys.version_info[0] == 2 else kiter265
+                )
+                oprot.writeString(
+                    viter266.encode("utf-8") if sys.version_info[0] == 2 else viter266
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.research_environment is not None:
-            oprot.writeFieldBegin('research_environment', TType.STRING, 5)
-            oprot.writeString(self.research_environment.encode('utf-8') if sys.version_info[0] == 2 else self.research_environment)
+            oprot.writeFieldBegin("research_environment", TType.STRING, 5)
+            oprot.writeString(
+                self.research_environment.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.research_environment
+            )
             oprot.writeFieldEnd()
         if self.volume_ids_path_new is not None:
-            oprot.writeFieldBegin('volume_ids_path_new', TType.LIST, 7)
+            oprot.writeFieldBegin("volume_ids_path_new", TType.LIST, 7)
             oprot.writeListBegin(TType.MAP, len(self.volume_ids_path_new))
             for iter267 in self.volume_ids_path_new:
                 oprot.writeMapBegin(TType.STRING, TType.STRING, len(iter267))
                 for kiter268, viter269 in iter267.items():
-                    oprot.writeString(kiter268.encode('utf-8') if sys.version_info[0] == 2 else kiter268)
-                    oprot.writeString(viter269.encode('utf-8') if sys.version_info[0] == 2 else viter269)
+                    oprot.writeString(
+                        kiter268.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else kiter268
+                    )
+                    oprot.writeString(
+                        viter269.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else viter269
+                    )
                 oprot.writeMapEnd()
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.volume_ids_path_attach is not None:
-            oprot.writeFieldBegin('volume_ids_path_attach', TType.LIST, 8)
+            oprot.writeFieldBegin("volume_ids_path_attach", TType.LIST, 8)
             oprot.writeListBegin(TType.MAP, len(self.volume_ids_path_attach))
             for iter270 in self.volume_ids_path_attach:
                 oprot.writeMapBegin(TType.STRING, TType.STRING, len(iter270))
                 for kiter271, viter272 in iter270.items():
-                    oprot.writeString(kiter271.encode('utf-8') if sys.version_info[0] == 2 else kiter271)
-                    oprot.writeString(viter272.encode('utf-8') if sys.version_info[0] == 2 else viter272)
+                    oprot.writeString(
+                        kiter271.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else kiter271
+                    )
+                    oprot.writeString(
+                        viter272.encode("utf-8")
+                        if sys.version_info[0] == 2
+                        else viter272
+                    )
                 oprot.writeMapEnd()
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.additional_security_group_ids is not None:
-            oprot.writeFieldBegin('additional_security_group_ids', TType.LIST, 9)
+            oprot.writeFieldBegin("additional_security_group_ids", TType.LIST, 9)
             oprot.writeListBegin(TType.STRING, len(self.additional_security_group_ids))
             for iter273 in self.additional_security_group_ids:
-                oprot.writeString(iter273.encode('utf-8') if sys.version_info[0] == 2 else iter273)
+                oprot.writeString(
+                    iter273.encode("utf-8") if sys.version_info[0] == 2 else iter273
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.additional_owner_keys is not None:
-            oprot.writeFieldBegin('additional_owner_keys', TType.LIST, 10)
+            oprot.writeFieldBegin("additional_owner_keys", TType.LIST, 10)
             oprot.writeListBegin(TType.STRING, len(self.additional_owner_keys))
             for iter274 in self.additional_owner_keys:
-                oprot.writeString(iter274.encode('utf-8') if sys.version_info[0] == 2 else iter274)
+                oprot.writeString(
+                    iter274.encode("utf-8") if sys.version_info[0] == 2 else iter274
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.additional_user_keys is not None:
-            oprot.writeFieldBegin('additional_user_keys', TType.LIST, 11)
+            oprot.writeFieldBegin("additional_user_keys", TType.LIST, 11)
             oprot.writeListBegin(TType.STRING, len(self.additional_user_keys))
             for iter275 in self.additional_user_keys:
-                oprot.writeString(iter275.encode('utf-8') if sys.version_info[0] == 2 else iter275)
+                oprot.writeString(
+                    iter275.encode("utf-8") if sys.version_info[0] == 2 else iter275
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.metadata_token is not None:
-            oprot.writeFieldBegin('metadata_token', TType.STRING, 12)
-            oprot.writeString(self.metadata_token.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_token)
+            oprot.writeFieldBegin("metadata_token", TType.STRING, 12)
+            oprot.writeString(
+                self.metadata_token.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_token
+            )
             oprot.writeFieldEnd()
         if self.metadata_endpoint is not None:
-            oprot.writeFieldBegin('metadata_endpoint', TType.STRING, 13)
-            oprot.writeString(self.metadata_endpoint.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_endpoint)
+            oprot.writeFieldBegin("metadata_endpoint", TType.STRING, 13)
+            oprot.writeString(
+                self.metadata_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_endpoint
+            )
             oprot.writeFieldEnd()
         if self.additional_script is not None:
-            oprot.writeFieldBegin('additional_script', TType.STRING, 14)
-            oprot.writeString(self.additional_script.encode('utf-8') if sys.version_info[0] == 2 else self.additional_script)
+            oprot.writeFieldBegin("additional_script", TType.STRING, 14)
+            oprot.writeString(
+                self.additional_script.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.additional_script
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11022,32 +13638,111 @@ class start_server_with_custom_key_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_server_with_custom_key_args)
 start_server_with_custom_key_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'flavor_name', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'image_name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'servername', 'UTF8', None, ),  # 3
-    (4, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 4
-    (5, TType.STRING, 'research_environment', 'UTF8', None, ),  # 5
+    (
+        1,
+        TType.STRING,
+        "flavor_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "image_name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "servername",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 4
+    (
+        5,
+        TType.STRING,
+        "research_environment",
+        "UTF8",
+        None,
+    ),  # 5
     None,  # 6
-    (7, TType.LIST, 'volume_ids_path_new', (TType.MAP, (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), False), None, ),  # 7
-    (8, TType.LIST, 'volume_ids_path_attach', (TType.MAP, (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), False), None, ),  # 8
-    (9, TType.LIST, 'additional_security_group_ids', (TType.STRING, 'UTF8', False), None, ),  # 9
-    (10, TType.LIST, 'additional_owner_keys', (TType.STRING, 'UTF8', False), None, ),  # 10
-    (11, TType.LIST, 'additional_user_keys', (TType.STRING, 'UTF8', False), None, ),  # 11
-    (12, TType.STRING, 'metadata_token', 'UTF8', None, ),  # 12
-    (13, TType.STRING, 'metadata_endpoint', 'UTF8', None, ),  # 13
-    (14, TType.STRING, 'additional_script', 'UTF8', None, ),  # 14
+    (
+        7,
+        TType.LIST,
+        "volume_ids_path_new",
+        (TType.MAP, (TType.STRING, "UTF8", TType.STRING, "UTF8", False), False),
+        None,
+    ),  # 7
+    (
+        8,
+        TType.LIST,
+        "volume_ids_path_attach",
+        (TType.MAP, (TType.STRING, "UTF8", TType.STRING, "UTF8", False), False),
+        None,
+    ),  # 8
+    (
+        9,
+        TType.LIST,
+        "additional_security_group_ids",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 9
+    (
+        10,
+        TType.LIST,
+        "additional_owner_keys",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 10
+    (
+        11,
+        TType.LIST,
+        "additional_user_keys",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 11
+    (
+        12,
+        TType.STRING,
+        "metadata_token",
+        "UTF8",
+        None,
+    ),  # 12
+    (
+        13,
+        TType.STRING,
+        "metadata_endpoint",
+        "UTF8",
+        None,
+    ),  # 13
+    (
+        14,
+        TType.STRING,
+        "additional_script",
+        "UTF8",
+        None,
+    ),  # 14
 )
 
 
@@ -11062,10 +13757,18 @@ class start_server_with_custom_key_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, r = None, i = None, f = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        r=None,
+        i=None,
+        f=None,
+        d=None,
+    ):
         self.success = success
         self.e = e
         self.r = r
@@ -11074,17 +13777,25 @@ class start_server_with_custom_key_result(object):
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -11120,31 +13831,37 @@ class start_server_with_custom_key_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_server_with_custom_key_result')
+        oprot.writeStructBegin("start_server_with_custom_key_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 2)
+            oprot.writeFieldBegin("r", TType.STRUCT, 2)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.i is not None:
-            oprot.writeFieldBegin('i', TType.STRUCT, 3)
+            oprot.writeFieldBegin("i", TType.STRUCT, 3)
             self.i.write(oprot)
             oprot.writeFieldEnd()
         if self.f is not None:
-            oprot.writeFieldBegin('f', TType.STRUCT, 4)
+            oprot.writeFieldBegin("f", TType.STRUCT, 4)
             self.f.write(oprot)
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 5)
+            oprot.writeFieldBegin("d", TType.STRUCT, 5)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -11154,23 +13871,60 @@ class start_server_with_custom_key_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_server_with_custom_key_result)
 start_server_with_custom_key_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [NameAlreadyUsedException, None], None, ),  # 1
-    (2, TType.STRUCT, 'r', [ResourceNotAvailableException, None], None, ),  # 2
-    (3, TType.STRUCT, 'i', [ImageNotFoundException, None], None, ),  # 3
-    (4, TType.STRUCT, 'f', [FlavorNotFoundException, None], None, ),  # 4
-    (5, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 5
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [NameAlreadyUsedException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "r",
+        [ResourceNotAvailableException, None],
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRUCT,
+        "i",
+        [ImageNotFoundException, None],
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRUCT,
+        "f",
+        [FlavorNotFoundException, None],
+        None,
+    ),  # 4
+    (
+        5,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 5
 )
 
 
@@ -11180,24 +13934,35 @@ class exist_server_args(object):
      - name
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, name = None,):
+    def __init__(
+        self,
+        name=None,
+    ):
         self.name = name
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -11208,12 +13973,16 @@ class exist_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('exist_server_args')
+        oprot.writeStructBegin("exist_server_args")
         if self.name is not None:
-            oprot.writeFieldBegin('name', TType.STRING, 1)
-            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
+            oprot.writeFieldBegin("name", TType.STRING, 1)
+            oprot.writeString(
+                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11222,19 +13991,26 @@ class exist_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(exist_server_args)
 exist_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'name', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "name",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -11244,19 +14020,26 @@ class exist_server_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -11272,11 +14055,13 @@ class exist_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('exist_server_result')
+        oprot.writeStructBegin("exist_server_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -11286,18 +14071,25 @@ class exist_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(exist_server_result)
 exist_server_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
 )
 
 
@@ -11313,10 +14105,19 @@ class create_and_deploy_playbook_args(object):
      - base_url
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, public_key = None, openstack_id = None, conda_packages = None, research_environment_template = None, apt_packages = None, create_only_backend = None, base_url = None,):
+    def __init__(
+        self,
+        public_key=None,
+        openstack_id=None,
+        conda_packages=None,
+        research_environment_template=None,
+        apt_packages=None,
+        create_only_backend=None,
+        base_url=None,
+    ):
         self.public_key = public_key
         self.openstack_id = openstack_id
         self.conda_packages = conda_packages
@@ -11326,28 +14127,40 @@ class create_and_deploy_playbook_args(object):
         self.base_url = base_url
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.public_key = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.public_key = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.LIST:
                     self.conda_packages = []
-                    (_etype279, _size276) = iprot.readListBegin()
+                    _etype279, _size276 = iprot.readListBegin()
                     for _i280 in range(_size276):
                         _elem281 = CondaPackage()
                         _elem281.read(iprot)
@@ -11357,15 +14170,23 @@ class create_and_deploy_playbook_args(object):
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.research_environment_template = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.research_environment_template = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.LIST:
                     self.apt_packages = []
-                    (_etype285, _size282) = iprot.readListBegin()
+                    _etype285, _size282 = iprot.readListBegin()
                     for _i286 in range(_size282):
-                        _elem287 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem287 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.apt_packages.append(_elem287)
                     iprot.readListEnd()
                 else:
@@ -11377,7 +14198,11 @@ class create_and_deploy_playbook_args(object):
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.base_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.base_url = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -11388,42 +14213,62 @@ class create_and_deploy_playbook_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_and_deploy_playbook_args')
+        oprot.writeStructBegin("create_and_deploy_playbook_args")
         if self.public_key is not None:
-            oprot.writeFieldBegin('public_key', TType.STRING, 1)
-            oprot.writeString(self.public_key.encode('utf-8') if sys.version_info[0] == 2 else self.public_key)
+            oprot.writeFieldBegin("public_key", TType.STRING, 1)
+            oprot.writeString(
+                self.public_key.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.public_key
+            )
             oprot.writeFieldEnd()
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 2)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 2)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.conda_packages is not None:
-            oprot.writeFieldBegin('conda_packages', TType.LIST, 3)
+            oprot.writeFieldBegin("conda_packages", TType.LIST, 3)
             oprot.writeListBegin(TType.STRUCT, len(self.conda_packages))
             for iter288 in self.conda_packages:
                 iter288.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.research_environment_template is not None:
-            oprot.writeFieldBegin('research_environment_template', TType.STRING, 4)
-            oprot.writeString(self.research_environment_template.encode('utf-8') if sys.version_info[0] == 2 else self.research_environment_template)
+            oprot.writeFieldBegin("research_environment_template", TType.STRING, 4)
+            oprot.writeString(
+                self.research_environment_template.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.research_environment_template
+            )
             oprot.writeFieldEnd()
         if self.apt_packages is not None:
-            oprot.writeFieldBegin('apt_packages', TType.LIST, 5)
+            oprot.writeFieldBegin("apt_packages", TType.LIST, 5)
             oprot.writeListBegin(TType.STRING, len(self.apt_packages))
             for iter289 in self.apt_packages:
-                oprot.writeString(iter289.encode('utf-8') if sys.version_info[0] == 2 else iter289)
+                oprot.writeString(
+                    iter289.encode("utf-8") if sys.version_info[0] == 2 else iter289
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.create_only_backend is not None:
-            oprot.writeFieldBegin('create_only_backend', TType.BOOL, 6)
+            oprot.writeFieldBegin("create_only_backend", TType.BOOL, 6)
             oprot.writeBool(self.create_only_backend)
             oprot.writeFieldEnd()
         if self.base_url is not None:
-            oprot.writeFieldBegin('base_url', TType.STRING, 7)
-            oprot.writeString(self.base_url.encode('utf-8') if sys.version_info[0] == 2 else self.base_url)
+            oprot.writeFieldBegin("base_url", TType.STRING, 7)
+            oprot.writeString(
+                self.base_url.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.base_url
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11432,25 +14277,68 @@ class create_and_deploy_playbook_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_and_deploy_playbook_args)
 create_and_deploy_playbook_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'public_key', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 2
-    (3, TType.LIST, 'conda_packages', (TType.STRUCT, [CondaPackage, None], False), None, ),  # 3
-    (4, TType.STRING, 'research_environment_template', 'UTF8', None, ),  # 4
-    (5, TType.LIST, 'apt_packages', (TType.STRING, 'UTF8', False), None, ),  # 5
-    (6, TType.BOOL, 'create_only_backend', None, None, ),  # 6
-    (7, TType.STRING, 'base_url', 'UTF8', None, ),  # 7
+    (
+        1,
+        TType.STRING,
+        "public_key",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.LIST,
+        "conda_packages",
+        (TType.STRUCT, [CondaPackage, None], False),
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRING,
+        "research_environment_template",
+        "UTF8",
+        None,
+    ),  # 4
+    (
+        5,
+        TType.LIST,
+        "apt_packages",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 5
+    (
+        6,
+        TType.BOOL,
+        "create_only_backend",
+        None,
+        None,
+    ),  # 6
+    (
+        7,
+        TType.STRING,
+        "base_url",
+        "UTF8",
+        None,
+    ),  # 7
 )
 
 
@@ -11461,20 +14349,28 @@ class create_and_deploy_playbook_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, s = None,):
+    def __init__(
+        self,
+        success=None,
+        s=None,
+    ):
         self.success = success
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -11495,15 +14391,17 @@ class create_and_deploy_playbook_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_and_deploy_playbook_result')
+        oprot.writeStructBegin("create_and_deploy_playbook_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.I32, 0)
+            oprot.writeFieldBegin("success", TType.I32, 0)
             oprot.writeI32(self.success)
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 1)
+            oprot.writeFieldBegin("s", TType.STRUCT, 1)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -11513,19 +14411,32 @@ class create_and_deploy_playbook_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_and_deploy_playbook_result)
 create_and_deploy_playbook_result.thrift_spec = (
-    (0, TType.I32, 'success', None, None, ),  # 0
-    (1, TType.STRUCT, 's', [ServerNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.I32,
+        "success",
+        None,
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "s",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -11535,24 +14446,35 @@ class get_playbook_logs_args(object):
      - openstack_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -11563,12 +14485,18 @@ class get_playbook_logs_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_playbook_logs_args')
+        oprot.writeStructBegin("get_playbook_logs_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11577,19 +14505,26 @@ class get_playbook_logs_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_playbook_logs_args)
 get_playbook_logs_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -11600,20 +14535,28 @@ class get_playbook_logs_result(object):
      - p
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, p = None,):
+    def __init__(
+        self,
+        success=None,
+        p=None,
+    ):
         self.success = success
         self.p = p
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -11635,15 +14578,17 @@ class get_playbook_logs_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_playbook_logs_result')
+        oprot.writeStructBegin("get_playbook_logs_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.p is not None:
-            oprot.writeFieldBegin('p', TType.STRUCT, 1)
+            oprot.writeFieldBegin("p", TType.STRUCT, 1)
             self.p.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -11653,33 +14598,49 @@ class get_playbook_logs_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_playbook_logs_result)
 get_playbook_logs_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [PlaybookResult, None], None, ),  # 0
-    (1, TType.STRUCT, 'p', [PlaybookNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [PlaybookResult, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "p",
+        [PlaybookNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
 class has_forc_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -11690,9 +14651,11 @@ class has_forc_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('has_forc_args')
+        oprot.writeStructBegin("has_forc_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -11700,18 +14663,18 @@ class has_forc_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(has_forc_args)
-has_forc_args.thrift_spec = (
-)
+has_forc_args.thrift_spec = ()
 
 
 class has_forc_result(object):
@@ -11720,19 +14683,26 @@ class has_forc_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -11748,11 +14718,13 @@ class has_forc_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('has_forc_result')
+        oprot.writeStructBegin("has_forc_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -11762,32 +14734,42 @@ class has_forc_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(has_forc_result)
 has_forc_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
 )
 
 
 class get_forc_access_url_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -11798,9 +14780,11 @@ class get_forc_access_url_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_forc_access_url_args')
+        oprot.writeStructBegin("get_forc_access_url_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -11808,18 +14792,18 @@ class get_forc_access_url_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_forc_access_url_args)
-get_forc_access_url_args.thrift_spec = (
-)
+get_forc_access_url_args.thrift_spec = ()
 
 
 class get_forc_access_url_result(object):
@@ -11828,24 +14812,35 @@ class get_forc_access_url_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -11856,12 +14851,18 @@ class get_forc_access_url_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_forc_access_url_result')
+        oprot.writeStructBegin("get_forc_access_url_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11870,18 +14871,25 @@ class get_forc_access_url_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_forc_access_url_result)
 get_forc_access_url_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
 )
 
 
@@ -11894,42 +14902,68 @@ class create_backend_args(object):
      - upstream_url
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, owner = None, user_path = None, template = None, upstream_url = None,):
+    def __init__(
+        self,
+        owner=None,
+        user_path=None,
+        template=None,
+        upstream_url=None,
+    ):
         self.owner = owner
         self.user_path = user_path
         self.template = template
         self.upstream_url = upstream_url
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.owner = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.owner = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.user_path = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.user_path = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.template = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.template = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.upstream_url = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.upstream_url = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -11940,24 +14974,40 @@ class create_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_backend_args')
+        oprot.writeStructBegin("create_backend_args")
         if self.owner is not None:
-            oprot.writeFieldBegin('owner', TType.STRING, 1)
-            oprot.writeString(self.owner.encode('utf-8') if sys.version_info[0] == 2 else self.owner)
+            oprot.writeFieldBegin("owner", TType.STRING, 1)
+            oprot.writeString(
+                self.owner.encode("utf-8") if sys.version_info[0] == 2 else self.owner
+            )
             oprot.writeFieldEnd()
         if self.user_path is not None:
-            oprot.writeFieldBegin('user_path', TType.STRING, 2)
-            oprot.writeString(self.user_path.encode('utf-8') if sys.version_info[0] == 2 else self.user_path)
+            oprot.writeFieldBegin("user_path", TType.STRING, 2)
+            oprot.writeString(
+                self.user_path.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.user_path
+            )
             oprot.writeFieldEnd()
         if self.template is not None:
-            oprot.writeFieldBegin('template', TType.STRING, 3)
-            oprot.writeString(self.template.encode('utf-8') if sys.version_info[0] == 2 else self.template)
+            oprot.writeFieldBegin("template", TType.STRING, 3)
+            oprot.writeString(
+                self.template.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.template
+            )
             oprot.writeFieldEnd()
         if self.upstream_url is not None:
-            oprot.writeFieldBegin('upstream_url', TType.STRING, 4)
-            oprot.writeString(self.upstream_url.encode('utf-8') if sys.version_info[0] == 2 else self.upstream_url)
+            oprot.writeFieldBegin("upstream_url", TType.STRING, 4)
+            oprot.writeString(
+                self.upstream_url.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.upstream_url
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -11966,22 +15016,47 @@ class create_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_backend_args)
 create_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'owner', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'user_path', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'template', 'UTF8', None, ),  # 3
-    (4, TType.STRING, 'upstream_url', 'UTF8', None, ),  # 4
+    (
+        1,
+        TType.STRING,
+        "owner",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "user_path",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "template",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRING,
+        "upstream_url",
+        "UTF8",
+        None,
+    ),  # 4
 )
 
 
@@ -11993,21 +15068,30 @@ class create_backend_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        d=None,
+    ):
         self.success = success
         self.e = e
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -12034,19 +15118,21 @@ class create_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_backend_result')
+        oprot.writeStructBegin("create_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 2)
+            oprot.writeFieldBegin("d", TType.STRUCT, 2)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12056,34 +15142,56 @@ class create_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_backend_result)
 create_backend_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Backend, None], None, ),  # 0
-    (1, TType.STRUCT, 'e', [TemplateNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 2
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Backend, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [TemplateNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 2
 )
 
 
 class get_backends_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -12094,9 +15202,11 @@ class get_backends_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_args')
+        oprot.writeStructBegin("get_backends_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -12104,18 +15214,18 @@ class get_backends_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_args)
-get_backends_args.thrift_spec = (
-)
+get_backends_args.thrift_spec = ()
 
 
 class get_backends_result(object):
@@ -12125,26 +15235,34 @@ class get_backends_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        d=None,
+    ):
         self.success = success
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype293, _size290) = iprot.readListBegin()
+                    _etype293, _size290 = iprot.readListBegin()
                     for _i294 in range(_size290):
                         _elem295 = Backend()
                         _elem295.read(iprot)
@@ -12165,18 +15283,20 @@ class get_backends_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_result')
+        oprot.writeStructBegin("get_backends_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter296 in self.success:
                 iter296.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 1)
+            oprot.writeFieldBegin("d", TType.STRUCT, 1)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12186,19 +15306,32 @@ class get_backends_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_result)
 get_backends_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Backend, None], False), None, ),  # 0
-    (1, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 1
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Backend, None], False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -12208,24 +15341,35 @@ class get_backends_by_owner_args(object):
      - owner
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, owner = None,):
+    def __init__(
+        self,
+        owner=None,
+    ):
         self.owner = owner
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.owner = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.owner = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -12236,12 +15380,16 @@ class get_backends_by_owner_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_by_owner_args')
+        oprot.writeStructBegin("get_backends_by_owner_args")
         if self.owner is not None:
-            oprot.writeFieldBegin('owner', TType.STRING, 1)
-            oprot.writeString(self.owner.encode('utf-8') if sys.version_info[0] == 2 else self.owner)
+            oprot.writeFieldBegin("owner", TType.STRING, 1)
+            oprot.writeString(
+                self.owner.encode("utf-8") if sys.version_info[0] == 2 else self.owner
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -12250,19 +15398,26 @@ class get_backends_by_owner_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_by_owner_args)
 get_backends_by_owner_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'owner', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "owner",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -12273,26 +15428,34 @@ class get_backends_by_owner_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        d=None,
+    ):
         self.success = success
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype300, _size297) = iprot.readListBegin()
+                    _etype300, _size297 = iprot.readListBegin()
                     for _i301 in range(_size297):
                         _elem302 = Backend()
                         _elem302.read(iprot)
@@ -12313,18 +15476,20 @@ class get_backends_by_owner_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_by_owner_result')
+        oprot.writeStructBegin("get_backends_by_owner_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter303 in self.success:
                 iter303.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 1)
+            oprot.writeFieldBegin("d", TType.STRUCT, 1)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12334,19 +15499,32 @@ class get_backends_by_owner_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_by_owner_result)
 get_backends_by_owner_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Backend, None], False), None, ),  # 0
-    (1, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 1
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Backend, None], False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -12356,24 +15534,35 @@ class get_backends_by_template_args(object):
      - template
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, template = None,):
+    def __init__(
+        self,
+        template=None,
+    ):
         self.template = template
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.template = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.template = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -12384,12 +15573,18 @@ class get_backends_by_template_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_by_template_args')
+        oprot.writeStructBegin("get_backends_by_template_args")
         if self.template is not None:
-            oprot.writeFieldBegin('template', TType.STRING, 1)
-            oprot.writeString(self.template.encode('utf-8') if sys.version_info[0] == 2 else self.template)
+            oprot.writeFieldBegin("template", TType.STRING, 1)
+            oprot.writeString(
+                self.template.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.template
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -12398,19 +15593,26 @@ class get_backends_by_template_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_by_template_args)
 get_backends_by_template_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'template', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "template",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -12421,26 +15623,34 @@ class get_backends_by_template_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        d=None,
+    ):
         self.success = success
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype307, _size304) = iprot.readListBegin()
+                    _etype307, _size304 = iprot.readListBegin()
                     for _i308 in range(_size304):
                         _elem309 = Backend()
                         _elem309.read(iprot)
@@ -12461,18 +15671,20 @@ class get_backends_by_template_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backends_by_template_result')
+        oprot.writeStructBegin("get_backends_by_template_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter310 in self.success:
                 iter310.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 1)
+            oprot.writeFieldBegin("d", TType.STRUCT, 1)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12482,19 +15694,32 @@ class get_backends_by_template_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backends_by_template_result)
 get_backends_by_template_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [Backend, None], False), None, ),  # 0
-    (1, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 1
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [Backend, None], False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -12504,19 +15729,26 @@ class get_backend_by_id_args(object):
      - id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, id = None,):
+    def __init__(
+        self,
+        id=None,
+    ):
         self.id = id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -12532,11 +15764,13 @@ class get_backend_by_id_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backend_by_id_args')
+        oprot.writeStructBegin("get_backend_by_id_args")
         if self.id is not None:
-            oprot.writeFieldBegin('id', TType.I64, 1)
+            oprot.writeFieldBegin("id", TType.I64, 1)
             oprot.writeI64(self.id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12546,19 +15780,26 @@ class get_backend_by_id_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backend_by_id_args)
 get_backend_by_id_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'id', None, None, ),  # 1
+    (
+        1,
+        TType.I64,
+        "id",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -12570,21 +15811,30 @@ class get_backend_by_id_result(object):
      - d
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None, d = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+        d=None,
+    ):
         self.success = success
         self.b = b
         self.d = d
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -12611,19 +15861,21 @@ class get_backend_by_id_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_backend_by_id_result')
+        oprot.writeStructBegin("get_backend_by_id_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         if self.d is not None:
-            oprot.writeFieldBegin('d', TType.STRUCT, 2)
+            oprot.writeFieldBegin("d", TType.STRUCT, 2)
             self.d.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12633,20 +15885,39 @@ class get_backend_by_id_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_backend_by_id_result)
 get_backend_by_id_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Backend, None], None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'd', [DefaultException, None], None, ),  # 2
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Backend, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "d",
+        [DefaultException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -12657,25 +15928,37 @@ class set_metadata_server_data_args(object):
      - metadata
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, ip = None, metadata = None,):
+    def __init__(
+        self,
+        ip=None,
+        metadata=None,
+    ):
         self.ip = ip
         self.metadata = metadata
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.ip = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
@@ -12692,15 +15975,19 @@ class set_metadata_server_data_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('set_metadata_server_data_args')
+        oprot.writeStructBegin("set_metadata_server_data_args")
         if self.ip is not None:
-            oprot.writeFieldBegin('ip', TType.STRING, 1)
-            oprot.writeString(self.ip.encode('utf-8') if sys.version_info[0] == 2 else self.ip)
+            oprot.writeFieldBegin("ip", TType.STRING, 1)
+            oprot.writeString(
+                self.ip.encode("utf-8") if sys.version_info[0] == 2 else self.ip
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.STRUCT, 3)
+            oprot.writeFieldBegin("metadata", TType.STRUCT, 3)
             self.metadata.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12710,21 +15997,34 @@ class set_metadata_server_data_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(set_metadata_server_data_args)
 set_metadata_server_data_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'ip', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "ip",
+        "UTF8",
+        None,
+    ),  # 1
     None,  # 2
-    (3, TType.STRUCT, 'metadata', [VirtualMachineServerMetadata, None], None, ),  # 3
+    (
+        3,
+        TType.STRUCT,
+        "metadata",
+        [VirtualMachineServerMetadata, None],
+        None,
+    ),  # 3
 )
 
 
@@ -12735,20 +16035,28 @@ class set_metadata_server_data_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, m = None, b = None,):
+    def __init__(
+        self,
+        m=None,
+        b=None,
+    ):
         self.m = m
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -12769,15 +16077,17 @@ class set_metadata_server_data_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('set_metadata_server_data_result')
+        oprot.writeStructBegin("set_metadata_server_data_result")
         if self.m is not None:
-            oprot.writeFieldBegin('m', TType.STRUCT, 1)
+            oprot.writeFieldBegin("m", TType.STRUCT, 1)
             self.m.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 2)
+            oprot.writeFieldBegin("b", TType.STRUCT, 2)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12787,20 +16097,33 @@ class set_metadata_server_data_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(set_metadata_server_data_result)
 set_metadata_server_data_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'm', [MetadataServerNotAvailableException, None], None, ),  # 1
-    (2, TType.STRUCT, 'b', [MetadataServerNotAllowedException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "m",
+        [MetadataServerNotAvailableException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "b",
+        [MetadataServerNotAllowedException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -12810,24 +16133,35 @@ class remove_metadata_server_data_args(object):
      - ip
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, ip = None,):
+    def __init__(
+        self,
+        ip=None,
+    ):
         self.ip = ip
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.ip = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.ip = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -12838,12 +16172,16 @@ class remove_metadata_server_data_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('remove_metadata_server_data_args')
+        oprot.writeStructBegin("remove_metadata_server_data_args")
         if self.ip is not None:
-            oprot.writeFieldBegin('ip', TType.STRING, 1)
-            oprot.writeString(self.ip.encode('utf-8') if sys.version_info[0] == 2 else self.ip)
+            oprot.writeFieldBegin("ip", TType.STRING, 1)
+            oprot.writeString(
+                self.ip.encode("utf-8") if sys.version_info[0] == 2 else self.ip
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -12852,19 +16190,26 @@ class remove_metadata_server_data_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(remove_metadata_server_data_args)
 remove_metadata_server_data_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'ip', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "ip",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -12875,20 +16220,28 @@ class remove_metadata_server_data_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, m = None, b = None,):
+    def __init__(
+        self,
+        m=None,
+        b=None,
+    ):
         self.m = m
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -12909,15 +16262,17 @@ class remove_metadata_server_data_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('remove_metadata_server_data_result')
+        oprot.writeStructBegin("remove_metadata_server_data_result")
         if self.m is not None:
-            oprot.writeFieldBegin('m', TType.STRUCT, 1)
+            oprot.writeFieldBegin("m", TType.STRUCT, 1)
             self.m.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 2)
+            oprot.writeFieldBegin("b", TType.STRUCT, 2)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -12927,34 +16282,50 @@ class remove_metadata_server_data_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(remove_metadata_server_data_result)
 remove_metadata_server_data_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'm', [MetadataServerNotAvailableException, None], None, ),  # 1
-    (2, TType.STRUCT, 'b', [MetadataServerNotAllowedException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "m",
+        [MetadataServerNotAvailableException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "b",
+        [MetadataServerNotAllowedException, None],
+        None,
+    ),  # 2
 )
 
 
 class is_metadata_server_healthy_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -12965,9 +16336,11 @@ class is_metadata_server_healthy_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_metadata_server_healthy_args')
+        oprot.writeStructBegin("is_metadata_server_healthy_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -12975,18 +16348,18 @@ class is_metadata_server_healthy_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_metadata_server_healthy_args)
-is_metadata_server_healthy_args.thrift_spec = (
-)
+is_metadata_server_healthy_args.thrift_spec = ()
 
 
 class is_metadata_server_healthy_result(object):
@@ -12997,21 +16370,30 @@ class is_metadata_server_healthy_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, m = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        m=None,
+        b=None,
+    ):
         self.success = success
         self.m = m
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -13037,19 +16419,21 @@ class is_metadata_server_healthy_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('is_metadata_server_healthy_result')
+        oprot.writeStructBegin("is_metadata_server_healthy_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.BOOL, 0)
+            oprot.writeFieldBegin("success", TType.BOOL, 0)
             oprot.writeBool(self.success)
             oprot.writeFieldEnd()
         if self.m is not None:
-            oprot.writeFieldBegin('m', TType.STRUCT, 1)
+            oprot.writeFieldBegin("m", TType.STRUCT, 1)
             self.m.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 2)
+            oprot.writeFieldBegin("b", TType.STRUCT, 2)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13059,20 +16443,39 @@ class is_metadata_server_healthy_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(is_metadata_server_healthy_result)
 is_metadata_server_healthy_result.thrift_spec = (
-    (0, TType.BOOL, 'success', None, None, ),  # 0
-    (1, TType.STRUCT, 'm', [MetadataServerNotAvailableException, None], None, ),  # 1
-    (2, TType.STRUCT, 'b', [MetadataServerNotAllowedException, None], None, ),  # 2
+    (
+        0,
+        TType.BOOL,
+        "success",
+        None,
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "m",
+        [MetadataServerNotAvailableException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "b",
+        [MetadataServerNotAllowedException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -13082,19 +16485,26 @@ class delete_backend_args(object):
      - id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, id = None,):
+    def __init__(
+        self,
+        id=None,
+    ):
         self.id = id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13110,11 +16520,13 @@ class delete_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_backend_args')
+        oprot.writeStructBegin("delete_backend_args")
         if self.id is not None:
-            oprot.writeFieldBegin('id', TType.I64, 1)
+            oprot.writeFieldBegin("id", TType.I64, 1)
             oprot.writeI64(self.id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13124,19 +16536,26 @@ class delete_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_backend_args)
 delete_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'id', None, None, ),  # 1
+    (
+        1,
+        TType.I64,
+        "id",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -13146,19 +16565,26 @@ class delete_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, b = None,):
+    def __init__(
+        self,
+        b=None,
+    ):
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13174,11 +16600,13 @@ class delete_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_backend_result')
+        oprot.writeStructBegin("delete_backend_result")
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13188,19 +16616,26 @@ class delete_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_backend_result)
 delete_backend_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -13211,20 +16646,28 @@ class add_user_to_backend_args(object):
      - user_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, backend_id = None, user_id = None,):
+    def __init__(
+        self,
+        backend_id=None,
+        user_id=None,
+    ):
         self.backend_id = backend_id
         self.user_id = user_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13234,7 +16677,11 @@ class add_user_to_backend_args(object):
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.user_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.user_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -13245,16 +16692,22 @@ class add_user_to_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_user_to_backend_args')
+        oprot.writeStructBegin("add_user_to_backend_args")
         if self.backend_id is not None:
-            oprot.writeFieldBegin('backend_id', TType.I64, 1)
+            oprot.writeFieldBegin("backend_id", TType.I64, 1)
             oprot.writeI64(self.backend_id)
             oprot.writeFieldEnd()
         if self.user_id is not None:
-            oprot.writeFieldBegin('user_id', TType.STRING, 2)
-            oprot.writeString(self.user_id.encode('utf-8') if sys.version_info[0] == 2 else self.user_id)
+            oprot.writeFieldBegin("user_id", TType.STRING, 2)
+            oprot.writeString(
+                self.user_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.user_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -13263,20 +16716,33 @@ class add_user_to_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_user_to_backend_args)
 add_user_to_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'backend_id', None, None, ),  # 1
-    (2, TType.STRING, 'user_id', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.I64,
+        "backend_id",
+        None,
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "user_id",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -13287,29 +16753,45 @@ class add_user_to_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+    ):
         self.success = success
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype312, _vtype313, _size311) = iprot.readMapBegin()
+                    _ktype312, _vtype313, _size311 = iprot.readMapBegin()
                     for _i315 in range(_size311):
-                        _key316 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val317 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key316 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val317 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key316] = _val317
                     iprot.readMapEnd()
                 else:
@@ -13327,19 +16809,25 @@ class add_user_to_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_user_to_backend_result')
+        oprot.writeStructBegin("add_user_to_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter318, viter319 in self.success.items():
-                oprot.writeString(kiter318.encode('utf-8') if sys.version_info[0] == 2 else kiter318)
-                oprot.writeString(viter319.encode('utf-8') if sys.version_info[0] == 2 else viter319)
+                oprot.writeString(
+                    kiter318.encode("utf-8") if sys.version_info[0] == 2 else kiter318
+                )
+                oprot.writeString(
+                    viter319.encode("utf-8") if sys.version_info[0] == 2 else viter319
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13349,19 +16837,32 @@ class add_user_to_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_user_to_backend_result)
 add_user_to_backend_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -13371,19 +16872,26 @@ class get_users_from_backend_args(object):
      - backend_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, backend_id = None,):
+    def __init__(
+        self,
+        backend_id=None,
+    ):
         self.backend_id = backend_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13399,11 +16907,13 @@ class get_users_from_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_users_from_backend_args')
+        oprot.writeStructBegin("get_users_from_backend_args")
         if self.backend_id is not None:
-            oprot.writeFieldBegin('backend_id', TType.I64, 1)
+            oprot.writeFieldBegin("backend_id", TType.I64, 1)
             oprot.writeI64(self.backend_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13413,19 +16923,26 @@ class get_users_from_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_users_from_backend_args)
 get_users_from_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'backend_id', None, None, ),  # 1
+    (
+        1,
+        TType.I64,
+        "backend_id",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -13436,28 +16953,40 @@ class get_users_from_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+    ):
         self.success = success
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype323, _size320) = iprot.readListBegin()
+                    _etype323, _size320 = iprot.readListBegin()
                     for _i324 in range(_size320):
-                        _elem325 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem325 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success.append(_elem325)
                     iprot.readListEnd()
                 else:
@@ -13475,18 +17004,22 @@ class get_users_from_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_users_from_backend_result')
+        oprot.writeStructBegin("get_users_from_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRING, len(self.success))
             for iter326 in self.success:
-                oprot.writeString(iter326.encode('utf-8') if sys.version_info[0] == 2 else iter326)
+                oprot.writeString(
+                    iter326.encode("utf-8") if sys.version_info[0] == 2 else iter326
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13496,19 +17029,32 @@ class get_users_from_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_users_from_backend_result)
 get_users_from_backend_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRING, 'UTF8', False), None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -13519,20 +17065,28 @@ class delete_user_from_backend_args(object):
      - user_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, backend_id = None, user_id = None,):
+    def __init__(
+        self,
+        backend_id=None,
+        user_id=None,
+    ):
         self.backend_id = backend_id
         self.user_id = user_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13542,7 +17096,11 @@ class delete_user_from_backend_args(object):
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.user_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.user_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -13553,16 +17111,22 @@ class delete_user_from_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_user_from_backend_args')
+        oprot.writeStructBegin("delete_user_from_backend_args")
         if self.backend_id is not None:
-            oprot.writeFieldBegin('backend_id', TType.I64, 1)
+            oprot.writeFieldBegin("backend_id", TType.I64, 1)
             oprot.writeI64(self.backend_id)
             oprot.writeFieldEnd()
         if self.user_id is not None:
-            oprot.writeFieldBegin('user_id', TType.STRING, 2)
-            oprot.writeString(self.user_id.encode('utf-8') if sys.version_info[0] == 2 else self.user_id)
+            oprot.writeFieldBegin("user_id", TType.STRING, 2)
+            oprot.writeString(
+                self.user_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.user_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -13571,20 +17135,33 @@ class delete_user_from_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_user_from_backend_args)
 delete_user_from_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'backend_id', None, None, ),  # 1
-    (2, TType.STRING, 'user_id', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.I64,
+        "backend_id",
+        None,
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "user_id",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -13595,29 +17172,45 @@ class delete_user_from_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+    ):
         self.success = success
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype328, _vtype329, _size327) = iprot.readMapBegin()
+                    _ktype328, _vtype329, _size327 = iprot.readMapBegin()
                     for _i331 in range(_size327):
-                        _key332 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val333 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key332 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val333 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key332] = _val333
                     iprot.readMapEnd()
                 else:
@@ -13635,19 +17228,25 @@ class delete_user_from_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_user_from_backend_result')
+        oprot.writeStructBegin("delete_user_from_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter334, viter335 in self.success.items():
-                oprot.writeString(kiter334.encode('utf-8') if sys.version_info[0] == 2 else kiter334)
-                oprot.writeString(viter335.encode('utf-8') if sys.version_info[0] == 2 else viter335)
+                oprot.writeString(
+                    kiter334.encode("utf-8") if sys.version_info[0] == 2 else kiter334
+                )
+                oprot.writeString(
+                    viter335.encode("utf-8") if sys.version_info[0] == 2 else viter335
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13657,19 +17256,32 @@ class delete_user_from_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_user_from_backend_result)
 delete_user_from_backend_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -13679,19 +17291,26 @@ class activate_auth_for_backend_args(object):
      - backend_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, backend_id = None,):
+    def __init__(
+        self,
+        backend_id=None,
+    ):
         self.backend_id = backend_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13707,11 +17326,13 @@ class activate_auth_for_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('activate_auth_for_backend_args')
+        oprot.writeStructBegin("activate_auth_for_backend_args")
         if self.backend_id is not None:
-            oprot.writeFieldBegin('backend_id', TType.I64, 1)
+            oprot.writeFieldBegin("backend_id", TType.I64, 1)
             oprot.writeI64(self.backend_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13721,19 +17342,26 @@ class activate_auth_for_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(activate_auth_for_backend_args)
 activate_auth_for_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'backend_id', None, None, ),  # 1
+    (
+        1,
+        TType.I64,
+        "backend_id",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -13744,20 +17372,28 @@ class activate_auth_for_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+    ):
         self.success = success
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -13779,15 +17415,17 @@ class activate_auth_for_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('activate_auth_for_backend_result')
+        oprot.writeStructBegin("activate_auth_for_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13797,19 +17435,32 @@ class activate_auth_for_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(activate_auth_for_backend_result)
 activate_auth_for_backend_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Backend, None], None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Backend, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -13819,19 +17470,26 @@ class deactivate_auth_for_backend_args(object):
      - backend_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, backend_id = None,):
+    def __init__(
+        self,
+        backend_id=None,
+    ):
         self.backend_id = backend_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -13847,11 +17505,13 @@ class deactivate_auth_for_backend_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('deactivate_auth_for_backend_args')
+        oprot.writeStructBegin("deactivate_auth_for_backend_args")
         if self.backend_id is not None:
-            oprot.writeFieldBegin('backend_id', TType.I64, 1)
+            oprot.writeFieldBegin("backend_id", TType.I64, 1)
             oprot.writeI64(self.backend_id)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13861,19 +17521,26 @@ class deactivate_auth_for_backend_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(deactivate_auth_for_backend_args)
 deactivate_auth_for_backend_args.thrift_spec = (
     None,  # 0
-    (1, TType.I64, 'backend_id', None, None, ),  # 1
+    (
+        1,
+        TType.I64,
+        "backend_id",
+        None,
+        None,
+    ),  # 1
 )
 
 
@@ -13884,20 +17551,28 @@ class deactivate_auth_for_backend_result(object):
      - b
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, b = None,):
+    def __init__(
+        self,
+        success=None,
+        b=None,
+    ):
         self.success = success
         self.b = b
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -13919,15 +17594,17 @@ class deactivate_auth_for_backend_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('deactivate_auth_for_backend_result')
+        oprot.writeStructBegin("deactivate_auth_for_backend_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.b is not None:
-            oprot.writeFieldBegin('b', TType.STRUCT, 1)
+            oprot.writeFieldBegin("b", TType.STRUCT, 1)
             self.b.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -13937,33 +17614,49 @@ class deactivate_auth_for_backend_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(deactivate_auth_for_backend_result)
 deactivate_auth_for_backend_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Backend, None], None, ),  # 0
-    (1, TType.STRUCT, 'b', [BackendNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Backend, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "b",
+        [BackendNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
 class get_allowed_templates_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -13974,9 +17667,11 @@ class get_allowed_templates_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_allowed_templates_args')
+        oprot.writeStructBegin("get_allowed_templates_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -13984,18 +17679,18 @@ class get_allowed_templates_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_allowed_templates_args)
-get_allowed_templates_args.thrift_spec = (
-)
+get_allowed_templates_args.thrift_spec = ()
 
 
 class get_allowed_templates_result(object):
@@ -14004,25 +17699,32 @@ class get_allowed_templates_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype339, _size336) = iprot.readListBegin()
+                    _etype339, _size336 = iprot.readListBegin()
                     for _i340 in range(_size336):
                         _elem341 = ResearchEnvironmentTemplate()
                         _elem341.read(iprot)
@@ -14038,11 +17740,13 @@ class get_allowed_templates_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_allowed_templates_result')
+        oprot.writeStructBegin("get_allowed_templates_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter342 in self.success:
                 iter342.write(oprot)
@@ -14055,32 +17759,42 @@ class get_allowed_templates_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_allowed_templates_result)
 get_allowed_templates_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [ResearchEnvironmentTemplate, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [ResearchEnvironmentTemplate, None], False),
+        None,
+    ),  # 0
 )
 
 
 class get_servers_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -14091,9 +17805,11 @@ class get_servers_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_args')
+        oprot.writeStructBegin("get_servers_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -14101,18 +17817,18 @@ class get_servers_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_args)
-get_servers_args.thrift_spec = (
-)
+get_servers_args.thrift_spec = ()
 
 
 class get_servers_result(object):
@@ -14121,25 +17837,32 @@ class get_servers_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype346, _size343) = iprot.readListBegin()
+                    _etype346, _size343 = iprot.readListBegin()
                     for _i347 in range(_size343):
                         _elem348 = VM()
                         _elem348.read(iprot)
@@ -14155,11 +17878,13 @@ class get_servers_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_result')
+        oprot.writeStructBegin("get_servers_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter349 in self.success:
                 iter349.write(oprot)
@@ -14172,18 +17897,25 @@ class get_servers_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_result)
 get_servers_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [VM, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [VM, None], False),
+        None,
+    ),  # 0
 )
 
 
@@ -14193,27 +17925,38 @@ class get_servers_by_ids_args(object):
      - server_ids
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, server_ids = None,):
+    def __init__(
+        self,
+        server_ids=None,
+    ):
         self.server_ids = server_ids
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.LIST:
                     self.server_ids = []
-                    (_etype353, _size350) = iprot.readListBegin()
+                    _etype353, _size350 = iprot.readListBegin()
                     for _i354 in range(_size350):
-                        _elem355 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem355 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.server_ids.append(_elem355)
                     iprot.readListEnd()
                 else:
@@ -14226,14 +17969,18 @@ class get_servers_by_ids_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_by_ids_args')
+        oprot.writeStructBegin("get_servers_by_ids_args")
         if self.server_ids is not None:
-            oprot.writeFieldBegin('server_ids', TType.LIST, 1)
+            oprot.writeFieldBegin("server_ids", TType.LIST, 1)
             oprot.writeListBegin(TType.STRING, len(self.server_ids))
             for iter356 in self.server_ids:
-                oprot.writeString(iter356.encode('utf-8') if sys.version_info[0] == 2 else iter356)
+                oprot.writeString(
+                    iter356.encode("utf-8") if sys.version_info[0] == 2 else iter356
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -14243,19 +17990,26 @@ class get_servers_by_ids_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_by_ids_args)
 get_servers_by_ids_args.thrift_spec = (
     None,  # 0
-    (1, TType.LIST, 'server_ids', (TType.STRING, 'UTF8', False), None, ),  # 1
+    (
+        1,
+        TType.LIST,
+        "server_ids",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 1
 )
 
 
@@ -14265,25 +18019,32 @@ class get_servers_by_ids_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype360, _size357) = iprot.readListBegin()
+                    _etype360, _size357 = iprot.readListBegin()
                     for _i361 in range(_size357):
                         _elem362 = VM()
                         _elem362.read(iprot)
@@ -14299,11 +18060,13 @@ class get_servers_by_ids_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_by_ids_result')
+        oprot.writeStructBegin("get_servers_by_ids_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter363 in self.success:
                 iter363.write(oprot)
@@ -14316,32 +18079,42 @@ class get_servers_by_ids_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_by_ids_result)
 get_servers_by_ids_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [VM, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [VM, None], False),
+        None,
+    ),  # 0
 )
 
 
 class get_cluster_supported_ubuntu_os_versions_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -14352,9 +18125,11 @@ class get_cluster_supported_ubuntu_os_versions_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_supported_ubuntu_os_versions_args')
+        oprot.writeStructBegin("get_cluster_supported_ubuntu_os_versions_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -14362,18 +18137,18 @@ class get_cluster_supported_ubuntu_os_versions_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_supported_ubuntu_os_versions_args)
-get_cluster_supported_ubuntu_os_versions_args.thrift_spec = (
-)
+get_cluster_supported_ubuntu_os_versions_args.thrift_spec = ()
 
 
 class get_cluster_supported_ubuntu_os_versions_result(object):
@@ -14382,27 +18157,38 @@ class get_cluster_supported_ubuntu_os_versions_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype367, _size364) = iprot.readListBegin()
+                    _etype367, _size364 = iprot.readListBegin()
                     for _i368 in range(_size364):
-                        _elem369 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem369 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success.append(_elem369)
                     iprot.readListEnd()
                 else:
@@ -14415,14 +18201,18 @@ class get_cluster_supported_ubuntu_os_versions_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_supported_ubuntu_os_versions_result')
+        oprot.writeStructBegin("get_cluster_supported_ubuntu_os_versions_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRING, len(self.success))
             for iter370 in self.success:
-                oprot.writeString(iter370.encode('utf-8') if sys.version_info[0] == 2 else iter370)
+                oprot.writeString(
+                    iter370.encode("utf-8") if sys.version_info[0] == 2 else iter370
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -14432,18 +18222,25 @@ class get_cluster_supported_ubuntu_os_versions_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_supported_ubuntu_os_versions_result)
 get_cluster_supported_ubuntu_os_versions_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRING, 'UTF8', False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
 )
 
 
@@ -14453,24 +18250,35 @@ class get_servers_by_bibigrid_id_args(object):
      - bibigrid_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, bibigrid_id = None,):
+    def __init__(
+        self,
+        bibigrid_id=None,
+    ):
         self.bibigrid_id = bibigrid_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.bibigrid_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.bibigrid_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -14481,12 +18289,18 @@ class get_servers_by_bibigrid_id_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_by_bibigrid_id_args')
+        oprot.writeStructBegin("get_servers_by_bibigrid_id_args")
         if self.bibigrid_id is not None:
-            oprot.writeFieldBegin('bibigrid_id', TType.STRING, 1)
-            oprot.writeString(self.bibigrid_id.encode('utf-8') if sys.version_info[0] == 2 else self.bibigrid_id)
+            oprot.writeFieldBegin("bibigrid_id", TType.STRING, 1)
+            oprot.writeString(
+                self.bibigrid_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.bibigrid_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -14495,19 +18309,26 @@ class get_servers_by_bibigrid_id_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_by_bibigrid_id_args)
 get_servers_by_bibigrid_id_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'bibigrid_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "bibigrid_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -14517,25 +18338,32 @@ class get_servers_by_bibigrid_id_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype374, _size371) = iprot.readListBegin()
+                    _etype374, _size371 = iprot.readListBegin()
                     for _i375 in range(_size371):
                         _elem376 = VM()
                         _elem376.read(iprot)
@@ -14551,11 +18379,13 @@ class get_servers_by_bibigrid_id_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_servers_by_bibigrid_id_result')
+        oprot.writeStructBegin("get_servers_by_bibigrid_id_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter377 in self.success:
                 iter377.write(oprot)
@@ -14568,18 +18398,25 @@ class get_servers_by_bibigrid_id_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_servers_by_bibigrid_id_result)
 get_servers_by_bibigrid_id_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [VM, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [VM, None], False),
+        None,
+    ),  # 0
 )
 
 
@@ -14589,24 +18426,35 @@ class get_security_group_id_by_name_args(object):
      - name
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, name = None,):
+    def __init__(
+        self,
+        name=None,
+    ):
         self.name = name
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -14617,12 +18465,16 @@ class get_security_group_id_by_name_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_security_group_id_by_name_args')
+        oprot.writeStructBegin("get_security_group_id_by_name_args")
         if self.name is not None:
-            oprot.writeFieldBegin('name', TType.STRING, 1)
-            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
+            oprot.writeFieldBegin("name", TType.STRING, 1)
+            oprot.writeString(
+                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -14631,19 +18483,26 @@ class get_security_group_id_by_name_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_security_group_id_by_name_args)
 get_security_group_id_by_name_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'name', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "name",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -14654,25 +18513,37 @@ class get_security_group_id_by_name_result(object):
      - s
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, s = None,):
+    def __init__(
+        self,
+        success=None,
+        s=None,
+    ):
         self.success = success
         self.s = s
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -14688,15 +18559,21 @@ class get_security_group_id_by_name_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_security_group_id_by_name_result')
+        oprot.writeStructBegin("get_security_group_id_by_name_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.s is not None:
-            oprot.writeFieldBegin('s', TType.STRUCT, 1)
+            oprot.writeFieldBegin("s", TType.STRUCT, 1)
             self.s.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -14706,19 +18583,32 @@ class get_security_group_id_by_name_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_security_group_id_by_name_result)
 get_security_group_id_by_name_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 's', [SecurityGroupNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "s",
+        [SecurityGroupNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -14734,10 +18624,19 @@ class scale_up_cluster_args(object):
      - batch_idx
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None, image_name = None, flavor_name = None, count = None, names = None, start_idx = None, batch_idx = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+        image_name=None,
+        flavor_name=None,
+        count=None,
+        names=None,
+        start_idx=None,
+        batch_idx=None,
+    ):
         self.cluster_id = cluster_id
         self.image_name = image_name
         self.flavor_name = flavor_name
@@ -14747,27 +18646,43 @@ class scale_up_cluster_args(object):
         self.batch_idx = batch_idx
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.image_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.flavor_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.flavor_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
@@ -14778,9 +18693,13 @@ class scale_up_cluster_args(object):
             elif fid == 5:
                 if ftype == TType.LIST:
                     self.names = []
-                    (_etype381, _size378) = iprot.readListBegin()
+                    _etype381, _size378 = iprot.readListBegin()
                     for _i382 in range(_size378):
-                        _elem383 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem383 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.names.append(_elem383)
                     iprot.readListEnd()
                 else:
@@ -14803,38 +18722,54 @@ class scale_up_cluster_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('scale_up_cluster_args')
+        oprot.writeStructBegin("scale_up_cluster_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         if self.image_name is not None:
-            oprot.writeFieldBegin('image_name', TType.STRING, 2)
-            oprot.writeString(self.image_name.encode('utf-8') if sys.version_info[0] == 2 else self.image_name)
+            oprot.writeFieldBegin("image_name", TType.STRING, 2)
+            oprot.writeString(
+                self.image_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_name
+            )
             oprot.writeFieldEnd()
         if self.flavor_name is not None:
-            oprot.writeFieldBegin('flavor_name', TType.STRING, 3)
-            oprot.writeString(self.flavor_name.encode('utf-8') if sys.version_info[0] == 2 else self.flavor_name)
+            oprot.writeFieldBegin("flavor_name", TType.STRING, 3)
+            oprot.writeString(
+                self.flavor_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.flavor_name
+            )
             oprot.writeFieldEnd()
         if self.count is not None:
-            oprot.writeFieldBegin('count', TType.I32, 4)
+            oprot.writeFieldBegin("count", TType.I32, 4)
             oprot.writeI32(self.count)
             oprot.writeFieldEnd()
         if self.names is not None:
-            oprot.writeFieldBegin('names', TType.LIST, 5)
+            oprot.writeFieldBegin("names", TType.LIST, 5)
             oprot.writeListBegin(TType.STRING, len(self.names))
             for iter384 in self.names:
-                oprot.writeString(iter384.encode('utf-8') if sys.version_info[0] == 2 else iter384)
+                oprot.writeString(
+                    iter384.encode("utf-8") if sys.version_info[0] == 2 else iter384
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.start_idx is not None:
-            oprot.writeFieldBegin('start_idx', TType.I32, 6)
+            oprot.writeFieldBegin("start_idx", TType.I32, 6)
             oprot.writeI32(self.start_idx)
             oprot.writeFieldEnd()
         if self.batch_idx is not None:
-            oprot.writeFieldBegin('batch_idx', TType.I32, 7)
+            oprot.writeFieldBegin("batch_idx", TType.I32, 7)
             oprot.writeI32(self.batch_idx)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -14844,25 +18779,68 @@ class scale_up_cluster_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(scale_up_cluster_args)
 scale_up_cluster_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'image_name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'flavor_name', 'UTF8', None, ),  # 3
-    (4, TType.I32, 'count', None, None, ),  # 4
-    (5, TType.LIST, 'names', (TType.STRING, 'UTF8', False), None, ),  # 5
-    (6, TType.I32, 'start_idx', None, None, ),  # 6
-    (7, TType.I32, 'batch_idx', None, None, ),  # 7
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "image_name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "flavor_name",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.I32,
+        "count",
+        None,
+        None,
+    ),  # 4
+    (
+        5,
+        TType.LIST,
+        "names",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 5
+    (
+        6,
+        TType.I32,
+        "start_idx",
+        None,
+        None,
+    ),  # 6
+    (
+        7,
+        TType.I32,
+        "batch_idx",
+        None,
+        None,
+    ),  # 7
 )
 
 
@@ -14872,31 +18850,46 @@ class scale_up_cluster_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype386, _vtype387, _size385) = iprot.readMapBegin()
+                    _ktype386, _vtype387, _size385 = iprot.readMapBegin()
                     for _i389 in range(_size385):
-                        _key390 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key390 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         _val391 = []
-                        (_etype395, _size392) = iprot.readListBegin()
+                        _etype395, _size392 = iprot.readListBegin()
                         for _i396 in range(_size392):
-                            _elem397 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                            _elem397 = (
+                                iprot.readString().decode("utf-8", errors="replace")
+                                if sys.version_info[0] == 2
+                                else iprot.readString()
+                            )
                             _val391.append(_elem397)
                         iprot.readListEnd()
                         self.success[_key390] = _val391
@@ -14911,17 +18904,23 @@ class scale_up_cluster_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('scale_up_cluster_result')
+        oprot.writeStructBegin("scale_up_cluster_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.LIST, len(self.success))
             for kiter398, viter399 in self.success.items():
-                oprot.writeString(kiter398.encode('utf-8') if sys.version_info[0] == 2 else kiter398)
+                oprot.writeString(
+                    kiter398.encode("utf-8") if sys.version_info[0] == 2 else kiter398
+                )
                 oprot.writeListBegin(TType.STRING, len(viter399))
                 for iter400 in viter399:
-                    oprot.writeString(iter400.encode('utf-8') if sys.version_info[0] == 2 else iter400)
+                    oprot.writeString(
+                        iter400.encode("utf-8") if sys.version_info[0] == 2 else iter400
+                    )
                 oprot.writeListEnd()
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
@@ -14932,18 +18931,25 @@ class scale_up_cluster_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(scale_up_cluster_result)
 scale_up_cluster_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.LIST, (TType.STRING, 'UTF8', False), False), None, ),  # 0
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.LIST, (TType.STRING, "UTF8", False), False),
+        None,
+    ),  # 0
 )
 
 
@@ -14961,10 +18967,21 @@ class add_cluster_machine_args(object):
      - worker_idx
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None, cluster_user = None, cluster_group_id = None, image_name = None, flavor_name = None, name = None, key_name = None, batch_idx = None, worker_idx = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+        cluster_user=None,
+        cluster_group_id=None,
+        image_name=None,
+        flavor_name=None,
+        name=None,
+        key_name=None,
+        batch_idx=None,
+        worker_idx=None,
+    ):
         self.cluster_id = cluster_id
         self.cluster_user = cluster_user
         self.cluster_group_id = cluster_group_id
@@ -14976,47 +18993,79 @@ class add_cluster_machine_args(object):
         self.worker_idx = worker_idx
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.cluster_user = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_user = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.cluster_group_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_group_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.STRING:
-                    self.image_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.flavor_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.flavor_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.key_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.key_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 8:
@@ -15037,43 +19086,71 @@ class add_cluster_machine_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_cluster_machine_args')
+        oprot.writeStructBegin("add_cluster_machine_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         if self.cluster_user is not None:
-            oprot.writeFieldBegin('cluster_user', TType.STRING, 2)
-            oprot.writeString(self.cluster_user.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_user)
+            oprot.writeFieldBegin("cluster_user", TType.STRING, 2)
+            oprot.writeString(
+                self.cluster_user.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_user
+            )
             oprot.writeFieldEnd()
         if self.cluster_group_id is not None:
-            oprot.writeFieldBegin('cluster_group_id', TType.STRING, 3)
-            oprot.writeString(self.cluster_group_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_group_id)
+            oprot.writeFieldBegin("cluster_group_id", TType.STRING, 3)
+            oprot.writeString(
+                self.cluster_group_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_group_id
+            )
             oprot.writeFieldEnd()
         if self.image_name is not None:
-            oprot.writeFieldBegin('image_name', TType.STRING, 4)
-            oprot.writeString(self.image_name.encode('utf-8') if sys.version_info[0] == 2 else self.image_name)
+            oprot.writeFieldBegin("image_name", TType.STRING, 4)
+            oprot.writeString(
+                self.image_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_name
+            )
             oprot.writeFieldEnd()
         if self.flavor_name is not None:
-            oprot.writeFieldBegin('flavor_name', TType.STRING, 5)
-            oprot.writeString(self.flavor_name.encode('utf-8') if sys.version_info[0] == 2 else self.flavor_name)
+            oprot.writeFieldBegin("flavor_name", TType.STRING, 5)
+            oprot.writeString(
+                self.flavor_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.flavor_name
+            )
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin('name', TType.STRING, 6)
-            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
+            oprot.writeFieldBegin("name", TType.STRING, 6)
+            oprot.writeString(
+                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
+            )
             oprot.writeFieldEnd()
         if self.key_name is not None:
-            oprot.writeFieldBegin('key_name', TType.STRING, 7)
-            oprot.writeString(self.key_name.encode('utf-8') if sys.version_info[0] == 2 else self.key_name)
+            oprot.writeFieldBegin("key_name", TType.STRING, 7)
+            oprot.writeString(
+                self.key_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.key_name
+            )
             oprot.writeFieldEnd()
         if self.batch_idx is not None:
-            oprot.writeFieldBegin('batch_idx', TType.I32, 8)
+            oprot.writeFieldBegin("batch_idx", TType.I32, 8)
             oprot.writeI32(self.batch_idx)
             oprot.writeFieldEnd()
         if self.worker_idx is not None:
-            oprot.writeFieldBegin('worker_idx', TType.I32, 9)
+            oprot.writeFieldBegin("worker_idx", TType.I32, 9)
             oprot.writeI32(self.worker_idx)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -15083,27 +19160,82 @@ class add_cluster_machine_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_cluster_machine_args)
 add_cluster_machine_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'cluster_user', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'cluster_group_id', 'UTF8', None, ),  # 3
-    (4, TType.STRING, 'image_name', 'UTF8', None, ),  # 4
-    (5, TType.STRING, 'flavor_name', 'UTF8', None, ),  # 5
-    (6, TType.STRING, 'name', 'UTF8', None, ),  # 6
-    (7, TType.STRING, 'key_name', 'UTF8', None, ),  # 7
-    (8, TType.I32, 'batch_idx', None, None, ),  # 8
-    (9, TType.I32, 'worker_idx', None, None, ),  # 9
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "cluster_user",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "cluster_group_id",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRING,
+        "image_name",
+        "UTF8",
+        None,
+    ),  # 4
+    (
+        5,
+        TType.STRING,
+        "flavor_name",
+        "UTF8",
+        None,
+    ),  # 5
+    (
+        6,
+        TType.STRING,
+        "name",
+        "UTF8",
+        None,
+    ),  # 6
+    (
+        7,
+        TType.STRING,
+        "key_name",
+        "UTF8",
+        None,
+    ),  # 7
+    (
+        8,
+        TType.I32,
+        "batch_idx",
+        None,
+        None,
+    ),  # 8
+    (
+        9,
+        TType.I32,
+        "worker_idx",
+        None,
+        None,
+    ),  # 9
 )
 
 
@@ -15113,24 +19245,35 @@ class add_cluster_machine_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15141,12 +19284,18 @@ class add_cluster_machine_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_cluster_machine_result')
+        oprot.writeStructBegin("add_cluster_machine_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15155,18 +19304,25 @@ class add_cluster_machine_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_cluster_machine_result)
 add_cluster_machine_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
 )
 
 
@@ -15176,24 +19332,35 @@ class get_cluster_info_args(object):
      - cluster_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+    ):
         self.cluster_id = cluster_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15204,12 +19371,18 @@ class get_cluster_info_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_info_args')
+        oprot.writeStructBegin("get_cluster_info_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15218,19 +19391,26 @@ class get_cluster_info_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_info_args)
 get_cluster_info_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -15241,20 +19421,28 @@ class get_cluster_info_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, c = None,):
+    def __init__(
+        self,
+        success=None,
+        c=None,
+    ):
         self.success = success
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -15276,15 +19464,17 @@ class get_cluster_info_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_info_result')
+        oprot.writeStructBegin("get_cluster_info_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -15294,19 +19484,32 @@ class get_cluster_info_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_info_result)
 get_cluster_info_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [ClusterInfo, None], None, ),  # 0
-    (1, TType.STRUCT, 'c', [ClusterNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [ClusterInfo, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [ClusterNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -15316,24 +19519,35 @@ class get_cluster_log_args(object):
      - cluster_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+    ):
         self.cluster_id = cluster_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15344,12 +19558,18 @@ class get_cluster_log_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_log_args')
+        oprot.writeStructBegin("get_cluster_log_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15358,19 +19578,26 @@ class get_cluster_log_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_log_args)
 get_cluster_log_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -15381,20 +19608,28 @@ class get_cluster_log_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, c = None,):
+    def __init__(
+        self,
+        success=None,
+        c=None,
+    ):
         self.success = success
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -15416,15 +19651,17 @@ class get_cluster_log_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_log_result')
+        oprot.writeStructBegin("get_cluster_log_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -15434,19 +19671,32 @@ class get_cluster_log_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_log_result)
 get_cluster_log_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [ClusterLog, None], None, ),  # 0
-    (1, TType.STRUCT, 'c', [ClusterNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [ClusterLog, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [ClusterNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -15456,24 +19706,35 @@ class get_cluster_state_args(object):
      - cluster_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+    ):
         self.cluster_id = cluster_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15484,12 +19745,18 @@ class get_cluster_state_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_state_args')
+        oprot.writeStructBegin("get_cluster_state_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15498,19 +19765,26 @@ class get_cluster_state_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_state_args)
 get_cluster_state_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -15521,20 +19795,28 @@ class get_cluster_state_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, c = None,):
+    def __init__(
+        self,
+        success=None,
+        c=None,
+    ):
         self.success = success
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -15556,15 +19838,17 @@ class get_cluster_state_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_cluster_state_result')
+        oprot.writeStructBegin("get_cluster_state_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -15574,19 +19858,32 @@ class get_cluster_state_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_cluster_state_result)
 get_cluster_state_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [ClusterState, None], None, ),  # 0
-    (1, TType.STRUCT, 'c', [ClusterNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [ClusterState, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [ClusterNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -15596,24 +19893,35 @@ class get_keypair_public_key_by_name_args(object):
      - key_name
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, key_name = None,):
+    def __init__(
+        self,
+        key_name=None,
+    ):
         self.key_name = key_name
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.key_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.key_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15624,12 +19932,18 @@ class get_keypair_public_key_by_name_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_keypair_public_key_by_name_args')
+        oprot.writeStructBegin("get_keypair_public_key_by_name_args")
         if self.key_name is not None:
-            oprot.writeFieldBegin('key_name', TType.STRING, 1)
-            oprot.writeString(self.key_name.encode('utf-8') if sys.version_info[0] == 2 else self.key_name)
+            oprot.writeFieldBegin("key_name", TType.STRING, 1)
+            oprot.writeString(
+                self.key_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.key_name
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15638,19 +19952,26 @@ class get_keypair_public_key_by_name_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_keypair_public_key_by_name_args)
 get_keypair_public_key_by_name_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'key_name', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "key_name",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -15660,24 +19981,35 @@ class get_keypair_public_key_by_name_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15688,12 +20020,18 @@ class get_keypair_public_key_by_name_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_keypair_public_key_by_name_result')
+        oprot.writeStructBegin("get_keypair_public_key_by_name_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15702,18 +20040,25 @@ class get_keypair_public_key_by_name_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_keypair_public_key_by_name_result)
 get_keypair_public_key_by_name_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
 )
 
 
@@ -15723,24 +20068,35 @@ class delete_keypair_args(object):
      - key_name
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, key_name = None,):
+    def __init__(
+        self,
+        key_name=None,
+    ):
         self.key_name = key_name
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.key_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.key_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15751,12 +20107,18 @@ class delete_keypair_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_keypair_args')
+        oprot.writeStructBegin("delete_keypair_args")
         if self.key_name is not None:
-            oprot.writeFieldBegin('key_name', TType.STRING, 1)
-            oprot.writeString(self.key_name.encode('utf-8') if sys.version_info[0] == 2 else self.key_name)
+            oprot.writeFieldBegin("key_name", TType.STRING, 1)
+            oprot.writeString(
+                self.key_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.key_name
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15765,33 +20127,43 @@ class delete_keypair_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_keypair_args)
 delete_keypair_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'key_name', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "key_name",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
 class delete_keypair_result(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -15802,9 +20174,11 @@ class delete_keypair_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_keypair_result')
+        oprot.writeStructBegin("delete_keypair_result")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -15812,18 +20186,18 @@ class delete_keypair_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_keypair_result)
-delete_keypair_result.thrift_spec = (
-)
+delete_keypair_result.thrift_spec = ()
 
 
 class add_default_security_groups_to_server_args(object):
@@ -15832,24 +20206,35 @@ class add_default_security_groups_to_server_args(object):
      - openstack_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15860,12 +20245,18 @@ class add_default_security_groups_to_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_default_security_groups_to_server_args')
+        oprot.writeStructBegin("add_default_security_groups_to_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -15874,19 +20265,26 @@ class add_default_security_groups_to_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_default_security_groups_to_server_args)
 add_default_security_groups_to_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -15896,19 +20294,26 @@ class add_default_security_groups_to_server_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None,):
+    def __init__(
+        self,
+        e=None,
+    ):
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -15924,11 +20329,13 @@ class add_default_security_groups_to_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('add_default_security_groups_to_server_result')
+        oprot.writeStructBegin("add_default_security_groups_to_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -15938,19 +20345,26 @@ class add_default_security_groups_to_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(add_default_security_groups_to_server_result)
 add_default_security_groups_to_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -15960,24 +20374,35 @@ class get_server_console_args(object):
      - openstack_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -15988,12 +20413,18 @@ class get_server_console_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_console_args')
+        oprot.writeStructBegin("get_server_console_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -16002,19 +20433,26 @@ class get_server_console_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_console_args)
 get_server_console_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -16025,25 +20463,37 @@ class get_server_console_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+    ):
         self.success = success
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -16059,15 +20509,21 @@ class get_server_console_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_console_result')
+        oprot.writeStructBegin("get_server_console_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16077,19 +20533,32 @@ class get_server_console_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_console_result)
 get_server_console_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -16100,25 +20569,37 @@ class get_server_args(object):
      - no_connection
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, no_connection = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        no_connection=None,
+    ):
         self.openstack_id = openstack_id
         self.no_connection = no_connection
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -16134,15 +20615,21 @@ class get_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_args')
+        oprot.writeStructBegin("get_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.no_connection is not None:
-            oprot.writeFieldBegin('no_connection', TType.BOOL, 2)
+            oprot.writeFieldBegin("no_connection", TType.BOOL, 2)
             oprot.writeBool(self.no_connection)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16152,20 +20639,33 @@ class get_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_args)
 get_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.BOOL, 'no_connection', None, None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.BOOL,
+        "no_connection",
+        None,
+        None,
+    ),  # 2
 )
 
 
@@ -16176,20 +20676,28 @@ class get_server_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+    ):
         self.success = success
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -16211,15 +20719,17 @@ class get_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_result')
+        oprot.writeStructBegin("get_server_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16229,19 +20739,32 @@ class get_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_result)
 get_server_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [VM, None], None, ),  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [VM, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -16252,25 +20775,37 @@ class get_server_by_unique_name_args(object):
      - no_connection
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, unique_name = None, no_connection = None,):
+    def __init__(
+        self,
+        unique_name=None,
+        no_connection=None,
+    ):
         self.unique_name = unique_name
         self.no_connection = no_connection
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.unique_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.unique_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -16286,15 +20821,21 @@ class get_server_by_unique_name_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_by_unique_name_args')
+        oprot.writeStructBegin("get_server_by_unique_name_args")
         if self.unique_name is not None:
-            oprot.writeFieldBegin('unique_name', TType.STRING, 1)
-            oprot.writeString(self.unique_name.encode('utf-8') if sys.version_info[0] == 2 else self.unique_name)
+            oprot.writeFieldBegin("unique_name", TType.STRING, 1)
+            oprot.writeString(
+                self.unique_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.unique_name
+            )
             oprot.writeFieldEnd()
         if self.no_connection is not None:
-            oprot.writeFieldBegin('no_connection', TType.BOOL, 2)
+            oprot.writeFieldBegin("no_connection", TType.BOOL, 2)
             oprot.writeBool(self.no_connection)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16304,20 +20845,33 @@ class get_server_by_unique_name_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_by_unique_name_args)
 get_server_by_unique_name_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'unique_name', 'UTF8', None, ),  # 1
-    (2, TType.BOOL, 'no_connection', None, None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "unique_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.BOOL,
+        "no_connection",
+        None,
+        None,
+    ),  # 2
 )
 
 
@@ -16328,20 +20882,28 @@ class get_server_by_unique_name_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+    ):
         self.success = success
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -16363,15 +20925,17 @@ class get_server_by_unique_name_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_server_by_unique_name_result')
+        oprot.writeStructBegin("get_server_by_unique_name_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16381,19 +20945,32 @@ class get_server_by_unique_name_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_server_by_unique_name_result)
 get_server_by_unique_name_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [VM, None], None, ),  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [VM, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -16403,24 +20980,35 @@ class stop_server_args(object):
      - openstack_id: Id of the server.
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -16431,12 +21019,18 @@ class stop_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('stop_server_args')
+        oprot.writeStructBegin("stop_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -16445,19 +21039,26 @@ class stop_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(stop_server_args)
 stop_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -16468,20 +21069,28 @@ class stop_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -16502,15 +21111,17 @@ class stop_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('stop_server_result')
+        oprot.writeStructBegin("stop_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16520,20 +21131,33 @@ class stop_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(stop_server_result)
 stop_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -16547,10 +21171,17 @@ class create_snapshot_args(object):
      - description: Description of the new snapshot
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, name = None, username = None, base_tags = None, description = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        name=None,
+        username=None,
+        base_tags=None,
+        description=None,
+    ):
         self.openstack_id = openstack_id
         self.name = name
         self.username = username
@@ -16558,42 +21189,66 @@ class create_snapshot_args(object):
         self.description = description
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.username = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.username = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 4:
                 if ftype == TType.LIST:
                     self.base_tags = []
-                    (_etype404, _size401) = iprot.readListBegin()
+                    _etype404, _size401 = iprot.readListBegin()
                     for _i405 in range(_size401):
-                        _elem406 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem406 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.base_tags.append(_elem406)
                     iprot.readListEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.description = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -16604,31 +21259,49 @@ class create_snapshot_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_snapshot_args')
+        oprot.writeStructBegin("create_snapshot_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin('name', TType.STRING, 2)
-            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
+            oprot.writeFieldBegin("name", TType.STRING, 2)
+            oprot.writeString(
+                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
+            )
             oprot.writeFieldEnd()
         if self.username is not None:
-            oprot.writeFieldBegin('username', TType.STRING, 3)
-            oprot.writeString(self.username.encode('utf-8') if sys.version_info[0] == 2 else self.username)
+            oprot.writeFieldBegin("username", TType.STRING, 3)
+            oprot.writeString(
+                self.username.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.username
+            )
             oprot.writeFieldEnd()
         if self.base_tags is not None:
-            oprot.writeFieldBegin('base_tags', TType.LIST, 4)
+            oprot.writeFieldBegin("base_tags", TType.LIST, 4)
             oprot.writeListBegin(TType.STRING, len(self.base_tags))
             for iter407 in self.base_tags:
-                oprot.writeString(iter407.encode('utf-8') if sys.version_info[0] == 2 else iter407)
+                oprot.writeString(
+                    iter407.encode("utf-8") if sys.version_info[0] == 2 else iter407
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin('description', TType.STRING, 5)
-            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
+            oprot.writeFieldBegin("description", TType.STRING, 5)
+            oprot.writeString(
+                self.description.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.description
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -16637,23 +21310,54 @@ class create_snapshot_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_snapshot_args)
 create_snapshot_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'username', 'UTF8', None, ),  # 3
-    (4, TType.LIST, 'base_tags', (TType.STRING, 'UTF8', False), None, ),  # 4
-    (5, TType.STRING, 'description', 'UTF8', None, ),  # 5
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "username",
+        "UTF8",
+        None,
+    ),  # 3
+    (
+        4,
+        TType.LIST,
+        "base_tags",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 4
+    (
+        5,
+        TType.STRING,
+        "description",
+        "UTF8",
+        None,
+    ),  # 5
 )
 
 
@@ -16665,26 +21369,39 @@ class create_snapshot_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, c = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        c=None,
+    ):
         self.success = success
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -16705,19 +21422,25 @@ class create_snapshot_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_snapshot_result')
+        oprot.writeStructBegin("create_snapshot_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16727,34 +21450,56 @@ class create_snapshot_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_snapshot_result)
 create_snapshot_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
 class get_limits_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -16765,9 +21510,11 @@ class get_limits_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_limits_args')
+        oprot.writeStructBegin("get_limits_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -16775,18 +21522,18 @@ class get_limits_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_limits_args)
-get_limits_args.thrift_spec = (
-)
+get_limits_args.thrift_spec = ()
 
 
 class get_limits_result(object):
@@ -16795,28 +21542,43 @@ class get_limits_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype409, _vtype410, _size408) = iprot.readMapBegin()
+                    _ktype409, _vtype410, _size408 = iprot.readMapBegin()
                     for _i412 in range(_size408):
-                        _key413 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val414 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key413 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val414 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key413] = _val414
                     iprot.readMapEnd()
                 else:
@@ -16829,15 +21591,21 @@ class get_limits_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_limits_result')
+        oprot.writeStructBegin("get_limits_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter415, viter416 in self.success.items():
-                oprot.writeString(kiter415.encode('utf-8') if sys.version_info[0] == 2 else kiter415)
-                oprot.writeString(viter416.encode('utf-8') if sys.version_info[0] == 2 else viter416)
+                oprot.writeString(
+                    kiter415.encode("utf-8") if sys.version_info[0] == 2 else kiter415
+                )
+                oprot.writeString(
+                    viter416.encode("utf-8") if sys.version_info[0] == 2 else viter416
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -16847,32 +21615,42 @@ class get_limits_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_limits_result)
 get_limits_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
 )
 
 
 class get_flavor_resources_args(object):
     thrift_spec = None
 
-
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             else:
@@ -16883,9 +21661,11 @@ class get_flavor_resources_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_flavor_resources_args')
+        oprot.writeStructBegin("get_flavor_resources_args")
         oprot.writeFieldStop()
         oprot.writeStructEnd()
 
@@ -16893,18 +21673,18 @@ class get_flavor_resources_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_flavor_resources_args)
-get_flavor_resources_args.thrift_spec = (
-)
+get_flavor_resources_args.thrift_spec = ()
 
 
 class get_flavor_resources_result(object):
@@ -16913,25 +21693,32 @@ class get_flavor_resources_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.LIST:
                     self.success = []
-                    (_etype420, _size417) = iprot.readListBegin()
+                    _etype420, _size417 = iprot.readListBegin()
                     for _i421 in range(_size417):
                         _elem422 = FlavorResource()
                         _elem422.read(iprot)
@@ -16947,11 +21734,13 @@ class get_flavor_resources_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_flavor_resources_result')
+        oprot.writeStructBegin("get_flavor_resources_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.LIST, 0)
+            oprot.writeFieldBegin("success", TType.LIST, 0)
             oprot.writeListBegin(TType.STRUCT, len(self.success))
             for iter423 in self.success:
                 iter423.write(oprot)
@@ -16964,18 +21753,25 @@ class get_flavor_resources_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_flavor_resources_result)
 get_flavor_resources_result.thrift_spec = (
-    (0, TType.LIST, 'success', (TType.STRUCT, [FlavorResource, None], False), None, ),  # 0
+    (
+        0,
+        TType.LIST,
+        "success",
+        (TType.STRUCT, [FlavorResource, None], False),
+        None,
+    ),  # 0
 )
 
 
@@ -16989,12 +21785,25 @@ class start_cluster_args(object):
      - metadata_token
      - metadata_endpoint
      - cluster_name
+     - pulsar_broker
+     - is_pulsar
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, public_keys = None, master_instance = None, worker_instances = None, metadata = None, metadata_token = None, metadata_endpoint = None, cluster_name = None,):
+    def __init__(
+        self,
+        public_keys=None,
+        master_instance=None,
+        worker_instances=None,
+        metadata=None,
+        metadata_token=None,
+        metadata_endpoint=None,
+        cluster_name=None,
+        pulsar_broker=None,
+        is_pulsar=None,
+    ):
         self.public_keys = public_keys
         self.master_instance = master_instance
         self.worker_instances = worker_instances
@@ -17002,22 +21811,32 @@ class start_cluster_args(object):
         self.metadata_token = metadata_token
         self.metadata_endpoint = metadata_endpoint
         self.cluster_name = cluster_name
+        self.pulsar_broker = pulsar_broker
+        self.is_pulsar = is_pulsar
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.LIST:
                     self.public_keys = []
-                    (_etype427, _size424) = iprot.readListBegin()
+                    _etype427, _size424 = iprot.readListBegin()
                     for _i428 in range(_size424):
-                        _elem429 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _elem429 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.public_keys.append(_elem429)
                     iprot.readListEnd()
                 else:
@@ -17031,7 +21850,7 @@ class start_cluster_args(object):
             elif fid == 3:
                 if ftype == TType.LIST:
                     self.worker_instances = []
-                    (_etype433, _size430) = iprot.readListBegin()
+                    _etype433, _size430 = iprot.readListBegin()
                     for _i434 in range(_size430):
                         _elem435 = ClusterInstance()
                         _elem435.read(iprot)
@@ -17047,17 +21866,43 @@ class start_cluster_args(object):
                     iprot.skip(ftype)
             elif fid == 5:
                 if ftype == TType.STRING:
-                    self.metadata_token = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_token = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 6:
                 if ftype == TType.STRING:
-                    self.metadata_endpoint = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.metadata_endpoint = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 7:
                 if ftype == TType.STRING:
-                    self.cluster_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
+                else:
+                    iprot.skip(ftype)
+            elif fid == 8:
+                if ftype == TType.STRING:
+                    self.pulsar_broker = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
+                else:
+                    iprot.skip(ftype)
+            elif fid == 9:
+                if ftype == TType.BOOL:
+                    self.is_pulsar = iprot.readBool()
                 else:
                     iprot.skip(ftype)
             else:
@@ -17068,42 +21913,70 @@ class start_cluster_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_cluster_args')
+        oprot.writeStructBegin("start_cluster_args")
         if self.public_keys is not None:
-            oprot.writeFieldBegin('public_keys', TType.LIST, 1)
+            oprot.writeFieldBegin("public_keys", TType.LIST, 1)
             oprot.writeListBegin(TType.STRING, len(self.public_keys))
             for iter436 in self.public_keys:
-                oprot.writeString(iter436.encode('utf-8') if sys.version_info[0] == 2 else iter436)
+                oprot.writeString(
+                    iter436.encode("utf-8") if sys.version_info[0] == 2 else iter436
+                )
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.master_instance is not None:
-            oprot.writeFieldBegin('master_instance', TType.STRUCT, 2)
+            oprot.writeFieldBegin("master_instance", TType.STRUCT, 2)
             self.master_instance.write(oprot)
             oprot.writeFieldEnd()
         if self.worker_instances is not None:
-            oprot.writeFieldBegin('worker_instances', TType.LIST, 3)
+            oprot.writeFieldBegin("worker_instances", TType.LIST, 3)
             oprot.writeListBegin(TType.STRUCT, len(self.worker_instances))
             for iter437 in self.worker_instances:
                 iter437.write(oprot)
             oprot.writeListEnd()
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.STRUCT, 4)
+            oprot.writeFieldBegin("metadata", TType.STRUCT, 4)
             self.metadata.write(oprot)
             oprot.writeFieldEnd()
         if self.metadata_token is not None:
-            oprot.writeFieldBegin('metadata_token', TType.STRING, 5)
-            oprot.writeString(self.metadata_token.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_token)
+            oprot.writeFieldBegin("metadata_token", TType.STRING, 5)
+            oprot.writeString(
+                self.metadata_token.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_token
+            )
             oprot.writeFieldEnd()
         if self.metadata_endpoint is not None:
-            oprot.writeFieldBegin('metadata_endpoint', TType.STRING, 6)
-            oprot.writeString(self.metadata_endpoint.encode('utf-8') if sys.version_info[0] == 2 else self.metadata_endpoint)
+            oprot.writeFieldBegin("metadata_endpoint", TType.STRING, 6)
+            oprot.writeString(
+                self.metadata_endpoint.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.metadata_endpoint
+            )
             oprot.writeFieldEnd()
         if self.cluster_name is not None:
-            oprot.writeFieldBegin('cluster_name', TType.STRING, 7)
-            oprot.writeString(self.cluster_name.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_name)
+            oprot.writeFieldBegin("cluster_name", TType.STRING, 7)
+            oprot.writeString(
+                self.cluster_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_name
+            )
+            oprot.writeFieldEnd()
+        if self.pulsar_broker is not None:
+            oprot.writeFieldBegin("pulsar_broker", TType.STRING, 8)
+            oprot.writeString(
+                self.pulsar_broker.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.pulsar_broker
+            )
+            oprot.writeFieldEnd()
+        if self.is_pulsar is not None:
+            oprot.writeFieldBegin("is_pulsar", TType.BOOL, 9)
+            oprot.writeBool(self.is_pulsar)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17112,25 +21985,82 @@ class start_cluster_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_cluster_args)
 start_cluster_args.thrift_spec = (
     None,  # 0
-    (1, TType.LIST, 'public_keys', (TType.STRING, 'UTF8', False), None, ),  # 1
-    (2, TType.STRUCT, 'master_instance', [ClusterInstance, None], None, ),  # 2
-    (3, TType.LIST, 'worker_instances', (TType.STRUCT, [ClusterInstance, None], False), None, ),  # 3
-    (4, TType.STRUCT, 'metadata', [ClusterInstanceMetadata, None], None, ),  # 4
-    (5, TType.STRING, 'metadata_token', 'UTF8', None, ),  # 5
-    (6, TType.STRING, 'metadata_endpoint', 'UTF8', None, ),  # 6
-    (7, TType.STRING, 'cluster_name', 'UTF8', None, ),  # 7
+    (
+        1,
+        TType.LIST,
+        "public_keys",
+        (TType.STRING, "UTF8", False),
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "master_instance",
+        [ClusterInstance, None],
+        None,
+    ),  # 2
+    (
+        3,
+        TType.LIST,
+        "worker_instances",
+        (TType.STRUCT, [ClusterInstance, None], False),
+        None,
+    ),  # 3
+    (
+        4,
+        TType.STRUCT,
+        "metadata",
+        [ClusterInstanceMetadata, None],
+        None,
+    ),  # 4
+    (
+        5,
+        TType.STRING,
+        "metadata_token",
+        "UTF8",
+        None,
+    ),  # 5
+    (
+        6,
+        TType.STRING,
+        "metadata_endpoint",
+        "UTF8",
+        None,
+    ),  # 6
+    (
+        7,
+        TType.STRING,
+        "cluster_name",
+        "UTF8",
+        None,
+    ),  # 7
+    (
+        8,
+        TType.STRING,
+        "pulsar_broker",
+        "UTF8",
+        None,
+    ),  # 8
+    (
+        9,
+        TType.BOOL,
+        "is_pulsar",
+        None,
+        None,
+    ),  # 9
 )
 
 
@@ -17140,19 +22070,26 @@ class start_cluster_result(object):
      - success
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None,):
+    def __init__(
+        self,
+        success=None,
+    ):
         self.success = success
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -17169,11 +22106,13 @@ class start_cluster_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('start_cluster_result')
+        oprot.writeStructBegin("start_cluster_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17183,18 +22122,25 @@ class start_cluster_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(start_cluster_result)
 start_cluster_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [ClusterMessage, None], None, ),  # 0
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [ClusterMessage, None],
+        None,
+    ),  # 0
 )
 
 
@@ -17204,24 +22150,35 @@ class terminate_cluster_args(object):
      - cluster_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, cluster_id = None,):
+    def __init__(
+        self,
+        cluster_id=None,
+    ):
         self.cluster_id = cluster_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.cluster_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.cluster_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17232,12 +22189,18 @@ class terminate_cluster_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('terminate_cluster_args')
+        oprot.writeStructBegin("terminate_cluster_args")
         if self.cluster_id is not None:
-            oprot.writeFieldBegin('cluster_id', TType.STRING, 1)
-            oprot.writeString(self.cluster_id.encode('utf-8') if sys.version_info[0] == 2 else self.cluster_id)
+            oprot.writeFieldBegin("cluster_id", TType.STRING, 1)
+            oprot.writeString(
+                self.cluster_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.cluster_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17246,19 +22209,26 @@ class terminate_cluster_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(terminate_cluster_args)
 terminate_cluster_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'cluster_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "cluster_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -17268,19 +22238,26 @@ class terminate_cluster_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, c = None,):
+    def __init__(
+        self,
+        c=None,
+    ):
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -17296,11 +22273,13 @@ class terminate_cluster_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('terminate_cluster_result')
+        oprot.writeStructBegin("terminate_cluster_result")
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17310,19 +22289,26 @@ class terminate_cluster_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(terminate_cluster_result)
 terminate_cluster_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'c', [ClusterNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [ClusterNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -17332,24 +22318,35 @@ class delete_image_args(object):
      - image_id: Id of image
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, image_id = None,):
+    def __init__(
+        self,
+        image_id=None,
+    ):
         self.image_id = image_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.image_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.image_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17360,12 +22357,18 @@ class delete_image_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_image_args')
+        oprot.writeStructBegin("delete_image_args")
         if self.image_id is not None:
-            oprot.writeFieldBegin('image_id', TType.STRING, 1)
-            oprot.writeString(self.image_id.encode('utf-8') if sys.version_info[0] == 2 else self.image_id)
+            oprot.writeFieldBegin("image_id", TType.STRING, 1)
+            oprot.writeString(
+                self.image_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.image_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17374,19 +22377,26 @@ class delete_image_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_image_args)
 delete_image_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'image_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "image_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -17396,19 +22406,26 @@ class delete_image_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None,):
+    def __init__(
+        self,
+        e=None,
+    ):
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -17424,11 +22441,13 @@ class delete_image_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_image_result')
+        oprot.writeStructBegin("delete_image_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17438,19 +22457,26 @@ class delete_image_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_image_result)
 delete_image_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ImageNotFoundException, None], None, ),  # 1
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ImageNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -17461,30 +22487,46 @@ class detach_volume_args(object):
      - server_id: Id of the server where the volume is attached
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_id = None, server_id = None,):
+    def __init__(
+        self,
+        volume_id=None,
+        server_id=None,
+    ):
         self.volume_id = volume_id
         self.server_id = server_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.server_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.server_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17495,16 +22537,26 @@ class detach_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('detach_volume_args')
+        oprot.writeStructBegin("detach_volume_args")
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 1)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         if self.server_id is not None:
-            oprot.writeFieldBegin('server_id', TType.STRING, 2)
-            oprot.writeString(self.server_id.encode('utf-8') if sys.version_info[0] == 2 else self.server_id)
+            oprot.writeFieldBegin("server_id", TType.STRING, 2)
+            oprot.writeString(
+                self.server_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.server_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17513,20 +22565,33 @@ class detach_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(detach_volume_args)
 detach_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'server_id', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "server_id",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -17538,21 +22603,30 @@ class detach_volume_result(object):
      - v
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None, v = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+        v=None,
+    ):
         self.e = e
         self.c = c
         self.v = v
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -17578,19 +22652,21 @@ class detach_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('detach_volume_result')
+        oprot.writeStructBegin("detach_volume_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         if self.v is not None:
-            oprot.writeFieldBegin('v', TType.STRUCT, 3)
+            oprot.writeFieldBegin("v", TType.STRUCT, 3)
             self.v.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17600,21 +22676,40 @@ class detach_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(detach_volume_result)
 detach_volume_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
-    (3, TType.STRUCT, 'v', [VolumeNotFoundException, None], None, ),  # 3
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRUCT,
+        "v",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 3
 )
 
 
@@ -17624,24 +22719,35 @@ class delete_volume_args(object):
      - volume_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_id = None,):
+    def __init__(
+        self,
+        volume_id=None,
+    ):
         self.volume_id = volume_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17652,12 +22758,18 @@ class delete_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_volume_args')
+        oprot.writeStructBegin("delete_volume_args")
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 1)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17666,19 +22778,26 @@ class delete_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_volume_args)
 delete_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -17689,20 +22808,28 @@ class delete_volume_result(object):
      - v
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, c = None, v = None,):
+    def __init__(
+        self,
+        c=None,
+        v=None,
+    ):
         self.c = c
         self.v = v
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -17723,15 +22850,17 @@ class delete_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_volume_result')
+        oprot.writeStructBegin("delete_volume_result")
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         if self.v is not None:
-            oprot.writeFieldBegin('v', TType.STRUCT, 2)
+            oprot.writeFieldBegin("v", TType.STRUCT, 2)
             self.v.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17741,20 +22870,33 @@ class delete_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_volume_result)
 delete_volume_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 1
-    (2, TType.STRUCT, 'v', [VolumeNotFoundException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "v",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -17765,30 +22907,46 @@ class attach_volume_to_server_args(object):
      - volume_id: Id of volume
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None, volume_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+        volume_id=None,
+    ):
         self.openstack_id = openstack_id
         self.volume_id = volume_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17799,16 +22957,26 @@ class attach_volume_to_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('attach_volume_to_server_args')
+        oprot.writeStructBegin("attach_volume_to_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 2)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 2)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17817,20 +22985,33 @@ class attach_volume_to_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(attach_volume_to_server_args)
 attach_volume_to_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'volume_id', 'UTF8', None, ),  # 2
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 2
 )
 
 
@@ -17842,30 +23023,47 @@ class attach_volume_to_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, c = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        c=None,
+    ):
         self.success = success
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.MAP:
                     self.success = {}
-                    (_ktype439, _vtype440, _size438) = iprot.readMapBegin()
+                    _ktype439, _vtype440, _size438 = iprot.readMapBegin()
                     for _i442 in range(_size438):
-                        _key443 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val444 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key443 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val444 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.success[_key443] = _val444
                     iprot.readMapEnd()
                 else:
@@ -17888,23 +23086,29 @@ class attach_volume_to_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('attach_volume_to_server_result')
+        oprot.writeStructBegin("attach_volume_to_server_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.MAP, 0)
+            oprot.writeFieldBegin("success", TType.MAP, 0)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.success))
             for kiter445, viter446 in self.success.items():
-                oprot.writeString(kiter445.encode('utf-8') if sys.version_info[0] == 2 else kiter445)
-                oprot.writeString(viter446.encode('utf-8') if sys.version_info[0] == 2 else viter446)
+                oprot.writeString(
+                    kiter445.encode("utf-8") if sys.version_info[0] == 2 else kiter445
+                )
+                oprot.writeString(
+                    viter446.encode("utf-8") if sys.version_info[0] == 2 else viter446
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -17914,20 +23118,39 @@ class attach_volume_to_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(attach_volume_to_server_result)
 attach_volume_to_server_result.thrift_spec = (
-    (0, TType.MAP, 'success', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 0
-    (1, TType.STRUCT, 'e', [VolumeNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        0,
+        TType.MAP,
+        "success",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -17937,24 +23160,35 @@ class resume_server_args(object):
      - openstack_id: Id of the server
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -17965,12 +23199,18 @@ class resume_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('resume_server_args')
+        oprot.writeStructBegin("resume_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -17979,19 +23219,26 @@ class resume_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(resume_server_args)
 resume_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -18002,20 +23249,28 @@ class resume_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -18036,15 +23291,17 @@ class resume_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('resume_server_result')
+        oprot.writeStructBegin("resume_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18054,20 +23311,33 @@ class resume_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(resume_server_result)
 resume_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -18079,26 +23349,39 @@ class create_volume_args(object):
      - metadata: Metadata for the new volume
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_name = None, volume_storage = None, metadata = None,):
+    def __init__(
+        self,
+        volume_name=None,
+        volume_storage=None,
+        metadata=None,
+    ):
         self.volume_name = volume_name
         self.volume_storage = volume_storage
         self.metadata = metadata
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
@@ -18109,10 +23392,18 @@ class create_volume_args(object):
             elif fid == 3:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype448, _vtype449, _size447) = iprot.readMapBegin()
+                    _ktype448, _vtype449, _size447 = iprot.readMapBegin()
                     for _i451 in range(_size447):
-                        _key452 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val453 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key452 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val453 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key452] = _val453
                     iprot.readMapEnd()
                 else:
@@ -18125,23 +23416,33 @@ class create_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_args')
+        oprot.writeStructBegin("create_volume_args")
         if self.volume_name is not None:
-            oprot.writeFieldBegin('volume_name', TType.STRING, 1)
-            oprot.writeString(self.volume_name.encode('utf-8') if sys.version_info[0] == 2 else self.volume_name)
+            oprot.writeFieldBegin("volume_name", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_name
+            )
             oprot.writeFieldEnd()
         if self.volume_storage is not None:
-            oprot.writeFieldBegin('volume_storage', TType.I32, 2)
+            oprot.writeFieldBegin("volume_storage", TType.I32, 2)
             oprot.writeI32(self.volume_storage)
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 3)
+            oprot.writeFieldBegin("metadata", TType.MAP, 3)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter454, viter455 in self.metadata.items():
-                oprot.writeString(kiter454.encode('utf-8') if sys.version_info[0] == 2 else kiter454)
-                oprot.writeString(viter455.encode('utf-8') if sys.version_info[0] == 2 else viter455)
+                oprot.writeString(
+                    kiter454.encode("utf-8") if sys.version_info[0] == 2 else kiter454
+                )
+                oprot.writeString(
+                    viter455.encode("utf-8") if sys.version_info[0] == 2 else viter455
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18151,21 +23452,40 @@ class create_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_args)
 create_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_name', 'UTF8', None, ),  # 1
-    (2, TType.I32, 'volume_storage', None, None, ),  # 2
-    (3, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "volume_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.I32,
+        "volume_storage",
+        None,
+        None,
+    ),  # 2
+    (
+        3,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 3
 )
 
 
@@ -18177,21 +23497,30 @@ class create_volume_result(object):
      - n
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, r = None, n = None,):
+    def __init__(
+        self,
+        success=None,
+        r=None,
+        n=None,
+    ):
         self.success = success
         self.r = r
         self.n = n
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -18218,19 +23547,21 @@ class create_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_result')
+        oprot.writeStructBegin("create_volume_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.n is not None:
-            oprot.writeFieldBegin('n', TType.STRUCT, 2)
+            oprot.writeFieldBegin("n", TType.STRUCT, 2)
             self.n.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18240,20 +23571,39 @@ class create_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_result)
 create_volume_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Volume, None], None, ),  # 0
-    (1, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 1
-    (2, TType.STRUCT, 'n', [ResourceNotAvailableException, None], None, ),  # 2
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Volume, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "n",
+        [ResourceNotAvailableException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -18265,42 +23615,67 @@ class create_volume_by_source_volume_args(object):
      - source_volume_id: ID of source volume
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_name = None, metadata = None, source_volume_id = None,):
+    def __init__(
+        self,
+        volume_name=None,
+        metadata=None,
+        source_volume_id=None,
+    ):
         self.volume_name = volume_name
         self.metadata = metadata
         self.source_volume_id = source_volume_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype457, _vtype458, _size456) = iprot.readMapBegin()
+                    _ktype457, _vtype458, _size456 = iprot.readMapBegin()
                     for _i460 in range(_size456):
-                        _key461 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val462 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key461 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val462 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key461] = _val462
                     iprot.readMapEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.source_volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.source_volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -18311,24 +23686,38 @@ class create_volume_by_source_volume_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_by_source_volume_args')
+        oprot.writeStructBegin("create_volume_by_source_volume_args")
         if self.volume_name is not None:
-            oprot.writeFieldBegin('volume_name', TType.STRING, 1)
-            oprot.writeString(self.volume_name.encode('utf-8') if sys.version_info[0] == 2 else self.volume_name)
+            oprot.writeFieldBegin("volume_name", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_name
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 2)
+            oprot.writeFieldBegin("metadata", TType.MAP, 2)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter463, viter464 in self.metadata.items():
-                oprot.writeString(kiter463.encode('utf-8') if sys.version_info[0] == 2 else kiter463)
-                oprot.writeString(viter464.encode('utf-8') if sys.version_info[0] == 2 else viter464)
+                oprot.writeString(
+                    kiter463.encode("utf-8") if sys.version_info[0] == 2 else kiter463
+                )
+                oprot.writeString(
+                    viter464.encode("utf-8") if sys.version_info[0] == 2 else viter464
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.source_volume_id is not None:
-            oprot.writeFieldBegin('source_volume_id', TType.STRING, 3)
-            oprot.writeString(self.source_volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.source_volume_id)
+            oprot.writeFieldBegin("source_volume_id", TType.STRING, 3)
+            oprot.writeString(
+                self.source_volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.source_volume_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -18337,21 +23726,40 @@ class create_volume_by_source_volume_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_by_source_volume_args)
 create_volume_by_source_volume_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_name', 'UTF8', None, ),  # 1
-    (2, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 2
-    (3, TType.STRING, 'source_volume_id', 'UTF8', None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "volume_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "source_volume_id",
+        "UTF8",
+        None,
+    ),  # 3
 )
 
 
@@ -18363,21 +23771,30 @@ class create_volume_by_source_volume_result(object):
      - n
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, r = None, n = None,):
+    def __init__(
+        self,
+        success=None,
+        r=None,
+        n=None,
+    ):
         self.success = success
         self.r = r
         self.n = n
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -18404,19 +23821,21 @@ class create_volume_by_source_volume_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_by_source_volume_result')
+        oprot.writeStructBegin("create_volume_by_source_volume_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.n is not None:
-            oprot.writeFieldBegin('n', TType.STRUCT, 2)
+            oprot.writeFieldBegin("n", TType.STRUCT, 2)
             self.n.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18426,20 +23845,39 @@ class create_volume_by_source_volume_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_by_source_volume_result)
 create_volume_by_source_volume_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Volume, None], None, ),  # 0
-    (1, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 1
-    (2, TType.STRUCT, 'n', [ResourceNotAvailableException, None], None, ),  # 2
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Volume, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "n",
+        [ResourceNotAvailableException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -18451,42 +23889,67 @@ class create_volume_by_volume_snap_args(object):
      - volume_snap_id: ID of volume snapshot
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_name = None, metadata = None, volume_snap_id = None,):
+    def __init__(
+        self,
+        volume_name=None,
+        metadata=None,
+        volume_snap_id=None,
+    ):
         self.volume_name = volume_name
         self.metadata = metadata
         self.volume_snap_id = volume_snap_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.MAP:
                     self.metadata = {}
-                    (_ktype466, _vtype467, _size465) = iprot.readMapBegin()
+                    _ktype466, _vtype467, _size465 = iprot.readMapBegin()
                     for _i469 in range(_size465):
-                        _key470 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
-                        _val471 = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                        _key470 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
+                        _val471 = (
+                            iprot.readString().decode("utf-8", errors="replace")
+                            if sys.version_info[0] == 2
+                            else iprot.readString()
+                        )
                         self.metadata[_key470] = _val471
                     iprot.readMapEnd()
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.volume_snap_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_snap_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -18497,24 +23960,38 @@ class create_volume_by_volume_snap_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_by_volume_snap_args')
+        oprot.writeStructBegin("create_volume_by_volume_snap_args")
         if self.volume_name is not None:
-            oprot.writeFieldBegin('volume_name', TType.STRING, 1)
-            oprot.writeString(self.volume_name.encode('utf-8') if sys.version_info[0] == 2 else self.volume_name)
+            oprot.writeFieldBegin("volume_name", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_name.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_name
+            )
             oprot.writeFieldEnd()
         if self.metadata is not None:
-            oprot.writeFieldBegin('metadata', TType.MAP, 2)
+            oprot.writeFieldBegin("metadata", TType.MAP, 2)
             oprot.writeMapBegin(TType.STRING, TType.STRING, len(self.metadata))
             for kiter472, viter473 in self.metadata.items():
-                oprot.writeString(kiter472.encode('utf-8') if sys.version_info[0] == 2 else kiter472)
-                oprot.writeString(viter473.encode('utf-8') if sys.version_info[0] == 2 else viter473)
+                oprot.writeString(
+                    kiter472.encode("utf-8") if sys.version_info[0] == 2 else kiter472
+                )
+                oprot.writeString(
+                    viter473.encode("utf-8") if sys.version_info[0] == 2 else viter473
+                )
             oprot.writeMapEnd()
             oprot.writeFieldEnd()
         if self.volume_snap_id is not None:
-            oprot.writeFieldBegin('volume_snap_id', TType.STRING, 3)
-            oprot.writeString(self.volume_snap_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_snap_id)
+            oprot.writeFieldBegin("volume_snap_id", TType.STRING, 3)
+            oprot.writeString(
+                self.volume_snap_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_snap_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -18523,21 +24000,40 @@ class create_volume_by_volume_snap_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_by_volume_snap_args)
 create_volume_by_volume_snap_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_name', 'UTF8', None, ),  # 1
-    (2, TType.MAP, 'metadata', (TType.STRING, 'UTF8', TType.STRING, 'UTF8', False), None, ),  # 2
-    (3, TType.STRING, 'volume_snap_id', 'UTF8', None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "volume_name",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.MAP,
+        "metadata",
+        (TType.STRING, "UTF8", TType.STRING, "UTF8", False),
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "volume_snap_id",
+        "UTF8",
+        None,
+    ),  # 3
 )
 
 
@@ -18549,21 +24045,30 @@ class create_volume_by_volume_snap_result(object):
      - n
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, r = None, n = None,):
+    def __init__(
+        self,
+        success=None,
+        r=None,
+        n=None,
+    ):
         self.success = success
         self.r = r
         self.n = n
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -18590,19 +24095,21 @@ class create_volume_by_volume_snap_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_by_volume_snap_result')
+        oprot.writeStructBegin("create_volume_by_volume_snap_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         if self.n is not None:
-            oprot.writeFieldBegin('n', TType.STRUCT, 2)
+            oprot.writeFieldBegin("n", TType.STRUCT, 2)
             self.n.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18612,20 +24119,39 @@ class create_volume_by_volume_snap_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_by_volume_snap_result)
 create_volume_by_volume_snap_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Volume, None], None, ),  # 0
-    (1, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 1
-    (2, TType.STRUCT, 'n', [ResourceNotAvailableException, None], None, ),  # 2
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Volume, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "n",
+        [ResourceNotAvailableException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -18637,36 +24163,57 @@ class create_volume_snapshot_args(object):
      - description: Description for the volume snapshot
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, volume_id = None, name = None, description = None,):
+    def __init__(
+        self,
+        volume_id=None,
+        name=None,
+        description=None,
+    ):
         self.volume_id = volume_id
         self.name = name
         self.description = description
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.volume_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.volume_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 2:
                 if ftype == TType.STRING:
-                    self.name = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 3:
                 if ftype == TType.STRING:
-                    self.description = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.description = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -18677,20 +24224,32 @@ class create_volume_snapshot_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_snapshot_args')
+        oprot.writeStructBegin("create_volume_snapshot_args")
         if self.volume_id is not None:
-            oprot.writeFieldBegin('volume_id', TType.STRING, 1)
-            oprot.writeString(self.volume_id.encode('utf-8') if sys.version_info[0] == 2 else self.volume_id)
+            oprot.writeFieldBegin("volume_id", TType.STRING, 1)
+            oprot.writeString(
+                self.volume_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.volume_id
+            )
             oprot.writeFieldEnd()
         if self.name is not None:
-            oprot.writeFieldBegin('name', TType.STRING, 2)
-            oprot.writeString(self.name.encode('utf-8') if sys.version_info[0] == 2 else self.name)
+            oprot.writeFieldBegin("name", TType.STRING, 2)
+            oprot.writeString(
+                self.name.encode("utf-8") if sys.version_info[0] == 2 else self.name
+            )
             oprot.writeFieldEnd()
         if self.description is not None:
-            oprot.writeFieldBegin('description', TType.STRING, 3)
-            oprot.writeString(self.description.encode('utf-8') if sys.version_info[0] == 2 else self.description)
+            oprot.writeFieldBegin("description", TType.STRING, 3)
+            oprot.writeString(
+                self.description.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.description
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -18699,21 +24258,40 @@ class create_volume_snapshot_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_snapshot_args)
 create_volume_snapshot_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'volume_id', 'UTF8', None, ),  # 1
-    (2, TType.STRING, 'name', 'UTF8', None, ),  # 2
-    (3, TType.STRING, 'description', 'UTF8', None, ),  # 3
+    (
+        1,
+        TType.STRING,
+        "volume_id",
+        "UTF8",
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRING,
+        "name",
+        "UTF8",
+        None,
+    ),  # 2
+    (
+        3,
+        TType.STRING,
+        "description",
+        "UTF8",
+        None,
+    ),  # 3
 )
 
 
@@ -18725,26 +24303,39 @@ class create_volume_snapshot_result(object):
      - r
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, e = None, r = None,):
+    def __init__(
+        self,
+        success=None,
+        e=None,
+        r=None,
+    ):
         self.success = success
         self.e = e
         self.r = r
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
                 if ftype == TType.STRING:
-                    self.success = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.success = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             elif fid == 1:
@@ -18765,19 +24356,25 @@ class create_volume_snapshot_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('create_volume_snapshot_result')
+        oprot.writeStructBegin("create_volume_snapshot_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRING, 0)
-            oprot.writeString(self.success.encode('utf-8') if sys.version_info[0] == 2 else self.success)
+            oprot.writeFieldBegin("success", TType.STRING, 0)
+            oprot.writeString(
+                self.success.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.success
+            )
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 2)
+            oprot.writeFieldBegin("r", TType.STRUCT, 2)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18787,20 +24384,39 @@ class create_volume_snapshot_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(create_volume_snapshot_result)
 create_volume_snapshot_result.thrift_spec = (
-    (0, TType.STRING, 'success', 'UTF8', None, ),  # 0
-    (1, TType.STRUCT, 'e', [VolumeNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'r', [DefaultException, None], None, ),  # 2
+    (
+        0,
+        TType.STRING,
+        "success",
+        "UTF8",
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [VolumeNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "r",
+        [DefaultException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -18810,24 +24426,35 @@ class get_volume_snapshot_args(object):
      - name_or_id: Name or ID of volume snapshot
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, name_or_id = None,):
+    def __init__(
+        self,
+        name_or_id=None,
+    ):
         self.name_or_id = name_or_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.name_or_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.name_or_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -18838,12 +24465,18 @@ class get_volume_snapshot_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volume_snapshot_args')
+        oprot.writeStructBegin("get_volume_snapshot_args")
         if self.name_or_id is not None:
-            oprot.writeFieldBegin('name_or_id', TType.STRING, 1)
-            oprot.writeString(self.name_or_id.encode('utf-8') if sys.version_info[0] == 2 else self.name_or_id)
+            oprot.writeFieldBegin("name_or_id", TType.STRING, 1)
+            oprot.writeString(
+                self.name_or_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.name_or_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -18852,19 +24485,26 @@ class get_volume_snapshot_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volume_snapshot_args)
 get_volume_snapshot_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'name_or_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "name_or_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -18875,20 +24515,28 @@ class get_volume_snapshot_result(object):
      - r
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, success = None, r = None,):
+    def __init__(
+        self,
+        success=None,
+        r=None,
+    ):
         self.success = success
         self.r = r
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 0:
@@ -18910,15 +24558,17 @@ class get_volume_snapshot_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('get_volume_snapshot_result')
+        oprot.writeStructBegin("get_volume_snapshot_result")
         if self.success is not None:
-            oprot.writeFieldBegin('success', TType.STRUCT, 0)
+            oprot.writeFieldBegin("success", TType.STRUCT, 0)
             self.success.write(oprot)
             oprot.writeFieldEnd()
         if self.r is not None:
-            oprot.writeFieldBegin('r', TType.STRUCT, 1)
+            oprot.writeFieldBegin("r", TType.STRUCT, 1)
             self.r.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -18928,19 +24578,32 @@ class get_volume_snapshot_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(get_volume_snapshot_result)
 get_volume_snapshot_result.thrift_spec = (
-    (0, TType.STRUCT, 'success', [Snapshot, None], None, ),  # 0
-    (1, TType.STRUCT, 'r', [ResourceNotFoundException, None], None, ),  # 1
+    (
+        0,
+        TType.STRUCT,
+        "success",
+        [Snapshot, None],
+        None,
+    ),  # 0
+    (
+        1,
+        TType.STRUCT,
+        "r",
+        [ResourceNotFoundException, None],
+        None,
+    ),  # 1
 )
 
 
@@ -18950,24 +24613,35 @@ class delete_volume_snapshot_args(object):
      - snapshot_id
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, snapshot_id = None,):
+    def __init__(
+        self,
+        snapshot_id=None,
+    ):
         self.snapshot_id = snapshot_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.snapshot_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.snapshot_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -18978,12 +24652,18 @@ class delete_volume_snapshot_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_volume_snapshot_args')
+        oprot.writeStructBegin("delete_volume_snapshot_args")
         if self.snapshot_id is not None:
-            oprot.writeFieldBegin('snapshot_id', TType.STRING, 1)
-            oprot.writeString(self.snapshot_id.encode('utf-8') if sys.version_info[0] == 2 else self.snapshot_id)
+            oprot.writeFieldBegin("snapshot_id", TType.STRING, 1)
+            oprot.writeString(
+                self.snapshot_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.snapshot_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -18992,19 +24672,26 @@ class delete_volume_snapshot_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_volume_snapshot_args)
 delete_volume_snapshot_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'snapshot_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "snapshot_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -19015,20 +24702,28 @@ class delete_volume_snapshot_result(object):
      - e
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, c = None, e = None,):
+    def __init__(
+        self,
+        c=None,
+        e=None,
+    ):
         self.c = c
         self.e = e
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -19049,15 +24744,17 @@ class delete_volume_snapshot_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('delete_volume_snapshot_result')
+        oprot.writeStructBegin("delete_volume_snapshot_result")
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 1)
+            oprot.writeFieldBegin("c", TType.STRUCT, 1)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 2)
+            oprot.writeFieldBegin("e", TType.STRUCT, 2)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -19067,20 +24764,33 @@ class delete_volume_snapshot_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(delete_volume_snapshot_result)
 delete_volume_snapshot_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 1
-    (2, TType.STRUCT, 'e', [DefaultException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "e",
+        [DefaultException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -19090,24 +24800,35 @@ class reboot_hard_server_args(object):
      - openstack_id: Id of the server
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -19118,12 +24839,18 @@ class reboot_hard_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('reboot_hard_server_args')
+        oprot.writeStructBegin("reboot_hard_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -19132,19 +24859,26 @@ class reboot_hard_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(reboot_hard_server_args)
 reboot_hard_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -19155,20 +24889,28 @@ class reboot_hard_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -19189,15 +24931,17 @@ class reboot_hard_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('reboot_hard_server_result')
+        oprot.writeStructBegin("reboot_hard_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -19207,20 +24951,33 @@ class reboot_hard_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(reboot_hard_server_result)
 reboot_hard_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 
 
@@ -19230,24 +24987,35 @@ class reboot_soft_server_args(object):
      - openstack_id: Id of the server
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, openstack_id = None,):
+    def __init__(
+        self,
+        openstack_id=None,
+    ):
         self.openstack_id = openstack_id
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
                 if ftype == TType.STRING:
-                    self.openstack_id = iprot.readString().decode('utf-8', errors='replace') if sys.version_info[0] == 2 else iprot.readString()
+                    self.openstack_id = (
+                        iprot.readString().decode("utf-8", errors="replace")
+                        if sys.version_info[0] == 2
+                        else iprot.readString()
+                    )
                 else:
                     iprot.skip(ftype)
             else:
@@ -19258,12 +25026,18 @@ class reboot_soft_server_args(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('reboot_soft_server_args')
+        oprot.writeStructBegin("reboot_soft_server_args")
         if self.openstack_id is not None:
-            oprot.writeFieldBegin('openstack_id', TType.STRING, 1)
-            oprot.writeString(self.openstack_id.encode('utf-8') if sys.version_info[0] == 2 else self.openstack_id)
+            oprot.writeFieldBegin("openstack_id", TType.STRING, 1)
+            oprot.writeString(
+                self.openstack_id.encode("utf-8")
+                if sys.version_info[0] == 2
+                else self.openstack_id
+            )
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
@@ -19272,19 +25046,26 @@ class reboot_soft_server_args(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(reboot_soft_server_args)
 reboot_soft_server_args.thrift_spec = (
     None,  # 0
-    (1, TType.STRING, 'openstack_id', 'UTF8', None, ),  # 1
+    (
+        1,
+        TType.STRING,
+        "openstack_id",
+        "UTF8",
+        None,
+    ),  # 1
 )
 
 
@@ -19295,20 +25076,28 @@ class reboot_soft_server_result(object):
      - c
 
     """
+
     thrift_spec = None
 
-
-    def __init__(self, e = None, c = None,):
+    def __init__(
+        self,
+        e=None,
+        c=None,
+    ):
         self.e = e
         self.c = c
 
     def read(self, iprot):
-        if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:
+        if (
+            iprot._fast_decode is not None
+            and isinstance(iprot.trans, TTransport.CReadableTransport)
+            and self.thrift_spec is not None
+        ):
             iprot._fast_decode(self, iprot, [self.__class__, self.thrift_spec])
             return
         iprot.readStructBegin()
         while True:
-            (fname, ftype, fid) = iprot.readFieldBegin()
+            fname, ftype, fid = iprot.readFieldBegin()
             if ftype == TType.STOP:
                 break
             if fid == 1:
@@ -19329,15 +25118,17 @@ class reboot_soft_server_result(object):
     def write(self, oprot):
         self.validate()
         if oprot._fast_encode is not None and self.thrift_spec is not None:
-            oprot.trans.write(oprot._fast_encode(self, [self.__class__, self.thrift_spec]))
+            oprot.trans.write(
+                oprot._fast_encode(self, [self.__class__, self.thrift_spec])
+            )
             return
-        oprot.writeStructBegin('reboot_soft_server_result')
+        oprot.writeStructBegin("reboot_soft_server_result")
         if self.e is not None:
-            oprot.writeFieldBegin('e', TType.STRUCT, 1)
+            oprot.writeFieldBegin("e", TType.STRUCT, 1)
             self.e.write(oprot)
             oprot.writeFieldEnd()
         if self.c is not None:
-            oprot.writeFieldBegin('c', TType.STRUCT, 2)
+            oprot.writeFieldBegin("c", TType.STRUCT, 2)
             self.c.write(oprot)
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
@@ -19347,20 +25138,33 @@ class reboot_soft_server_result(object):
         return
 
     def __repr__(self):
-        L = ['%s=%r' % (key, value)
-             for key, value in self.__dict__.items()]
-        return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
+        L = ["%s=%r" % (key, value) for key, value in self.__dict__.items()]
+        return "%s(%s)" % (self.__class__.__name__, ", ".join(L))
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
 
     def __ne__(self, other):
         return not (self == other)
+
+
 all_structs.append(reboot_soft_server_result)
 reboot_soft_server_result.thrift_spec = (
     None,  # 0
-    (1, TType.STRUCT, 'e', [ServerNotFoundException, None], None, ),  # 1
-    (2, TType.STRUCT, 'c', [OpenStackConflictException, None], None, ),  # 2
+    (
+        1,
+        TType.STRUCT,
+        "e",
+        [ServerNotFoundException, None],
+        None,
+    ),  # 1
+    (
+        2,
+        TType.STRUCT,
+        "c",
+        [OpenStackConflictException, None],
+        None,
+    ),  # 2
 )
 fix_spec(all_structs)
 del all_structs

@@ -1,3 +1,4 @@
+import re
 import secrets
 
 import requests
@@ -18,6 +19,97 @@ from simple_vm_client.util.logger import setup_custom_logger
 
 logger = setup_custom_logger(__name__)
 DEFAULT_TIMEOUT = (5, 30)
+# Default RabbitMQ broker portion (host:port + vhost) for the Pulsar BYOC
+# message-queue URL. Overridable per cluster via start_cluster's
+# ``pulsar_broker`` argument.
+DEFAULT_PULSAR_BROKER = "mq.galaxyproject.eu:5671//pulsar/"
+
+# Strict shape for a Pulsar broker portion (host:port//vhost).
+# host: hostname or IPv4 (no ':', '/', '@', or whitespace).
+# port: 1-65535.
+# vhost: optional (empty = the RabbitMQ default vhost '/'), URI-safe segments
+#        [A-Za-z0-9._~-] separated by '/', with an optional trailing '/'. No
+#        whitespace, no '//' inside, no leading '/', no other special chars.
+_PULSAR_BROKER_RE = re.compile(
+    r"^(?P<host>[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?)"
+    r":(?P<port>[1-9][0-9]{0,4})"
+    r"//(?P<vhost>(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]*)$"
+)
+
+
+def sanitize_pulsar_mq_username(cluster_name: str) -> str:
+    """Derive a RabbitMQ username from the cluster name that satisfies the
+    Galaxy BYOC constraints:
+      * only [a-z0-9_]
+      * no double underscore ('__')
+      * must not end with '_' or '_boyc'
+      * 3-32 characters total
+
+    Deterministic from the cluster name (so the user can predict it). Falls back
+    to a generated hex base if the name yields too little.
+    """
+    base = (cluster_name or "").lower()
+    # Keep only allowed chars (drops '-', spaces, everything else).
+    base = re.sub(r"[^a-z0-9_]", "", base)
+    # Collapse runs of underscores to a single one (no '__').
+    base = re.sub(r"_+", "_", base)
+    # Strip a leading underscore.
+    base = base.lstrip("_")
+    # Strip a trailing '_boyc' (and the underscore before it), then any
+    # trailing '_' left over.
+    base = re.sub(r"_?boyc$", "", base)
+    base = base.rstrip("_")
+    if len(base) < 3:
+        # Too short: use a generated hex base so we always have 3+ chars.
+        base = secrets.token_hex(4)
+    if len(base) > 32:
+        base = base[:32]
+        # Trimming can re-expose a trailing '_'; strip it (and '_boyc').
+        base = re.sub(r"_?boyc$", "", base).rstrip("_")
+        if len(base) < 3:
+            base = secrets.token_hex(4)
+    return base
+
+
+def validate_pulsar_broker(broker: str) -> str:
+    """Validate and normalize a Pulsar broker portion (host:port//vhost).
+
+    Returns the broker with the vhost URL-quoted (safe for embedding in the
+    amqp URL). Raises ``ValueError`` with a clear message if the shape is
+    invalid.
+    """
+    if not broker or not isinstance(broker, str):
+        raise ValueError("pulsar_broker must be a non-empty string (host:port//vhost)")
+    candidate = broker.strip()
+    if "  " in candidate or candidate != candidate.strip():
+        # Leading/trailing/inner-double whitespace is not a valid host:port//vhost.
+        pass
+    if any(ch.isspace() for ch in candidate):
+        raise ValueError(
+            "pulsar_broker must not contain whitespace "
+            "(expected format: host:port//vhost, e.g. 'mq.galaxyproject.eu:5671//pulsar/')"
+        )
+    match = _PULSAR_BROKER_RE.match(candidate)
+    if not match:
+        raise ValueError(
+            "invalid pulsar_broker "
+            f"({candidate!r}); expected 'host:port//vhost' with port 1-65535 and a "
+            "non-empty vhost, e.g. 'mq.galaxyproject.eu:5671//pulsar/'"
+        )
+    port = int(match.group("port"))
+    if port > 65535:
+        raise ValueError(f"pulsar_broker port out of range (1-65535): {port}")
+    host = match.group("host")
+    vhost = match.group("vhost")
+    # The vhost must not contain '//' (exactly one '//' separator) and must not
+    # start with '/'. A trailing '/' (the Galaxy convention, e.g. 'pulsar/') is
+    # allowed and kept as-is (it is part of the vhost path, not a query value).
+    if "//" in vhost or vhost.startswith("/"):
+        raise ValueError(
+            "invalid pulsar_broker vhost "
+            f"({vhost!r}); the vhost must not contain '//' or start with '/'"
+        )
+    return f"{host}:{port}//{vhost}"
 
 
 class BibigridConnector:
@@ -212,6 +304,8 @@ class BibigridConnector:
         metadata_token: str = None,
         metadata_endpoint: str = None,
         cluster_name: str = None,
+        pulsar_broker: str = None,
+        is_pulsar: bool = False,
     ) -> ClusterMessage:
         master_volumes = master_instance.volumes if master_instance.volumes else []
         logger.info(
@@ -242,10 +336,11 @@ class BibigridConnector:
             worker_config.append(config)
 
         user_roles = self._build_user_roles(
-            master_instance=master_instance,
             metadata_token=metadata_token,
             metadata_endpoint=metadata_endpoint,
             cluster_name=cluster_name,
+            pulsar_broker=pulsar_broker,
+            is_pulsar=is_pulsar,
         )
 
         # Create configuration matching the required YAML structure
@@ -313,10 +408,11 @@ class BibigridConnector:
 
     def _build_user_roles(
         self,
-        master_instance: ClusterInstance,
         metadata_token: str = None,
         metadata_endpoint: str = None,
         cluster_name: str = None,
+        pulsar_broker: str = None,
+        is_pulsar: bool = False,
     ) -> list[dict]:
         """Assemble the ``userRoles`` list for a cluster create.
 
@@ -337,7 +433,10 @@ class BibigridConnector:
         ]
 
         self._extend_with_pulsar_roles(
-            user_roles, master_instance=master_instance, cluster_name=cluster_name
+            user_roles,
+            cluster_name=cluster_name,
+            pulsar_broker=pulsar_broker,
+            is_pulsar=is_pulsar,
         )
 
         return user_roles
@@ -345,8 +444,9 @@ class BibigridConnector:
     def _extend_with_pulsar_roles(
         self,
         user_roles: list[dict],
-        master_instance: ClusterInstance,
         cluster_name: str = None,
+        pulsar_broker: str = None,
+        is_pulsar: bool = False,
     ) -> None:
         """Extend ``user_roles`` with the Pulsar BYOC roles if this is a Pulsar
         cluster (mutates ``user_roles`` in place).
@@ -354,49 +454,53 @@ class BibigridConnector:
         The Pulsar roles are one entry for the master/pulsar host and one for
         the workers, wired to an autogenerated RabbitMQ account.
         """
-        if not self._is_pulsar_cluster(master_instance):
+        if not is_pulsar:
             return
 
-        pulsar_roles, pulsar_mq_user = self._build_pulsar_role_entries(cluster_name)
+        pulsar_roles, pulsar_mq_user = self._build_pulsar_role_entries(
+            cluster_name, pulsar_broker=pulsar_broker
+        )
         logger.info(
-            f"Pulsar cluster detected (master image "
-            f"'{master_instance.image}'); adding pulsar userRoles with "
-            f"autogenerated RabbitMQ user '{pulsar_mq_user}'."
+            f"Pulsar cluster requested by backend; adding pulsar userRoles "
+            f"with autogenerated RabbitMQ user '{pulsar_mq_user}'."
         )
         user_roles.extend(pulsar_roles)
 
-    def _is_pulsar_cluster(self, master_instance: ClusterInstance) -> bool:
-        """TESTING-PHASE HEURISTIC: treat any cluster whose master image name
-        contains "pulsar" (case-insensitive) as a Pulsar BYOC cluster. Replace
-        with an explicit flag/tag once testing is over.
-        """
-        return "pulsar" in master_instance.image.lower()
-
     def _build_pulsar_role_entries(
-        self, cluster_name: str
+        self, cluster_name: str, pulsar_broker: str = None
     ) -> tuple[list[dict], str]:
         """Build the Pulsar BYOC userRoles entries (one for the master/pulsar
         host, one for the workers) and the RabbitMQ account they are wired to.
 
         The RabbitMQ account is derived from the (unique) cluster name so each
-        cluster gets its own account: ``<name>.lower() + "-pulsar"``. The user
-        enters this account in the Galaxy BYOC form (from the byoc-secrets.yml
-        summary). Only the password is a real secret (mq mode); the username is
-        deterministic from the cluster name. Falls back to a generated name if
-        the caller did not supply one.
+        cluster gets its own account; the username is sanitized to satisfy the
+        Galaxy BYOC rules (see ``sanitize_pulsar_mq_username``) and the password
+        is a 64-char hex secret. The user enters this account in the Galaxy BYOC
+        form (from the byoc-secrets.yml summary). The username is deterministic
+        from the cluster name; the broker is validated strictly.
+
+        The broker portion (host:port + vhost) defaults to the usegalaxy.eu
+        broker (``mq.galaxyproject.eu:5671//pulsar/``) but can be overridden via
+        ``pulsar_broker`` so the full message-queue URL is built against a
+        different broker/vhost.
 
         Returns ``(pulsar_role_entries, pulsar_mq_user)``.
         """
-        base = (cluster_name or f"simplevm_{secrets.token_hex(4)}").lower()
-        pulsar_mq_user = f"{base}-pulsar"
-        # Alphanumerical (the Galaxy BYOC form requires "alphanumerical, at
-        # least 10 characters"). token_hex -> 32 hex chars (0-9a-f).
-        pulsar_mq_password = secrets.token_hex(16)
-        # Vhost follows the Galaxy convention /pulsar/<username> (the broker
-        # account is provisioned there from the BYOC form submission).
+        # RabbitMQ username derived from the cluster name, sanitized to satisfy
+        # the Galaxy BYOC rules (no '-', no '__', no trailing '_'/'_boyc',
+        # 3-32 chars, [a-z0-9_] only).
+        pulsar_mq_user = sanitize_pulsar_mq_username(cluster_name)
+        # Password: 64 hex chars ([0-9a-f] only, i.e. letters+digits, no
+        # special chars), within the Galaxy BYOC 10-128 range.
+        pulsar_mq_password = secrets.token_hex(32)
+        # Broker portion (host:port + vhost) the user enters into the Galaxy
+        # BYOC form; defaults to the usegalaxy.eu broker. Validated strictly;
+        # an invalid broker fails cluster creation (fail fast). The full URL is
+        # pyamqp://<user>:<pass>@<broker><user>?ssl=1.
+        broker = validate_pulsar_broker(pulsar_broker or DEFAULT_PULSAR_BROKER)
         pulsar_mq_url = (
             f"pyamqp://{pulsar_mq_user}:{pulsar_mq_password}"
-            f"@mq.galaxyproject.eu:5671//pulsar/{pulsar_mq_user}?ssl=1"
+            f"@{broker}{pulsar_mq_user}?ssl=1"
         )
         pulsar_vars = {
             "pulsar_scheduler": "slurm",
