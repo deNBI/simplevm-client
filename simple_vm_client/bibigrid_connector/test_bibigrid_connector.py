@@ -354,9 +354,10 @@ class TestBibigridConnector(unittest.TestCase):
         for role in pulsar_roles:
             self.assertEqual(role["roles"], [{"name": "pulsar"}])
 
-        # The RabbitMQ username is derived from the cluster name: lower-cased,
-        # with the "-pulsar" suffix.
-        self.assertEqual(pulsar_mq_user, "boilinganteatercluster_100-pulsar")
+        # The RabbitMQ username is derived from the cluster name and sanitized
+        # to the Galaxy BYOC rules: lower-cased, [a-z0-9_] only, no '-'.
+        self.assertEqual(pulsar_mq_user, "boilinganteatercluster_100")
+        self.assertNotIn("-", pulsar_mq_user)
 
         # Both entries share the same vars; the URL embeds the derived user and
         # the /pulsar/<user> vhost, and the connection mode is "mq".
@@ -372,14 +373,15 @@ class TestBibigridConnector(unittest.TestCase):
         self.assertTrue(url.endswith("?ssl=1"))
 
     def test_build_pulsar_role_entries_falls_back_to_generated_name(self):
-        # No cluster name supplied -> a generated base name is used; the
-        # username must still carry the "-pulsar" suffix and be alphanumerical.
+        # No cluster name supplied -> a generated hex base is used; the username
+        # must be 3-32 chars of [a-z0-9_] with no '-'.
         pulsar_roles, pulsar_mq_user = self.connector._build_pulsar_role_entries(None)
         self.assertEqual(len(pulsar_roles), 2)
-        self.assertTrue(pulsar_mq_user.endswith("-pulsar"))
-        # base is "simplevm_<hex>"; the generated hex part is 8 chars, so the
-        # username is at least that long plus the "-pulsar" suffix.
-        self.assertGreaterEqual(len(pulsar_mq_user), len("simplevm_12345678-pulsar"))
+        self.assertNotIn("-", pulsar_mq_user)
+        self.assertTrue(3 <= len(pulsar_mq_user) <= 32)
+        import re
+
+        self.assertRegex(pulsar_mq_user, r"^[a-z0-9_]+$")
 
     def test_build_pulsar_role_entries_default_broker(self):
         # With no override, the URL uses the default usegalaxy.eu broker.
@@ -402,6 +404,81 @@ class TestBibigridConnector(unittest.TestCase):
         self.assertNotIn("mq.galaxyproject.eu", url)
         self.assertTrue(url.startswith("pyamqp://"))
         self.assertTrue(url.endswith("?ssl=1"))
+
+    def test_build_pulsar_role_entries_password_is_64_hex_chars(self):
+        # Password is a 64-char hex secret ([0-9a-f] only, no special chars).
+        pulsar_roles, _ = self.connector._build_pulsar_role_entries(
+            "BoilingAnteaterCluster_100"
+        )
+        url = pulsar_roles[0]["vars"]["pulsar_message_queue_url"]
+        password = url.split("://", 1)[1].split("@", 1)[0].split(":", 1)[1]
+        self.assertEqual(len(password), 64)
+        import re
+
+        self.assertRegex(password, r"^[0-9a-f]+$")
+
+    def test_sanitize_pulsar_mq_username_rules(self):
+        from simple_vm_client.bibigrid_connector.bibigrid_connector import (
+            sanitize_pulsar_mq_username as s,
+        )
+
+        # No '-', no '__', 3-32 chars, [a-z0-9_] only.
+        for name in [
+            "BoilingAnteaterCluster_100",
+            "my-cluster",
+            "AB-CD___EF",
+            "x_boyc",
+            "a",
+            "toolongname_toolongname_toolongname_toolong",
+        ]:
+            user = s(name)
+            self.assertNotIn("-", user)
+            self.assertNotIn("__", user)
+            self.assertNotIn(" ", user)
+            self.assertTrue(user.endswith("_") is False)
+            self.assertFalse(user.endswith("_boyc"))
+            self.assertTrue(3 <= len(user) <= 32)
+            import re
+
+            self.assertRegex(user, r"^[a-z0-9_]+$")
+
+    def test_validate_pulsar_broker_accepts_valid(self):
+        from simple_vm_client.bibigrid_connector.bibigrid_connector import (
+            DEFAULT_PULSAR_BROKER,
+            validate_pulsar_broker as v,
+        )
+
+        self.assertEqual(v(DEFAULT_PULSAR_BROKER), DEFAULT_PULSAR_BROKER)
+        self.assertEqual(v("my-broker.example.org:5671//myvhost/"), "my-broker.example.org:5671//myvhost/")
+        self.assertEqual(v("10.0.0.5:5671//pulsar"), "10.0.0.5:5671//pulsar")
+        # Empty vhost = the RabbitMQ default vhost '/'; allowed.
+        self.assertEqual(v("mq.galaxyproject.eu:5671//"), "mq.galaxyproject.eu:5671//")
+        # Multi-segment + URI-safe special chars.
+        self.assertEqual(v("host:5671//a/b"), "host:5671//a/b")
+        self.assertEqual(v("host:5671//a-b_c.d~e"), "host:5671//a-b_c.d~e")
+
+    def test_validate_pulsar_broker_rejects_invalid(self):
+        from simple_vm_client.bibigrid_connector.bibigrid_connector import (
+            validate_pulsar_broker as v,
+        )
+
+        for bad in [
+            "",
+            "host",
+            "host:5671",
+            "host:port//vh",
+            "host:99999//vh",
+            "host:5671//a//b",
+            "host:5671///x",
+            "host :5671//vh",
+            "host:5671//a b",
+            "host:5671//a!b",
+            "host:5671//a(b)",
+            "host:5671//aöb",
+            "mq.galaxyproject.eu:5671//pulsar/----91919ööö(((()))3737373/!!!",
+        ]:
+            with self.assertRaises(ValueError):
+                v(bad)
 
     @patch(
         "simple_vm_client.bibigrid_connector.bibigrid_connector.requests.Session.get"
