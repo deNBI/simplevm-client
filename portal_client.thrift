@@ -214,6 +214,18 @@ struct Image{
     13:optional string title
 
     14:optional string slurm_version
+
+     /** Image size in bytes */
+    15:optional i64 size,
+
+    /** Disk format (qcow2)*/
+    16:optional string disk_format,
+
+    /** Container format (bare)*/
+    17:optional string container_format,
+
+    /** Image checksum provided by Glance */
+    18:optional string checksum
 }
 /**
  * This Struct defines a VirtualMachine.
